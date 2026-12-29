@@ -1,8 +1,6 @@
 name: render
 on:
   workflow_dispatch:
-  push:
-    paths: ['.github/workflows/render.yml']
 permissions:
   contents: read
 jobs:
@@ -11,14 +9,14 @@ jobs:
     timeout-minutes: 60
     strategy:
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
       - run: nproc; google-chrome --version
       - run: pip install skia-python playwright numpy
       - run: npm ci --prefix gl
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1
-      - run: python render.py ${{ matrix.part }} 8
+      - run: python render.py ${{ matrix.part }} 20
       - uses: actions/upload-artifact@v4
         with: {name: 'seg-${{ matrix.part }}', path: out/seg_*.mp4, retention-days: 1}
   join:
