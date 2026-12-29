@@ -1,12 +1,16 @@
 name: render
 on:
   workflow_dispatch:
+    inputs:
+      video: {description: 'Video folder', required: true, default: 'videos/01-dura'}
 permissions:
   contents: read
+env:
+  VIDEO: ${{ inputs.video }}
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     strategy:
       matrix:
         part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
@@ -16,7 +20,7 @@ jobs:
       - run: pip install skia-python playwright numpy
       - run: npm ci --prefix gl
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1
-      - run: python render.py ${{ matrix.part }} 20
+      - run: python render.py "$VIDEO" ${{ matrix.part }} 20
       - uses: actions/upload-artifact@v4
         with: {name: 'seg-${{ matrix.part }}', path: out/seg_*.mp4, retention-days: 1}
   join:
@@ -29,6 +33,6 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           for f in $(ls segs/*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
-          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i out/mix3d.wav -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart final.mp4
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i "$VIDEO/mix.m4a" -c copy -shortest -movflags +faststart final.mp4
       - uses: actions/upload-artifact@v4
-        with: {name: final, path: final.mp4, retention-days: 7}
+        with: {name: final, path: final.mp4, retention-days: 14}

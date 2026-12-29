@@ -2,3 +2,5 @@ node_modules/
 __pycache__/
 out/seg_*.mp4
 models/
+videos/*/mix.wav
+videos/*/vo.wav

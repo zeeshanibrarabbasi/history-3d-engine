@@ -1,0 +1,426 @@
+[
+{
+"i": 0,
+"sec": 1,
+"a": 0.35,
+"b": 2.688,
+"v": "Under this wall, there is a tunnel.",
+"s": "Night, desert wall. Camera sinks straight through the ground into black"
+},
+{
+"i": 1,
+"sec": 1,
+"a": 3.108,
+"b": 13.423,
+"v": "In the 1930s, archaeologists opened it. Inside were about twenty Roman soldiers, packed into a space smaller than a parking spot.",
+"s": "Lantern light finds shields, helmets, rust and dust. Number: 20"
+},
+{
+"i": 2,
+"sec": 1,
+"a": 13.843,
+"b": 17.331,
+"v": "Their armour was still with them. So were their coins.",
+"s": "Coins glint in the lantern"
+},
+{
+"i": 3,
+"sec": 1,
+"a": 17.751,
+"b": 22.448,
+"v": "And a few steps away lay one more man. Alone. And he was not Roman.",
+"s": "Lantern swings to a different helmet"
+},
+{
+"i": 4,
+"sec": 1,
+"a": 22.868,
+"b": 29.89,
+"v": "No book mentions them. No ancient writer recorded this battle. Everything we know came out of the ground.",
+"s": "Lantern goes out"
+},
+{
+"i": 5,
+"sec": 1,
+"a": 30.31,
+"b": 35.226,
+"v": "So what killed twenty men, in the dark, so fast that they never got out?",
+"s": "One spark in the dark, then dawn over the city"
+},
+{
+"i": 6,
+"sec": 2,
+"a": 36.546,
+"b": 47.105,
+"v": "To answer that, you have to see the city above them. Dura-Europos. A Roman fortress on the edge of the empire, ninety metres above the Euphrates.",
+"s": "Rise from the river up the cliff. Number: 90 m"
+},
+{
+"i": 7,
+"sec": 2,
+"a": 47.525,
+"b": 54.173,
+"v": "Cliffs on the river side. Deep ravines to the north and south. Three sides no army wants to climb.",
+"s": "Camera circles, each side darkens as it is ruled out"
+},
+{
+"i": 8,
+"sec": 2,
+"a": 54.593,
+"b": 57.881,
+"v": "That leaves one. The open desert, to the west.",
+"s": "Turn to the flat plain and the long wall"
+},
+{
+"i": 9,
+"sec": 2,
+"a": 58.301,
+"b": 65.281,
+"v": "Around the year 256, the army of Shapur, King of Persia, came across that desert.",
+"s": "Dust line, banners, thousands of torches. Number: 256"
+},
+{
+"i": 10,
+"sec": 2,
+"a": 65.701,
+"b": 71.959,
+"v": "The Romans knew it was coming. And they did something strange. They buried part of their own city.",
+"s": "Soldiers pour earth into a street"
+},
+{
+"i": 11,
+"sec": 2,
+"a": 72.379,
+"b": 79.244,
+"v": "Every house along the wall was filled with soil. A synagogue. One of the oldest churches ever found.",
+"s": "Earth rises past painted walls until they go dark"
+},
+{
+"i": 12,
+"sec": 2,
+"a": 79.664,
+"b": 86.469,
+"v": "Outside, a slope of mudbrick. Inside, a hill of earth. The wall was now squeezed between them.",
+"s": "Clean cutaway of the wall"
+},
+{
+"i": 13,
+"sec": 2,
+"a": 86.889,
+"b": 90.494,
+"v": "It looks like panic. Keep it in mind. It comes back.",
+"s": "Hold on the cutaway, dust settling"
+},
+{
+"i": 14,
+"sec": 3,
+"a": 92.564,
+"b": 100.616,
+"v": "You cannot smash a wall like that from the front. So the Persians stopped looking at the wall, and started looking at the ground beneath it.",
+"s": "Camera follows a Persian gaze from the wall down to the sand"
+},
+{
+"i": 15,
+"sec": 3,
+"a": 101.036,
+"b": 104.038,
+"v": "They dug. A tunnel, aimed at one tower.",
+"s": "Cutaway, tunnel creeps to Tower 19"
+},
+{
+"i": 16,
+"sec": 3,
+"a": 104.458,
+"b": 112.291,
+"v": "The plan was simple. Dig under the wall. Hold it up with timber. Burn the timber, and let the wall fall under its own weight.",
+"s": "The plan plays as a glowing ghost: props, fire, fall"
+},
+{
+"i": 17,
+"sec": 3,
+"a": 112.711,
+"b": 115.24,
+"v": "But somehow, the Romans found out.",
+"s": "Ripples in a bowl of water on the floor of the tower"
+},
+{
+"i": 18,
+"sec": 3,
+"a": 115.66,
+"b": 119.964,
+"v": "They dug a tunnel of their own, to break in from above and stop it.",
+"s": "Second tunnel goes down"
+},
+{
+"i": 19,
+"sec": 3,
+"a": 120.384,
+"b": 127.278,
+"v": "It was a metre and a half wide. Barely high enough to stand in. No room for a line. No room to swing.",
+"s": "Inside, shoulder to shoulder, torchlight"
+},
+{
+"i": 20,
+"sec": 3,
+"a": 127.698,
+"b": 129.493,
+"v": "Twenty men went in.",
+"s": "From behind, one by one into the dark. Music stops"
+},
+{
+"i": 21,
+"sec": 3,
+"a": 130.663,
+"b": 133.515,
+"v": "And here is where the old story goes wrong.",
+"s": "Black"
+},
+{
+"i": 22,
+"sec": 4,
+"a": 135.585,
+"b": 142.666,
+"v": "The man who found them thought the tunnel had come down on top of them. For more than seventy years, that was the answer.",
+"s": "1930s lamp and trench, a pencil plan being drawn"
+},
+{
+"i": 23,
+"sec": 4,
+"a": 143.086,
+"b": 150.574,
+"v": "But men caught in a collapse lie where they fall. These men were stacked. A pile a metre high, with shields on top.",
+"s": "Plan becomes 3D, pile seen as outlines, not bodies"
+},
+{
+"i": 24,
+"sec": 4,
+"a": 150.994,
+"b": 152.526,
+"v": "Someone had built it.",
+"s": "The outline reads as a barricade"
+},
+{
+"i": 25,
+"sec": 4,
+"a": 153.696,
+"b": 156.007,
+"v": "Who builds a wall out of the dead?",
+"s": "Hold"
+},
+{
+"i": 26,
+"sec": 4,
+"a": 157.177,
+"b": 164.183,
+"v": "An archaeologist named Simon James went back to the old records, and read them like a crime scene.",
+"s": "Lamp moves over the floor"
+},
+{
+"i": 27,
+"sec": 4,
+"a": 164.603,
+"b": 170.88,
+"v": "On the floor, two things that did not belong. Bitumen. And small yellow crystals. Sulphur.",
+"s": "Black drops, then yellow crystals catch light"
+},
+{
+"i": 28,
+"sec": 4,
+"a": 171.3,
+"b": 178.765,
+"v": "Throw them on hot charcoal, and you get a thick, choking smoke. Breathe it in, and it turns to acid in your lungs.",
+"s": "Crystal lands on coals, yellow smoke uncurls"
+},
+{
+"i": 29,
+"sec": 4,
+"a": 179.185,
+"b": 182.491,
+"v": "And remember, the Roman tunnel came in from above.",
+"s": "Cutaway, both tunnels"
+},
+{
+"i": 30,
+"sec": 4,
+"a": 182.911,
+"b": 188.067,
+"v": "Smoke rises. The moment they broke through, their own tunnel became a chimney.",
+"s": "Smoke rushes up the Roman tunnel, torches die one after another"
+},
+{
+"i": 31,
+"sec": 4,
+"a": 188.487,
+"b": 199.852,
+"v": "We cannot prove it. The bodies were never kept. But it fits every clue on that floor. And if it is right, this is the oldest physical evidence of chemical warfare ever found.",
+"s": "Every clue lights up in place"
+},
+{
+"i": 32,
+"sec": 5,
+"a": 201.922,
+"b": 210.013,
+"v": "So why the pile? Because the Persians still had work to do, and more Romans could come. They blocked the tunnel with what was there.",
+"s": "Shields fall into place, seen from the Persian side"
+},
+{
+"i": 33,
+"sec": 5,
+"a": 210.433,
+"b": 217.465,
+"v": "Then they set it on fire. And the man lying alone? James believes he lit it, and stayed a moment too long.",
+"s": "One torch, one figure, smoke closes"
+},
+{
+"i": 34,
+"sec": 5,
+"a": 217.885,
+"b": 224.098,
+"v": "Now nothing stood between the Persians and the wall. They finished the tunnel. They burned the timbers.",
+"s": "Props catch one by one"
+},
+{
+"i": 35,
+"sec": 5,
+"a": 224.518,
+"b": 227.148,
+"v": "And Tower 19 began to sink.",
+"s": "Tower drops, floors crash inside"
+},
+{
+"i": 36,
+"sec": 5,
+"a": 228.318,
+"b": 231.336,
+"v": "One metre. Straight down. And then it stopped.",
+"s": "Dust. Silence. Number: 1 m"
+},
+{
+"i": 37,
+"sec": 5,
+"a": 232.506,
+"b": 234.555,
+"v": "The wall was still standing.",
+"s": "Dust clears"
+},
+{
+"i": 38,
+"sec": 5,
+"a": 235.725,
+"b": 244.368,
+"v": "Earth on one side, mudbrick on the other, holding it up like a book on a full shelf. The city they had buried was holding the wall.",
+"s": "The cutaway from part 2 again, pressure from both sides"
+},
+{
+"i": 39,
+"sec": 6,
+"a": 245.688,
+"b": 252.729,
+"v": "So the Persians went over. They built a ramp, forty metres long. The Romans dug under it, and brought it down.",
+"s": "Ramp grows, then folds in. Number: 40 m"
+},
+{
+"i": 40,
+"sec": 6,
+"a": 253.149,
+"b": 256.106,
+"v": "They went for the main gate. That failed too.",
+"s": "Gate at night, fire, retreat"
+},
+{
+"i": 41,
+"sec": 6,
+"a": 256.526,
+"b": 259.036,
+"v": "Under. Over. Through. Nothing worked.",
+"s": "Three attempts lit on one map view of the wall"
+},
+{
+"i": 42,
+"sec": 6,
+"a": 259.456,
+"b": 261.167,
+"v": "And still, Dura fell.",
+"s": "Every torch in the city goes out"
+},
+{
+"i": 43,
+"sec": 6,
+"a": 262.337,
+"b": 270.446,
+"v": "How? Nobody knows. Somewhere, they got in. The fighting went street by street, to a last stand in the soldiers' own quarter.",
+"s": "Streets, light moving house to house"
+},
+{
+"i": 44,
+"sec": 6,
+"a": 270.866,
+"b": 274.841,
+"v": "Then the city was emptied. No one ever lived there again.",
+"s": "Sand, wind, years"
+},
+{
+"i": 45,
+"sec": 7,
+"a": 276.911,
+"b": 281.96,
+"v": "So if nobody wrote it down, and nobody was left, how do we know any of this?",
+"s": "Sand covers the last wall"
+},
+{
+"i": 46,
+"sec": 7,
+"a": 282.38,
+"b": 284.476,
+"v": "Because of the hill of earth.",
+"s": "Sun crosses the mound again and again"
+},
+{
+"i": 47,
+"sec": 7,
+"a": 284.896,
+"b": 292.638,
+"v": "In 1920, soldiers digging a trench in the ruins hit a painted wall. The colours were still bright.",
+"s": "Spade, then a stripe of red and blue"
+},
+{
+"i": 48,
+"sec": 7,
+"a": 293.058,
+"b": 300.933,
+"v": "Behind it, everything the Romans had buried. The synagogue, covered in paintings. The church. The shields. The tunnel.",
+"s": "Earth lifts away in layers, city below, down to the tunnel"
+},
+{
+"i": 49,
+"sec": 7,
+"a": 301.353,
+"b": 306.33,
+"v": "The earth that could not save the people had saved everything they left behind.",
+"s": "The whole cutaway, lit"
+},
+{
+"i": 50,
+"sec": 7,
+"a": 306.75,
+"b": 315.015,
+"v": "And then war came back. After 2011, looters dug the city full of holes. Most of what was still down there is gone.",
+"s": "From above, the desert fills with pits"
+},
+{
+"i": 51,
+"sec": 7,
+"a": 315.435,
+"b": 318.908,
+"v": "Twenty men. One tunnel. Not one written word.",
+"s": "Back in the tunnel, lantern on the shields"
+},
+{
+"i": 52,
+"sec": 7,
+"a": 320.078,
+"b": 324.711,
+"v": "The only reason we know they were ever here, is that somebody buried them.",
+"s": "Lantern goes out"
+}
+]
