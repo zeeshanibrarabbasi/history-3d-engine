@@ -1,7 +1,7 @@
 # Script and storyboard. V = voice, S = screen
-Big question (opens 0:20, closes about 4:30): what killed twenty men so fast?
-Second (opens about 1:25, closes about 5:20): why bury your own city?
-Last (opens about 5:50, closes at the end): then how do we know any of this?
+Big question (opens in part 1, closes in part 4): what killed twenty men so fast?
+Second (opens in part 2, closes in part 5): why bury your own city?
+Last (opens in part 7, closes at the end): then how do we know any of this?
 
 ## 1. The tunnel
 V: Under this wall, there is a tunnel. | S: Night, desert wall. Camera sinks straight through the ground into black
