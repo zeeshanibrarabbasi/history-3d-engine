@@ -6,3 +6,10 @@
 **Voice** Chosen by the owner on 30 Dec 2026: Kokoro bm_george, British, speed 0.95. Use it for the whole channel.
 **Editor** Numbers never touch flags, towers or captions. Text stays 1 second after its last word.
 **Channel** Each video has its own structure and look of place. YouTube refuses pay for videos that feel made from one template.
+
+## From the owner, after the first Dura draft (rejected)
+- **3D artist, storyboard:** the look is the open, epic Tyre world: sea, reflections, storm, fleets, big armies, low warm sun. No empty desert, no cutaway diagrams, no flat plans. Compare every new shot with the approved Tyre film before showing anything.
+- **3D artist, characters:** never toy figures. Soldiers come from `tools/human.py` (real body, armour, blended walk and run). Add poses there; faces must be lit.
+- **Script:** he got bored in the long one. Keep to about 3 minutes until retention proves more. Open the big question in the first ten seconds and close it only in the last line; inside, answer one question and open the next every 15 to 25 seconds.
+- **QA:** never send a small or rough draft. Drafts are for us; he sees only final quality.
+- **Sound:** the direction is right; keep one different piece of music per chapter, with its big entry landing on a picture event.

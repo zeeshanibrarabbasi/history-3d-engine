@@ -1,0 +1,242 @@
+[
+{
+"i": 0,
+"sec": 0,
+"a": 0.35,
+"b": 6.198,
+"v": "This is a city in Lebanon. And the ground under these streets used to be open sea.",
+"s": "modern city, streets"
+},
+{
+"i": 1,
+"sec": 0,
+"a": 7.168,
+"b": 16.067,
+"v": "Twenty-three centuries ago, this was an island. No earthquake joined it to the coast. One man did, because a city told him no.",
+"s": "city sinks, sea opens, island"
+},
+{
+"i": 2,
+"sec": 0,
+"a": 17.037,
+"b": 26.987,
+"v": "The island was Tyre. Half a mile of sea between its walls and the coast. A king of Babylon is said to have tried for thirteen years, and he never broke in.",
+"s": "walls from the sea"
+},
+{
+"i": 3,
+"sec": 0,
+"a": 27.957,
+"b": 32.878,
+"v": "Then came Alexander the Great, with an army that had never lost a battle.",
+"s": "army marching, close"
+},
+{
+"i": 4,
+"sec": 0,
+"a": 33.848,
+"b": 38.53,
+"v": "He offered peace. Tyre killed his messengers, and threw them into the sea.",
+"s": "heralds, wall, fall"
+},
+{
+"i": 5,
+"sec": 0,
+"a": 39.5,
+"b": 46.861,
+"v": "Now he had to answer them. But his army was on the shore, his enemy was behind the water, and he had no fleet.",
+"s": "Alexander looks at island"
+},
+{
+"i": 6,
+"sec": 0,
+"a": 47.831,
+"b": 50.27,
+"v": "So how do you walk an army to an island?",
+"s": "over his shoulder"
+},
+{
+"i": 7,
+"sec": 0,
+"a": 51.24,
+"b": 55.541,
+"v": "His answer sounded insane. He would build a road through the sea.",
+"s": "pointing, road drawn in light"
+},
+{
+"i": 8,
+"sec": 0,
+"a": 56.511,
+"b": 61.845,
+"v": "He tore down the old city on the shore, and threw it into the water, house by house.",
+"s": "demolition"
+},
+{
+"i": 9,
+"sec": 0,
+"a": 62.265,
+"b": 68.191,
+"v": "On the walls, the defenders laughed. They asked if the great conquerors were now pack animals.",
+"s": "Tyrians mocking, carriers"
+},
+{
+"i": 10,
+"sec": 0,
+"a": 68.611,
+"b": 71.197,
+"v": "But every morning, the road was closer.",
+"s": "road grows, days pass"
+},
+{
+"i": 11,
+"sec": 0,
+"a": 71.617,
+"b": 74.682,
+"v": "Then the laughing stopped, and the arrows began.",
+"s": "archers, volley"
+},
+{
+"i": 12,
+"sec": 0,
+"a": 75.102,
+"b": 83.832,
+"v": "Alexander rolled two giant towers to the end of the road, to shoot back. It looked like the answer. It was the mistake Tyre was waiting for.",
+"s": "towers"
+},
+{
+"i": 13,
+"sec": 0,
+"a": 84.802,
+"b": 91.215,
+"v": "They took an old ship, filled it with pitch, sulphur and dry wood, waited for the wind, and let it go.",
+"s": "fire ship loaded, sails"
+},
+{
+"i": 14,
+"sec": 0,
+"a": 92.185,
+"b": 97.733,
+"v": "Both towers burned. Then a storm came, and the sea began to take the road back.",
+"s": "impact, fire, storm"
+},
+{
+"i": 15,
+"sec": 0,
+"a": 98.153,
+"b": 102.38,
+"v": "Months of work, gone. And the walls of Tyre were still standing.",
+"s": "ruined road, untouched walls"
+},
+{
+"i": 16,
+"sec": 0,
+"a": 102.8,
+"b": 108.165,
+"v": "But the fire had taught him something. He had been fighting the water. He needed to own it.",
+"s": "Alexander in the rain"
+},
+{
+"i": 17,
+"sec": 0,
+"a": 109.135,
+"b": 112.034,
+"v": "So he left. And Tyre thought it was over.",
+"s": "empty shore, mist"
+},
+{
+"i": 18,
+"sec": 0,
+"a": 113.004,
+"b": 116.315,
+"v": "Then one morning, the horizon filled with sails.",
+"s": "fleet out of fog"
+},
+{
+"i": 19,
+"sec": 0,
+"a": 116.735,
+"b": 123.248,
+"v": "Sidon, Byblos, Cyprus. Tyre's own neighbours had changed sides. More than two hundred ships.",
+"s": "fleet close"
+},
+{
+"i": 20,
+"sec": 0,
+"a": 123.668,
+"b": 127.793,
+"v": "The water that had always protected Tyre was now its cage.",
+"s": "ring around island"
+},
+{
+"i": 21,
+"sec": 0,
+"a": 128.763,
+"b": 135.848,
+"v": "The road was built again, wider. Ships carried battering rams along the walls, feeling for one weak place.",
+"s": "road, ram ships"
+},
+{
+"i": 22,
+"sec": 0,
+"a": 136.268,
+"b": 138.556,
+"v": "In the seventh month, they found it.",
+"s": "south wall cracks"
+},
+{
+"i": 23,
+"sec": 0,
+"a": 139.526,
+"b": 142.507,
+"v": "Alexander went in with the first men.",
+"s": "breach charge"
+},
+{
+"i": 24,
+"sec": 0,
+"a": 142.927,
+"b": 149.773,
+"v": "By evening, Tyre had fallen. Thousands were dead, and about thirty thousand people were sold as slaves.",
+"s": "smoke, sunset"
+},
+{
+"i": 25,
+"sec": 0,
+"a": 150.743,
+"b": 154.886,
+"v": "But one thing did not end that day. Nobody took the road away.",
+"s": "road alone, empty"
+},
+{
+"i": 26,
+"sec": 0,
+"a": 155.856,
+"b": 162.097,
+"v": "The current began to leave sand against it. A little every year, for more than two thousand years.",
+"s": "time passes, land grows"
+},
+{
+"i": 27,
+"sec": 0,
+"a": 162.517,
+"b": 165.901,
+"v": "Until the island was not an island any more.",
+"s": "land joins"
+},
+{
+"i": 28,
+"sec": 0,
+"a": 166.871,
+"b": 174.879,
+"v": "Alexander died nine years later, and his empire broke apart. His road is still there, somewhere under this traffic.",
+"s": "modern city rises, street"
+},
+{
+"i": 29,
+"sec": 0,
+"a": 175.849,
+"b": 179.108,
+"v": "He did not only conquer the island. He ended it.",
+"s": "pull back high"
+}
+]

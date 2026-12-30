@@ -2,7 +2,7 @@ name: render
 on:
   workflow_dispatch:
     inputs:
-      video: {description: 'Video folder', required: true, default: 'videos/01-dura'}
+      video: {description: 'Video folder', required: true, default: 'videos/02-tyre'}
 permissions:
   contents: read
 env:
