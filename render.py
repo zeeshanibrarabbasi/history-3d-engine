@@ -3,7 +3,7 @@ import sys, os, json, subprocess as S, shutil
 V, i, n = sys.argv[1].rstrip('/'), int(sys.argv[2]), int(sys.argv[3]); C = json.load(open(V + '/cfg.json')); st = C['step']
 if shutil.which('sudo'): S.run('sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libice6 libxkbcommon0 libgomp1 libxkbcommon-x11-0', shell=True)
 S.run([sys.executable, '-m', 'pip', 'install', '-q', 'uv'], check=True)
-SH = [('A', 86), ('B', 65), ('C', 65), ('D', 144), ('E', 130), ('F', 110), ('G', 115), ('H', 144), ('I', 125), ('J', 120), ('K', 120), ('L', 216)]
+import re; SH = [(a, round((float(c) - float(b)) * 24)) for a, b, c in re.findall(r'(\w)=\(([\d.]+), ([\d.]+)\)', next(l for l in open(V + '/shots.py') if l.startswith('SH =')))]
 al = [(s, f) for s, k in SH for f in range(0, k, st)]; N = len(al); me = al[N * i // n:N * (i + 1) // n]; os.makedirs('fr', exist_ok=True)
 for s in dict.fromkeys(q[0] for q in me):
     fs = [f for q, f in me if q == s]
