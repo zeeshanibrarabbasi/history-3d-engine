@@ -339,7 +339,7 @@ function update(t){U.uTime.value=t;const si=shotAt(t),alt=si===9&&t>=ALT[0],al2=
  const tents=t>A[3]-.5&&t<A[24]&&!(t>A[17]-.45&&t<A[21]-.5);tentI.visible=tents;if(tents){TN.forEach((n,i)=>{const s=(t<A[8]+3.9&&n[1]<-50)||(si===5&&n[1]>60)||alt||Math.abs(n[1]-30)<26&&n[0]<790?.001:n[2]*.95;put(tentI,i,n[0],gh(n[0],n[1])+.2,n[1],n[4],s,s,s)});tentI.instanceMatrix.needsUpdate=true;if(tch)for(let i=0;i<TN.length;i+=4)torch(TN[i][0]-13,gh(TN[i][0],0)+4,TN[i][1]+8,t,i,tch)}
  // --- 3: the army comes down to the shore
  if(si===5){const w=t*7.6;for(let i=0;i<34;i++)for(let j=0;j<15;j++){const X=750+((i*11.5-(t-sh[0])*7.5)+400)%391,Z=146+(j-7)*9.2+(hash(i,j)-.5)*1.6;if(X<754)continue;if(X<766&&Math.abs(j-7)<2)continue;man('march',X,gh(X,Z)+3*cl((X-770)/200),Z,Math.PI+(hash(j,i)-.5)*.08,(t*1.02+hash(i,j)*.18)%1,.96+hash(i,j+9)*.08)}
-  man('alexw',lp(757,744,u),gh(750,146)+.1,144,Math.PI,(t*1.0)%1,1.06);for(let i=0;i<46;i++){const h=hash(i,5),k=(t*.5+h)%1;dust(758+hash(i,2)*200,4+k*8,80+h*130,6+12*k,.15*(1-k),[.75*lit,.55*lit,.38*lit])}}
+  man('alexw',lp(757,744,u),gh(750,146)+.1,144,Math.PI,(t*1.0)%1,1.06);for(let i=0;i<46;i++){const h=hash(i,5),k=(t*.5+h)%1;dust(800+hash(i,2)*170,6+k*8,80+h*130,6+12*k,.05*(1-k)*Math.min(1,k*4),[.95*lit,.52*lit,.30*lit])}}
  // --- 4: the messengers
  if(si===6||si===7||si===4){for(const[uu,k,d]of[[43.05,'tyr2',-2.2],[43.3,'guardT',0],[43.95,'tyr0',-2],[42.75,'arch0',-2],[44.2,'tyr2',-2.2],[44.5,'tyr3',-2]]){if(k==='guardT')continue;const w=wp(uu,d);man(k,w[0],WT,w[1],k==='tyr0'?w[2]+1.5:w[2],0,1,0,Math.sin(t*2+uu*9)*.02)}
   if(si===6)for(const[uu,a]of[[43.42,.35],[43.68,-.3]]){const w=wp(uu,-.6);man('herald0',w[0],WT,w[1],w[2]+a+Math.PI*.12,0,1)}
