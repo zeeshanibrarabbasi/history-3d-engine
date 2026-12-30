@@ -1,20 +1,12 @@
-"""python render.py VIDEO_DIR PART PARTS [WIDTH FPS]  ->  out/seg_PART.mp4 (picture with captions, no sound)"""
-import sys,time,base64,subprocess,importlib.util
-import skia
-from playwright.sync_api import sync_playwright as P
-V=sys.argv[1].rstrip('/');i,n=int(sys.argv[2]),int(sys.argv[3]);W=int(sys.argv[4]) if len(sys.argv)>4 else 1920;FPS=int(sys.argv[5]) if len(sys.argv)>5 else 24;H=W*9//16
-sp=importlib.util.spec_from_file_location('overlay',V+'/overlay.py');O=importlib.util.module_from_spec(sp);sp.loader.exec_module(O)
-N=int(O.DUR*FPS);fs=range(N*i//n,N*(i+1)//n);port=8140+i
-pr=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgba -s {W}x{H} -r {FPS} -i - -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p out/seg_{i:03d}.mp4',shell=True,stdin=subprocess.PIPE)
-srv=subprocess.Popen([sys.executable,'-m','http.server',str(port)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1);t0=time.time()
-try:
-    with P() as p:
-        b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-        g=b.new_page();g.set_default_timeout(280000);g.goto(f'http://localhost:{port}/{V}/index.html?w={W}&h={H}');g.wait_for_function('window.READY');s=skia.Surface(W,H)
-        for k,f in enumerate(fs):
-            d=base64.b64decode(g.evaluate(f'shot({f/FPS},.97)').split(',')[1])
-            with s as c:c.drawImage(skia.Image.MakeFromEncoded(skia.Data(d)),0,0);O.draw(c,f/FPS,W)
-            pr.stdin.write(s.makeImageSnapshot().convert(colorType=skia.kRGBA_8888_ColorType).tobytes())
-            if k%50==0:print(k,len(fs),f'{(time.time()-t0)/(k+1):.2f} s/frame',flush=True)
-finally:srv.kill()
-pr.stdin.close();assert pr.wait()==0
+"""python render.py VIDEO_DIR PART PARTS  ->  out/seg_PART.mp4  (this branch: Blender Cycles shots)"""
+import sys, os, json, subprocess as S, shutil
+V, i, n = sys.argv[1].rstrip('/'), int(sys.argv[2]), int(sys.argv[3]); C = json.load(open(V + '/cfg.json')); st = C['step']
+if shutil.which('sudo'): S.run('sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libice6 libxkbcommon0 libgomp1 libxkbcommon-x11-0', shell=True)
+S.run([sys.executable, '-m', 'pip', 'install', '-q', 'uv'], check=True)
+SH = [('A', 86), ('B', 65), ('C', 65), ('D', 144), ('E', 130), ('F', 110), ('G', 115), ('H', 144), ('I', 125), ('J', 120), ('K', 120), ('L', 216)]
+al = [(s, f) for s, k in SH for f in range(0, k, st)]; N = len(al); me = al[N * i // n:N * (i + 1) // n]; os.makedirs('fr', exist_ok=True)
+for s in dict.fromkeys(q[0] for q in me):
+    fs = [f for q, f in me if q == s]
+    S.run(['uv', 'run', '--no-project', '--python', '3.13', '--with', 'bpy==5.1.2', 'python', V + '/shots.py', s, f'r{fs[0]}-{fs[-1] + 1}-{st}', str(C['w']), str(C['h']), str(C['spp']), 'fr'], check=True)
+open('l.txt', 'w').write(''.join(f"file 'fr/{s}{f:04d}.jpg'\nduration {st / 24}\n" for s, f in me))
+S.run(['ffmpeg', '-y', '-loglevel', 'error', '-r', str(24 // st if 24 % st == 0 else 24), '-f', 'image2pipe', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '13', '-pix_fmt', 'yuv420p', '-video_track_timescale', '12288', f'out/seg_{i:03d}.mp4'], input=b''.join(open(f'fr/{s}{f:04d}.jpg', 'rb').read() for s, f in me), check=True)
