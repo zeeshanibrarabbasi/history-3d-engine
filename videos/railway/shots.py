@@ -100,8 +100,8 @@ def build(s, W, H, spp):
         sky(9, 118, .16 if s != 'B' else .26, 4.2 if s != 'B' else 9., (1., .72, .45)); gd = Ground(0, .75, amp=.07, xr=(-6, 60 if s == 'A' else 24), dx=.1 if s == 'A' else .06); scenery(gd); rm = mat_rail(); xs, rl = rails(80, rm, .12 if s == 'A' else .07, -8); gx = gd.X[:, 0]
         tr = Cars(2 if s != 'B' else 1); cam = camera()
     if s == 'A':
-        mb = True; cam.data.lens = 27; cl = clods(420, mudm, (.008, .038)); v = 10.8; x_ = lambda t: 57 - v * t
-        cl.t0 = np.sort(R.uniform(.4, 3.5, 420)); cl.p0 = np.stack([x_(cl.t0) + 1.6, R.choice([-1, 1], 420) * (G + R.uniform(-.1, .2, 420)), np.full(420, .05)], 1); cl.v = np.stack([R.normal(-5, 2.5, 420), np.sign(cl.p0[:, 1]) * R.uniform(.3, 3.2, 420), R.uniform(1.2, 5.2, 420)], 1)
+        mb = True; cam.data.lens = 27; cl = clods(420, mudm, (.008, .038)); v = 8.4; x_ = lambda t: 28.5 - v * t
+        cl.t0 = np.sort(R.uniform(0, 3.5, 420)); cl.p0 = np.stack([x_(cl.t0) + 1.6, R.choice([-1, 1], 420) * (G + R.uniform(-.1, .2, 420)), np.full(420, .05)], 1); cl.v = np.stack([R.normal(-5, 2.5, 420), np.sign(cl.p0[:, 1]) * R.uniform(.3, 3.2, 420), R.uniform(1.2, 5.2, 420)], 1)
         def anim_(t): x = x_(t); tr.at(x, .17 - .075, .012 * math.sin(t * 19) + .012 * t, .006 * math.sin(t * 13)); k = ss(40, 4, x); aim(cam, Vector((0, -2.05 + .12 * t, .34)) + shake(t, .002 + .022 * k), (9, -.15 + .1 * t, .95 + .22 * t), .02 * math.sin(t * 9) * k); cam.data.dof.focus_distance = max(5, x + 1); cam.data.dof.aperture_fstop = 1.6
         def upd(t):
             x = x_(t); f = lambda q: .095 * ss(x + .6, x + 7, q) * (.7 + .6 * vnoise(q * .8, q * 0 + 3)); sp = lambda q: .05 * ss(x + 1, x + 14, q); deform(xs, rl, f(xs), None, sp(xs)); gd.rut(f(gx), sp(gx)); fly(cl, t, .0)
@@ -164,14 +164,14 @@ def build(s, W, H, spp):
             for o, _ in rl: o.data.attributes['heat'].data.foreach_set('value', np.repeat(v * (.6 + .6 * vnoise(xs * .7, xs * 0)), 14).astype(np.float32)); o.data.update()
     if s == 'I':
         sl.put(); ballast(True, rk, (-1, 7), (7, 50), 105, 60, half=1.35, slope=.55, top=-.045); cam.data.lens = 70
-        def anim_(t): e = t / 6.; aim(cam, Vector((-1.5 + .5 * e, -.95 + .28 * e, .55 - .10 * e)), (9, .05, .02)); cam.data.dof.focus_distance = 5.2 + 5 * e; cam.data.dof.aperture_fstop = 2.5
-        def upd(t): k = float(ss(1.2, 5.9, t)); heat(.55 * k); y = .035 * k * np.sin(xs * 1.15) * ss(4, 9, xs) * (1 + .15 * math.sin(t * 40) * k); deform(xs, rl, None, y); sl.put(0, np.interp(sl.x, xs, y))
+        def anim_(t): e = t / 6.; aim(cam, Vector((-1.5 + 1.9 * e, -.98 + .20 * e, .62 - .20 * e)), (9, .02, .02 + .05 * e)); cam.data.dof.focus_distance = 5.2 + 3.5 * e; cam.data.dof.aperture_fstop = 2.5
+        def upd(t): k = float(ss(1.2, 5.9, t)); heat(1.5 * k); y = .075 * k * np.sin(xs * 1.15) * ss(2.5, 8, xs) * (1 + .15 * math.sin(t * 40) * k); deform(xs, rl, None, y); sl.put(0, np.interp(sl.x, xs, y))
     if s == 'J':
         TS = 1.5; P = bedpts(-1, 20, 105, half=1.35, slope=.55, top=-.045); st = Stones(len(P), True, rk, (.038, .062), 1); Q = bedpts(20, 55, 45, half=1.35, slope=.55, top=-.045); Stones(len(Q), True, rk, (.05, .075), 1).put(Q); cam.data.lens = 34
         env_ = lambda x: np.exp(-((x - 8.6) / 3.3) ** 2) * np.sin((x - 8.6) * .78 + 1.45); kick = R.random(len(P)); vz = R.uniform(.6, 4.6, len(P)); vy_ = R.uniform(.3, 2.6, len(P)); sp_ = R.normal(0, 9, (len(P), 3))
         def amp(t):
-            a = t - TS; return .06 * float(ss(0, TS, t)) * (1 + .25 * math.sin(t * 45)) if a < 0 else .98 * (1 - math.exp(-24 * a) * math.cos(26 * a)) + .06 * math.exp(-24 * a)
-        def anim_(t): a = t - TS; k = math.exp(-5 * a) if a > 0 else .06; e = float(ss(0, 5, t)); aim(cam, Vector((.2 - .4 * e, -3.1 - .3 * e, 2.35 + .7 * e)) + shake(t, .05 * k), (8.2, .1, -.1), .03 * k * math.sin(t * 38)); cam.data.dof.focus_distance = 8.; cam.data.dof.aperture_fstop = 3.5
+            a = t - TS; return .06 * float(ss(0, TS, t)) * (1 + .25 * math.sin(t * 45)) if a < 0 else .98 * (1 - math.exp(-24 * a) * math.cos(26 * a)) + .06 * math.exp(-24 * a) + (.38 * (1 - math.exp(-22 * (a - 1.5)) * math.cos(24 * (a - 1.5))) if a > 1.5 else 0)
+        def anim_(t): a = t - TS; k = max(math.exp(-5 * a), .7 * math.exp(-6 * (a - 1.5)) if a > 1.5 else 0) if a > 0 else .06; e = float(ss(0, 5.5, t)); aim(cam, Vector((.2 + 2.6 * float(ss(1.6, 5.5, t)), -3.1 - .2 * e, 2.35 - .45 * float(ss(1.6, 5.5, t)))) + shake(t, .05 * k), (8.2, .1, -.1), .03 * k * math.sin(t * 38)); cam.data.dof.focus_distance = 8.; cam.data.dof.aperture_fstop = 3.5
         def upd(t):
             A = amp(t); y = A * env_(xs); deform(xs, rl, None, y); ys = A * env_(sl.x); sl.put(0, ys, np.gradient(ys, SP)); heat(.5 * math.exp(-1.2 * max(0, t - TS)))
             o = env_(P[:, 0]); a = max(0, t - TS); push = np.abs(P[:, 1]) < 2.4; ed = P[:, 1] * np.sign(o) > 1.15; X = P.copy(); Yk = A * o; w = np.where(ed, .8, .95) * (np.abs(P[:, 1]) < 2.2); X[:, 1] += Yk * w; mv = (kick < .5 * np.abs(o)) & push & (a > 0); fl = np.where(mv, vz * a - 4.9 * a * a, 0); fl = np.maximum(fl, 0); tm = np.minimum(a, vz / 4.9); X[:, 1] += np.where(mv, np.sign(o) * vy_ * tm * .8, 0); X[:, 2] = np.where(np.abs(X[:, 1] - Yk) > 1.3, np.maximum(np.minimum(X[:, 2], bed_h(np.abs(X[:, 1]), -.045, 1.7, .4)), -.38), X[:, 2]); X[:, 2] += fl; st.put(X, st.rot + sp_ * np.where(mv, tm, 0)[:, None])
