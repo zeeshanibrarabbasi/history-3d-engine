@@ -129,7 +129,7 @@ def build(P):
             if k.max()>0:o+=k[:,None]*((v-O[b])@R[b].T+T[b])
         return o
     M=Mesh();v=skin(V[used],Wm[used]);m=-np.ones(len(V),int);m[used]=np.arange(len(used));bf=m[body]
-    col=np.tile(SKIN,(len(used),1));hd=Wm[used][:,ix['he']]>.5;hb=V[used];beard=hd&(hb[:,1]<hc[1]-.42)&(hb[:,2]>hc[2]-.2)&P.get('beard',True);col[beard]=col[beard]*.62+HAIR*.38;br=hd&(np.abs(hb[:,1]-(hc[1]+.14))<.03)&(hb[:,2]>hc[2]+.75)
+    col=np.tile(SKIN,(len(used),1));hd=Wm[used][:,ix['he']]>.5;hb=V[used];beard=hd&(hb[:,1]<hc[1]-.42)&(hb[:,2]>hc[2]-.2)&P.get('beard',True);col[beard]=col[beard]*(1 if P.get('kit')=='worker' else .86)+HAIR*(0 if P.get('kit')=='worker' else .14);br=hd&(np.abs(hb[:,1]-(hc[1]+.14))<.03)&(hb[:,2]>hc[2]+.75)
     # hidden under clothes: drop those faces
     hid=(m_cu[used])|((Wm[used][:,ix['pe']]>.45))|((Wm[used][:,ix['ulL']]+Wm[used][:,ix['ulR']]>.4)&(V[used][:,1]>O['ulL'][1]-2.9));kf=~hid[bf].all(1);M.add(v,bf[kf],col,.55)
     for s,g in(('l',0),('r',0)):
@@ -272,7 +272,7 @@ def poses():
         p=i/8;sw=math.sin(2*math.pi*p);w=walk(p);b=dict(off=[0,-.12+.12*math.cos(4*math.pi*p),0],tw=-.07*sw,hip=.06*sw,seed=2*math.pi*p,hair=i*0)
         o[f'march{i}']=dict(w,**b,uaL=[.42,-.88,.18],laL=[-.05,-.10,1],shield=[.93,.06,.36],uaR=[-.30,-.90,.16+.05*sw],laR=[-.12,.18,1],spear=[0,1,.05],lean=.04,crest=0)
         o[f'alexw{i}']=dict(walk(p,.55),**b,kit='alex',beard=False,crest=2,cloak=.7,clen=10,uaL=[.42,-.9,-.05+.28*sw],laL=[.02,-.75,.55+.2*sw],uaR=[-.42,-.9,-.05-.28*sw],laR=[-.02,-.75,.55-.2*sw])
-        o[f'carry{i}']=dict(walk(p,.42),**b,kit='worker',uaL=[.28,-.80,.55],laL=[-.42,.12,1],uaR=[-.28,-.80,.55],laR=[.42,.12,1],stone=[0,.62,.25],lean=-.10,cuL=.35,cuR=.35,thL=[1,.2,0],thR=[-1,.2,0],nod=.12)
+        o[f'carry{i}']=dict(walk(p,.42),**b,kit='worker',uaL=[.28,-.80,.55],laL=[-.42,.12,1],uaR=[-.28,-.80,.55],laR=[.42,.12,1],stone=[0,.72,-.35],lean=-.10,cuL=.35,cuR=.35,thL=[1,.2,0],thR=[-1,.2,0],nod=.12)
         o[f'run{i}']=dict(walk(p,.70),off=[0,-.2+.2*math.cos(4*math.pi*p),0],seed=2*math.pi*p,uaL=[.45,-.75,.45],laL=[-.05,.12,1],shield=[.55,.05,.85],uaR=[-.45,-.65,-.1+.3*sw],laR=[-.15,.55,1],sword=[.05,.85,.55],lean=.30,tw=-.12*sw,crest=1,cloak=1.1,clen=7.6)
     st=dict(ulL=[.13,-1,.06],llL=[.03,-1,-.03],ulR=[-.15,-1,-.05],llR=[-.05,-1,-.07])
     o['guard0']=dict(st,uaL=[.40,-.9,.2],laL=[0,-.12,1],shield=[.90,.05,.42],uaR=[-.5,-.8,.35],laR=[-.25,.35,1],spear=[0,1,.02],crest=0,cloak=.12,seed=1)

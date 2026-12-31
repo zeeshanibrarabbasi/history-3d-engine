@@ -13,3 +13,9 @@
 - **Script:** he got bored in the long one. Keep to about 3 minutes until retention proves more. Open the big question in the first ten seconds and close it only in the last line; inside, answer one question and open the next every 15 to 25 seconds.
 - **QA:** never send a small or rough draft. Drafts are for us; he sees only final quality.
 - **Sound:** the direction is right; keep one different piece of music per chapter, with its big entry landing on a picture event.
+
+## From the owner, Tyre version 1 ("very good, but the army has a glitch")
+- **3D artist, crowds:** never loop or delete people inside the frame. Men in front must walk out past the lens and those behind take their place. Match walking speed to the stride (speed = stride per cycle x steps), or feet slide.
+- **3D artist, objects:** ships, tents, towers may not appear, vanish or jump inside a shot; things that burn or fall carry their fire with them; stones do not float through the sky.
+- **QA:** stills are not enough. Before the final render make a small full draft, look at four frames a second of every shot, and run the jump detector (block difference between neighbouring frames away from cuts).
+- **Camera:** day and night passing must be a soft wave, never a flicker.

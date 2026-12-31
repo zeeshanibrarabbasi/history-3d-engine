@@ -52,7 +52,7 @@ def march(a,b,rate,g):
             i=int((t+rng.normal(0,.018))*SR);m=int(.14*SR)
             if 0<i<N-m:step[i:i+m]+=f(rng.standard_normal(m),'bandpass',80,650)*np.exp(-np.arange(m)/SR/.035)*g*rng.uniform(.4,1)
         t+=rate
-march(c(5),c(6),.49,1.0);march(c(18),c(18)+4,.53,.8);march(c(34),c(35),.22,1.1);L_+=step*1.1
+march(c(5),c(6),.581,1.0);march(c(18),c(18)+5,.463,.8);march(c(34),c(35),.34,1.2);L_+=step*1.1
 L_+=grains([(c(14),c(15),14),(c(12),c(13),8)],120,700,.05,1.6)         # loads and feet on the road
 L_+=grains([(c(12),c(13),3.5),(c(15),c(16),4),(c(31),c(32),2.5)],180,1600,.16,1.6)   # stones into water
 L_+=grains([(A[8]+.2,A[8]+3.8,16)],70,420,.12,.7)                      # walls coming down
