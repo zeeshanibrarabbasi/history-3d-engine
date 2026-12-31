@@ -1,0 +1,514 @@
+[
+{
+"i": 0,
+"sec": 0,
+"a": 0.35,
+"b": 6.198,
+"v": "This is a city in Lebanon. And the ground under these streets used to be open sea.",
+"s": "old 0"
+},
+{
+"i": 1,
+"sec": 0,
+"a": 7.168,
+"b": 16.067,
+"v": "Twenty-three centuries ago, this was an island. No earthquake joined it to the coast. One man did, because a city told him no.",
+"s": "old 1"
+},
+{
+"i": 2,
+"sec": 0,
+"a": 17.037,
+"b": 25.159,
+"v": "It took seven months, a burning ship, and a war fought under water. And the reason it worked at all was hidden on the sea floor.",
+"s": "fire ship / divers / sea floor"
+},
+{
+"i": 3,
+"sec": 1,
+"a": 27.029,
+"b": 36.979,
+"v": "The island was Tyre. Half a mile of sea between its walls and the coast. A king of Babylon is said to have tried for thirteen years, and he never broke in.",
+"s": "old 2"
+},
+{
+"i": 4,
+"sec": 1,
+"a": 37.949,
+"b": 41.719,
+"v": "And as long as its ships could come and go, nobody could starve it.",
+"s": "harbour, trading ships"
+},
+{
+"i": 5,
+"sec": 1,
+"a": 42.689,
+"b": 47.61,
+"v": "Then came Alexander the Great, with an army that had never lost a battle.",
+"s": "old 3"
+},
+{
+"i": 6,
+"sec": 1,
+"a": 48.58,
+"b": 52.398,
+"v": "He did not ask for the city. He asked to come in and pray.",
+"s": "Alexander and the Tyrian envoys on the shore"
+},
+{
+"i": 7,
+"sec": 1,
+"a": 53.368,
+"b": 61.526,
+"v": "Tyre had a famous temple, to a god the Greeks called Heracles. And Alexander believed Heracles was his own ancestor.",
+"s": "temple"
+},
+{
+"i": 8,
+"sec": 1,
+"a": 61.946,
+"b": 72.175,
+"v": "But a king who comes in with his soldiers does not always leave. So Tyre gave a careful answer. There was another temple, on the mainland. He could pray there.",
+"s": "Tyrian king on the wall / old temple on the mainland"
+},
+{
+"i": 9,
+"sec": 1,
+"a": 73.145,
+"b": 81.928,
+"v": "Alexander sent them home in anger. Then he tried once more, and offered peace. Tyre killed his messengers, and threw them into the sea.",
+"s": "anger / old 4"
+},
+{
+"i": 10,
+"sec": 2,
+"a": 83.798,
+"b": 91.159,
+"v": "Now he had to answer them. But his army was on the shore, his enemy was behind the water, and he had no fleet.",
+"s": "old 5"
+},
+{
+"i": 11,
+"sec": 2,
+"a": 92.129,
+"b": 98.845,
+"v": "And he could not walk away. If he marched on to Egypt, Persia's warships could use this port behind his back.",
+"s": "warships leaving port, his army marching south"
+},
+{
+"i": 12,
+"sec": 2,
+"a": 99.815,
+"b": 106.455,
+"v": "That night, the story goes, he had a dream. Heracles took him by the hand, and led him into the city.",
+"s": "dream"
+},
+{
+"i": 13,
+"sec": 2,
+"a": 107.425,
+"b": 113.099,
+"v": "His seer said it could only mean one thing. Tyre would fall, but the work would be terrible.",
+"s": "seer at the fire"
+},
+{
+"i": 14,
+"sec": 2,
+"a": 114.069,
+"b": 116.509,
+"v": "So how do you walk an army to an island?",
+"s": "old 6"
+},
+{
+"i": 15,
+"sec": 2,
+"a": 117.479,
+"b": 121.779,
+"v": "His answer sounded insane. He would build a road through the sea.",
+"s": "old 7"
+},
+{
+"i": 16,
+"sec": 3,
+"a": 123.649,
+"b": 128.983,
+"v": "He tore down the old city on the shore, and threw it into the water, house by house.",
+"s": "old 8"
+},
+{
+"i": 17,
+"sec": 3,
+"a": 129.403,
+"b": 135.05,
+"v": "Whole trees were cut in the mountains, dragged down to the sea, and hammered into the mud.",
+"s": "log hauling, posts"
+},
+{
+"i": 18,
+"sec": 3,
+"a": 135.47,
+"b": 141.395,
+"v": "On the walls, the defenders laughed. They asked if the great conquerors were now pack animals.",
+"s": "old 9"
+},
+{
+"i": 19,
+"sec": 3,
+"a": 141.815,
+"b": 148.062,
+"v": "Near the shore the water was shallow, and the work was fast. Every morning, the road was closer.",
+"s": "old 10"
+},
+{
+"i": 20,
+"sec": 3,
+"a": 148.482,
+"b": 155.707,
+"v": "But close to the island, the sea floor fell away. Eighteen feet of water. Now every stone just disappeared.",
+"s": "under water, stones falling"
+},
+{
+"i": 21,
+"sec": 3,
+"a": 156.677,
+"b": 161.23,
+"v": "And now they were in range. The laughing stopped, and the arrows began.",
+"s": "old 11"
+},
+{
+"i": 22,
+"sec": 3,
+"a": 161.65,
+"b": 170.38,
+"v": "Alexander rolled two giant towers to the end of the road, to shoot back. It looked like the answer. It was the mistake Tyre was waiting for.",
+"s": "old 12"
+},
+{
+"i": 23,
+"sec": 3,
+"a": 171.35,
+"b": 177.763,
+"v": "They took an old ship, filled it with pitch, sulphur and dry wood, waited for the wind, and let it go.",
+"s": "old 13"
+},
+{
+"i": 24,
+"sec": 3,
+"a": 178.733,
+"b": 184.28,
+"v": "Both towers burned. Then a storm came, and the sea began to take the road back.",
+"s": "old 14"
+},
+{
+"i": 25,
+"sec": 3,
+"a": 184.7,
+"b": 188.927,
+"v": "Months of work, gone. And the walls of Tyre were still standing.",
+"s": "old 15"
+},
+{
+"i": 26,
+"sec": 4,
+"a": 190.797,
+"b": 196.162,
+"v": "But the fire had taught him something. He had been fighting the water. He needed to own it.",
+"s": "old 16"
+},
+{
+"i": 27,
+"sec": 4,
+"a": 197.132,
+"b": 200.031,
+"v": "So he left. And Tyre thought it was over.",
+"s": "old 17"
+},
+{
+"i": 28,
+"sec": 4,
+"a": 201.001,
+"b": 204.313,
+"v": "Then one morning, the horizon filled with sails.",
+"s": "old 18"
+},
+{
+"i": 29,
+"sec": 4,
+"a": 205.283,
+"b": 211.795,
+"v": "Sidon, Byblos, Cyprus. Tyre's own neighbours had changed sides. More than two hundred ships.",
+"s": "old 19"
+},
+{
+"i": 30,
+"sec": 4,
+"a": 212.215,
+"b": 216.341,
+"v": "The water that had always protected Tyre was now its cage.",
+"s": "old 20"
+},
+{
+"i": 31,
+"sec": 4,
+"a": 217.311,
+"b": 223.777,
+"v": "Alexander put battering rams on ships, and sent them straight at the walls. They never touched the stone.",
+"s": "ram ships coming in, stopping"
+},
+{
+"i": 32,
+"sec": 4,
+"a": 224.747,
+"b": 234.249,
+"v": "Tyre had filled the water with giant rocks. So his crews dropped anchor, tied ropes around the rocks, and began to drag them out, one by one.",
+"s": "rocks heaved from the wall / rope and rock"
+},
+{
+"i": 33,
+"sec": 4,
+"a": 234.669,
+"b": 242.101,
+"v": "Then the ships began to drift. One after another, their anchor ropes went loose. And nobody could see who was doing it.",
+"s": "ship drifting, slack rope"
+},
+{
+"i": 34,
+"sec": 4,
+"a": 243.071,
+"b": 251.315,
+"v": "Because it was happening underneath them. Divers from Tyre were swimming below the ships, holding their breath, and cutting the ropes.",
+"s": "divers"
+},
+{
+"i": 35,
+"sec": 4,
+"a": 252.285,
+"b": 255.803,
+"v": "So Alexander threw away the ropes, and used chains.",
+"s": "chain, diver gives up"
+},
+{
+"i": 36,
+"sec": 5,
+"a": 257.673,
+"b": 266.882,
+"v": "In the middle of all this, a letter came from the king of Persia. Take my gold. Take half my empire. Take my daughter. Just make peace.",
+"s": "envoys with gold on the shore"
+},
+{
+"i": 37,
+"sec": 5,
+"a": 267.851,
+"b": 274.916,
+"v": "His oldest general told him, I would accept, if I were Alexander. So would I, he said, if I were you.",
+"s": "general, Alexander turns to the island"
+},
+{
+"i": 38,
+"sec": 5,
+"a": 275.886,
+"b": 282.801,
+"v": "But inside Tyre, they had one trick left. Across the mouth of the harbour, they raised a wall of sails.",
+"s": "sails across the harbour"
+},
+{
+"i": 39,
+"sec": 5,
+"a": 283.771,
+"b": 290.824,
+"v": "From outside, there was nothing to see. Behind it, thirteen warships were filling with the best crews in the city.",
+"s": "over the sails, crews boarding"
+},
+{
+"i": 40,
+"sec": 5,
+"a": 291.244,
+"b": 297.623,
+"v": "They waited for noon, when the enemy crews went ashore to eat, and Alexander went to rest in his tent.",
+"s": "empty anchored ships, tents"
+},
+{
+"i": 41,
+"sec": 5,
+"a": 298.593,
+"b": 300.586,
+"v": "Then the sails came down.",
+"s": "sails drop"
+},
+{
+"i": 42,
+"sec": 5,
+"a": 301.556,
+"b": 309.416,
+"v": "They rowed out in silence. And when they were close enough, they screamed, and rammed. The first ships went down almost empty.",
+"s": "attack, ramming, sinking"
+},
+{
+"i": 43,
+"sec": 5,
+"a": 310.386,
+"b": 318.687,
+"v": "But that day, Alexander did not stay in his tent. He took the nearest ships, raced around the island, and cut off their way home.",
+"s": "Alexander running to the ships / race"
+},
+{
+"i": 44,
+"sec": 5,
+"a": 319.657,
+"b": 322.156,
+"v": "Tyre never came out to fight again.",
+"s": "closed harbour, broken ships"
+},
+{
+"i": 45,
+"sec": 6,
+"a": 324.026,
+"b": 331.936,
+"v": "Now the road was finished, wider than before. And the ships carried their rams along the walls, feeling for one weak place.",
+"s": "old 21"
+},
+{
+"i": 46,
+"sec": 6,
+"a": 332.906,
+"b": 342.51,
+"v": "The walls answered. The defenders heated sand until it glowed, and poured it on the men below. It ran inside the armour, and nothing could get it out.",
+"s": "hot sand"
+},
+{
+"i": 47,
+"sec": 6,
+"a": 343.48,
+"b": 346.503,
+"v": "But in the seventh month, they found the weak place.",
+"s": "old 22"
+},
+{
+"i": 48,
+"sec": 6,
+"a": 347.473,
+"b": 354.279,
+"v": "The first attack was thrown back. So Alexander waited three days, for one thing. A flat, calm sea.",
+"s": "calm sea, days passing"
+},
+{
+"i": 49,
+"sec": 6,
+"a": 355.249,
+"b": 364.702,
+"v": "Then two ships dropped bridges onto the broken wall. The first man across was a captain called Admetus. A spear killed him on the stones.",
+"s": "bridge, Admetus"
+},
+{
+"i": 50,
+"sec": 6,
+"a": 365.672,
+"b": 368.225,
+"v": "Alexander was right behind him.",
+"s": "old 23"
+},
+{
+"i": 51,
+"sec": 6,
+"a": 369.195,
+"b": 375.049,
+"v": "At the same moment, his fleet broke into both harbours. Tyre was open from every side.",
+"s": "harbour chain, ships entering"
+},
+{
+"i": 52,
+"sec": 6,
+"a": 376.019,
+"b": 382.542,
+"v": "By evening, it was over. Thousands were dead, and about thirty thousand people were sold as slaves.",
+"s": "old 24"
+},
+{
+"i": 53,
+"sec": 6,
+"a": 383.512,
+"b": 391.153,
+"v": "But the king of Tyre was alive. He was hiding in the one place Alexander would not touch. The temple of Heracles.",
+"s": "temple, king"
+},
+{
+"i": 54,
+"sec": 6,
+"a": 392.123,
+"b": 398.142,
+"v": "And there, seven months after he asked, Alexander finally walked in, and made his offering.",
+"s": "Alexander at the altar"
+},
+{
+"i": 55,
+"sec": 7,
+"a": 400.012,
+"b": 405.754,
+"v": "The siege was over. But one thing did not end that day. Nobody took the road away.",
+"s": "old 25"
+},
+{
+"i": 56,
+"sec": 7,
+"a": 406.724,
+"b": 414.62,
+"v": "And this is the secret that was hidden on the sea floor. Scientists have drilled into the ground here, and read the layers.",
+"s": "drill, core, layers"
+},
+{
+"i": 57,
+"sec": 7,
+"a": 415.59,
+"b": 425.642,
+"v": "For thousands of years, the island had sheltered this water from the waves. And in that quiet water, a bank of sand had been growing, almost to the surface.",
+"s": "sand bank under water"
+},
+{
+"i": 58,
+"sec": 7,
+"a": 426.062,
+"b": 432.767,
+"v": "Except for the last deep stretch by the walls, Alexander had built his road on top of a hidden bridge.",
+"s": "road over the bank"
+},
+{
+"i": 59,
+"sec": 7,
+"a": 433.737,
+"b": 442.362,
+"v": "And once his stones closed the gap, the current began to leave sand against them. A little every year, for more than two thousand years.",
+"s": "old 26"
+},
+{
+"i": 60,
+"sec": 7,
+"a": 442.782,
+"b": 446.166,
+"v": "Until the island was not an island any more.",
+"s": "old 27"
+},
+{
+"i": 61,
+"sec": 7,
+"a": 447.136,
+"b": 455.144,
+"v": "Alexander died nine years later, and his empire broke apart. His road is still there, somewhere under this traffic.",
+"s": "old 28"
+},
+{
+"i": 62,
+"sec": 7,
+"a": 456.114,
+"b": 459.374,
+"v": "He did not only conquer the island. He ended it.",
+"s": "old 29"
+},
+{
+"i": 63,
+"sec": 7,
+"a": 460.344,
+"b": 469.783,
+"v": "Almost eighteen hundred years later, another king could not get his ships past a chain. So he carried them over a hill. That is the next siege.",
+"s": "ships on a hill"
+}
+]

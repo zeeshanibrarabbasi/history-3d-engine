@@ -4,3 +4,7 @@ out/seg_*.mp4
 models/
 videos/*/mix.wav
 videos/*/vo.wav
+videos/*/vo_raw.wav
+out/03/
+out/*.mp4
+out/done_*

@@ -19,3 +19,11 @@
 - **3D artist, objects:** ships, tents, towers may not appear, vanish or jump inside a shot; things that burn or fall carry their fire with them; stones do not float through the sky.
 - **QA:** stills are not enough. Before the final render make a small full draft, look at four frames a second of every shot, and run the jump detector (block difference between neighbouring frames away from cuts).
 - **Camera:** day and night passing must be a soft wave, never a flicker.
+
+## Film 03, full Tyre (8.5 min)
+- Story: every chapter ends on a question that the next one answers; one small request from chapter 1 (to pray in the temple) is only closed in chapter 6, one secret from the first 30 seconds (the sea floor) only in chapter 7; the last line opens the next film.
+- Editor: leave 1 to 3 silent seconds after the biggest actions, so the picture and sound can work alone.
+- 3D: render the picture clean, captions and logo go on afterwards. Close fires need a small light (1/15 of the far value) or faces burn out.
+- 3D: check where the camera stands against the ground height before shots under water.
+- QA: whole film at 4 pictures a second by eye, then the jump finder at 12 a second, then full-size stills of every close shot.
+- Sound: under water the music is dulled and the sea gets a low weight; it comes back on the cut.

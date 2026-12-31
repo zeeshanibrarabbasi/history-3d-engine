@@ -80,6 +80,7 @@ BO=[shell(((Wm[:,ix['fo'+s]]>.35)|((Wm[:,ix['ll'+s]]>.3)&(((V-O['ll'+s])@BD['ll'
 hc=np.array([0,O['he'][1]+1.75,O['he'][2]+.55]);hv=V[used][Wm[used][:,ix['he']]>.9];hc=np.array([0,(hv[:,1].max()+hv[:,1].min())/2+.25,(hv[:,2].max()+hv[:,2].min())/2-.12]);hr=np.array([(hv[:,0].max()-hv[:,0].min())/2,hv[:,1].max()-hc[1],(hv[:,2].max()-hv[:,2].min())/2-.1]);print('head',hc,hr)
 _b=V[used][(tw[used]>.6)&(np.abs(V[used][:,1]-wy)<.3)];wR=[(np.ptp(_b[:,0]))/2+.26,(np.ptp(_b[:,2]))/2+.22,(_b[:,2].max()+_b[:,2].min())/2];print('waist',wR)
 _hy=V[:,1]-hc[1];_hz=V[:,2]-hc[2]
+_ax=np.abs(V[:,0]);BE=shell((Wm[:,ix['he']]>.5)&(_hy<-.30)&(_hy>-1.25)&(_hz>.05)&~((_ax<.30)&(_hy>-.60)&(_hz>.75))&~((_hy>-.52)&(_ax<.62)&(_hz>.55)),.13,2)
 HR=shell((Wm[:,ix['he']]>.6)&((_hy>.40)|((_hz<.12)&(_hy>-.30))|((_hz<-.35)&(_hy>-.75)))&~((_hz>.35)&(_hy<.42)),.14,1)
 class Mesh:
     def __init__(s):s.v=[];s.f=[];s.c=[];s.r=[];s.k=0
@@ -129,25 +130,27 @@ def build(P):
             if k.max()>0:o+=k[:,None]*((v-O[b])@R[b].T+T[b])
         return o
     M=Mesh();v=skin(V[used],Wm[used]);m=-np.ones(len(V),int);m[used]=np.arange(len(used));bf=m[body]
-    col=np.tile(SKIN,(len(used),1));hd=Wm[used][:,ix['he']]>.5;hb=V[used];beard=hd&(hb[:,1]<hc[1]-.42)&(hb[:,2]>hc[2]-.2)&P.get('beard',True);col[beard]=col[beard]*(1 if P.get('kit')=='worker' else .86)+HAIR*(0 if P.get('kit')=='worker' else .14);br=hd&(np.abs(hb[:,1]-(hc[1]+.14))<.03)&(hb[:,2]>hc[2]+.75)
+    col=np.tile(SKIN,(len(used),1));hd=Wm[used][:,ix['he']]>.5;hb=V[used];beard=hd&(hb[:,1]<hc[1]-.42)&(hb[:,2]>hc[2]-.2)&P.get('beard',True);bcol=C(P['hc']) if P.get('hc') else HAIR;col[beard]=col[beard] if P.get('fullb') else col[beard]*(1 if P.get('kit')=='worker' else .86)+HAIR*(0 if P.get('kit')=='worker' else .14);br=hd&(np.abs(hb[:,1]-(hc[1]+.14))<.03)&(hb[:,2]>hc[2]+.75)
     # hidden under clothes: drop those faces
-    hid=(m_cu[used])|((Wm[used][:,ix['pe']]>.45))|((Wm[used][:,ix['ulL']]+Wm[used][:,ix['ulR']]>.4)&(V[used][:,1]>O['ulL'][1]-2.9));kf=~hid[bf].all(1);M.add(v,bf[kf],col,.55)
+    hid=(m_cu[used]&(not P.get('bare')))|((Wm[used][:,ix['pe']]>.45))|((Wm[used][:,ix['ulL']]+Wm[used][:,ix['ulR']]>.4)&(V[used][:,1]>O['ulL'][1]-2.9));kf=~hid[bf].all(1)|bool(P.get('bare'));M.add(v,bf[kf],col,.55)
     for s,g in(('l',0),('r',0)):
         for part,c in((f'helper-{s}-eye',C('#cfc7bb')),):
             if part in G:
                 e=np.array(G[part]);u=np.unique(e);q=-np.ones(len(V),int);q[u]=np.arange(len(u));wv=np.zeros((len(u),len(SG)));wv[:,ix['he']]=1;z=V[u];cc=np.tile(c,(len(u),1));fr=z[:,2]>z[:,2].max()-.035;cc[fr]=C('#1c120c');M.add(skin(z,wv),q[e],cc,.25)
     kit=P.get('kit','mac');cloth=CRIM if kit!='worker' else C('#8a7350');
     if kit=='tyr':cloth=C('#5b2a6b')
+    if P.get('clothc'):cloth=C(P['clothc'])
     if kit!='worker':
         a,f,w=CU;c=np.tile(LIN,(len(a),1));yy=a[:,1]
         if kit=='alex':c=np.where((c==LIN).all(1)[:,None],BRZ,c);M.add(skin(a,w),f,c,np.where((c==BRZ).all(1),.28,.75),np.where((c==BRZ).all(1),.95,0))
         elif kit=='tyr':c=np.where((c==LIN).all(1)[:,None],C('#7a6a58'),c);M.add(skin(a,w),f,c,.7,.05)
         else:M.add(skin(a,w),f,c,.8)
         for a,f,w in GR:M.add(skin(a,w),f,BRZ,.32,.9)
-    else:
+    elif not P.get('bare'):
         a,f,w=CU;M.add(skin(a,w),f,cloth,.9)
-    for a,f,w in SL:M.add(skin(a,w),f,cloth,.9)
-    for a,f,w in BO:M.add(skin(a,w),f,LEA,.8)
+    if not P.get('bare'):
+        for a,f,w in SL:M.add(skin(a,w),f,cloth,.9)
+    for a,f,w in ([] if P.get('barefoot') else BO):M.add(skin(a,w),f,LEA,.8)
     # tunic skirt that follows the legs
     ph=P.get('seed',0);n=72;rg=9;top=wy+.05;L=P.get('sk',4.0 if kit!='worker' else 4.5);c0=O['pe']
     def skirt(L,ex,fold,rg,lo=0):
@@ -164,7 +167,9 @@ def build(P):
                 r+=ex+fold*k*(math.sin(t*9+ph)+.6*math.sin(t*14+ph*2+k*2))
                 Pn[i,j]=hang+d*r
         return Pn
-    Q=skirt(L,.06,.10,rg);v_,f_=grid(Q,True);M.add(v_,f_,cloth,.92);M.add(v_,f_[:,::-1],cloth*.5,.95)
+    Q=skirt(L,.06,.10,rg);v_,f_=grid(Q,True);M.add(v_,f_,cloth,.92);ax_=Q.mean(1,keepdims=True);M.add((ax_+(Q-ax_)*.965).reshape(-1,3),f_[:,::-1],cloth*.5,.95)
+    if kit=='worker' and not P.get('bare'):
+        bl=skirt(.62,.10,0,2);bl[1]=bl[0]-[0,.5,0];bl[:,:,1]+=.34;v_,f_=grid(bl,True);M.add(v_,f_,C(P.get('beltc','#4a2f1c')),.6)
     if kit!='worker':
         Q=skirt(1.95,.13,.02,5)
         for g_ in range(12):
@@ -199,9 +204,11 @@ def build(P):
                 pp.append([b+[.10,0,0],b+d*h*.55+[.26,0,0],b+d*h+[.03,0,0],b+d*h-[.03,0,0],b+d*h*.55-[.26,0,0],b-[.10,0,0]])
             v_,f_=grid(np.array(pp));M.add(hT(v_),f_,np.tile(np.array([cr*.55,cr,cr*1.15,cr*1.15,cr,cr*.55]),(26,1)),.95);M.add(hT(v_),f_[:,::-1],cr*.6,.95)
     else:
-        a,f,w=HR;q=np.sin(a[:,0]*23)*np.sin(a[:,1]*19+a[:,2]*17)*.035;M.add(skin(a+q[:,None]*(a-hc),w),f,HAIR if P.get('hair',P.get('seed',0))%2<1 else C('#4a3222'),.9)
+        a,f,w=HR;q=np.sin(a[:,0]*23)*np.sin(a[:,1]*19+a[:,2]*17)*.035;M.add(skin(a+q[:,None]*(a-hc),w),f,C(P['hc']) if P.get('hc') else HAIR if P.get('hair',P.get('seed',0))%2<1 else C('#4a3222'),.9)
+    if P.get('fullb'):
+        a,f,w=BE;yy=np.clip((hc[1]-.62-a[:,1])/.5,0,1);a=a+np.stack([0*yy,-.42*yy,.20*yy],1)+(np.sin(a[:,0]*31)*np.sin(a[:,1]*27+a[:,2]*21)*.05)[:,None]*[1,.4,1];M.add(skin(a,w),f,C(P['hc']) if P.get('hc') else HAIR,.95)
     if P.get('cloak'):
-        cc=CRIM if kit=='mac' else C('#5b2a6b') if kit=='tyr' else C('#7d1420');wind=P['cloak'];pp=[];a0=(T['uaL']+T['uaR'])/2;bk=R['to']@np.array([0,0,-1.]);sd=R['to']@np.array([1.,0,0]);nx=33;ny=22;LL=P.get('clen',9.2)
+        cc=CRIM if kit=='mac' else C('#5b2a6b') if kit=='tyr' else C('#7d1420');wind=P['cloak'];cc=C(P['cloakc']) if P.get('cloakc') else cc;pp=[];a0=(T['uaL']+T['uaR'])/2;bk=R['to']@np.array([0,0,-1.]);sd=R['to']@np.array([1.,0,0]);nx=33;ny=22;LL=P.get('clen',9.2)
         for i in range(ny):
             k=i/(ny-1);row=[]
             for j in range(nx):
@@ -215,7 +222,7 @@ def build(P):
     if P.get('spear'):
         h=hand('R');d=nz(P['spear']);l=P.get('slen',19);a=h-d*P.get('sdn',8.2);b=a+d*l;v_,f_=tube(a,b,.17,.11,8);M.add(v_,f_,WOOD,.7);v_,f_=tube(b-d*.2,b+d*.75,.24,.16,6);M.add(v_,f_,IRON,.35,.9);v_,f_=tube(b+d*.7,b+d*2.1,.36,.0,4);M.add(v_,f_,IRON*1.2,.25,.95);v_,f_=tube(a,a-d*.9,.2,.03,6);M.add(v_,f_,BRZ,.4,.9)
     if P.get('sword'):
-        h=hand('R');d=nz(P['sword']);v_,f_=tube(h-d*.6,h+d*.5,.13,.13,8);M.add(v_,f_,LEA,.7);sd=nz(np.cross(d,[0,1,.2]));pp=[[h+d*(.5+q*5.2)+sd*w*.30,h+d*(.5+q*5.2)+np.cross(sd,d)*.06,h+d*(.5+q*5.2)-sd*w*.30,h+d*(.5+q*5.2)-np.cross(sd,d)*.06] for q,w in((0,.8),(.4,.75),(.75,1.05),(1,.05))];v_,f_=grid(np.array(pp),True);M.add(v_,f_,IRON*1.3,.18,.98)
+        h=hand('R');d=nz(P['sword']);v_,f_=tube(h-d*.6,h+d*.5,.13,.13,8);M.add(v_,f_,LEA,.7);SL_=P.get('swl',5.2);sd=nz(np.cross(d,[0,1,.2]));pp=[[h+d*(.5+q*SL_)+sd*w*.30,h+d*(.5+q*SL_)+np.cross(sd,d)*.06,h+d*(.5+q*SL_)-sd*w*.30,h+d*(.5+q*SL_)-np.cross(sd,d)*.06] for q,w in((0,.8),(.4,.75),(.75,1.05),(1,.05))];v_,f_=grid(np.array(pp),True);M.add(v_,f_,IRON*1.3,.18,.98)
     if P.get('shield') is not None:
         s='L';nr=nz(P['shield']);c=(T['laL']+T['haL'])/2+nr*.55;r=P.get('sr',3.5);bs=C('#8e2a1d') if kit=='mac' else C('#5b2a6b') if kit=='tyr' else BRZ
         v_,f_,k,t=disc(c,nr,r,.55);M.add(v_,f_[:,::-1],bs,.5 if kit!='alex' else .3,.1 if kit!='alex' else .9)
@@ -226,6 +233,21 @@ def build(P):
             t=q*math.pi/4;g_=np.array([[at(k_,t-h_,.05),at(k_,t,.09),at(k_,t+h_,.05)] for k_,h_ in((.10,.62),(.3,.17),(.5,.055),(.72,.004))]);v_,f_=grid(g_);M.add(v_,f_,em,.32,.9)
         v_,f_=disc(c+nr*.58,nr,r*.15,.12,16,3)[:2];M.add(v_,f_[:,::-1],em,.3,.9)
         M.add(v_-nr*.12,f_,WOOD*.7,.8)
+    if P.get('crown'):
+        g_=[]
+        for t in np.arange(37)*2*math.pi/36:
+            d_=np.array([math.cos(t)*hr[0]*1.16,.62,math.sin(t)*hr[2]*1.14]);k_=.16+.16*(abs(math.sin(t*4))>.8);g_.append([hc+d_,hc+d_*[1.03,1,1.03]+[0,.02,0],hc+d_*[1.03,1,1.03]+[0,k_*1.6,0],hc+d_+[0,k_*1.6,0]])
+        v_,f_=grid(np.array(g_));M.add(hT(v_),f_,C('#e0b040'),.25,.95);M.add(hT(v_),f_[:,::-1],C('#e0b040'),.25,.95)
+    if P.get('club'):
+        h=hand('R');d=nz(P['club']);v_,f_=tube(h-d*.7,h+d*4.6,.20,.62,9);M.add(v_,f_,WOOD*.8,.8)
+    if P.get('hammer'):
+        h=(hand('R')+hand('L'))/2;d=nz(P['hammer']);v_,f_=tube(h-d*1.6,h+d*4.4,.15,.15,7);M.add(v_,f_,WOOD,.7);q=nz(np.cross(d,[1,0,0]));v_,f_=tube(h+d*4.2-q*1.3,h+d*4.2+q*1.3,.72,.72,10);M.add(v_,f_,WOOD*.6,.8)
+    if P.get('chest'):
+        c=(hand('L')+hand('R'))/2+np.array([0,.55,.75]);bx=lambda w,hh,d,o,cl,ro,me:M.add(np.array([[x*w,y*hh,z*d] for x in(-1,1) for y in(-1,1) for z in(-1,1)])[[0,1,3,2, 4,6,7,5, 0,4,5,1, 2,3,7,6, 0,2,6,4, 1,5,7,3]]+c+np.array(o),[[a_,a_+1,a_+2] if q_==0 else [a_,a_+2,a_+3] for a_ in range(0,24,4) for q_ in(0,1)],cl,ro,me)
+        bx(1.35,.62,.8,[0,0,0],C('#5a3418'),.7,0);bx(1.42,.10,.86,[0,.55,0],BRZ,.3,.9);bx(.12,.66,.86,[-.8,0,0],BRZ,.3,.9);bx(.12,.66,.86,[.8,0,0],BRZ,.3,.9)
+        r_=np.random.default_rng(3)
+        for _ in range(26):
+            v_,f_=disc(c+np.array([r_.uniform(-1.15,1.15),.70+r_.uniform(0,.35),r_.uniform(-.6,.6)]),[r_.uniform(-.4,.4),1,r_.uniform(-.4,.4)],.26,.03,9,1)[:2];M.add(v_,f_,C('#ffc63a'),.34,.45)
     if P.get('bow'):
         h=hand('L');d=nz([.40,.10,1]);pp=[h+np.array([0,u*5.2,0])-d*(1-math.cos(u*1.35))*2.0 for u in np.linspace(-1,1,13)]
         for a,b in zip(pp[:-1],pp[1:]):v_,f_=tube(a,b,.15,.15,6);M.add(v_,f_,WOOD,.6)
@@ -239,7 +261,9 @@ def build(P):
             if np.cross(b-a,d_-a)@(a+b+d_)<0:b,d_=d_,b
             ff.append([len(vv),len(vv)+1,len(vv)+2]);vv+=[a,b,d_]
         M.add(np.array(vv)+c,ff,C('#b7a585'),.9)
-    v,f,c,r,pt=M.out();v=v-[0,min(v_y for v_y in [v[:,1].min()] ) if not P.get('spear') else skin(V[used],Wm[used])[:,1].min(),0];return v,f,c,r,pt
+    v,f,c,r,pt=M.out()
+    if P.get('statue'):c=np.tile(C('#d9a441'),(len(c),1))*(.8+.2*c.mean(1,keepdims=True)/max(c.max(),1e-6));r=np.tile([.42,.55],(len(r),1))
+    v=v-[0,min(v_y for v_y in [v[:,1].min()] ) if not P.get('spear') else skin(V[used],Wm[used])[:,1].min(),0];return v,f,c,r,pt
 def lod(ms,n):
     """same cut for every key pose, so the poses can be blended"""
     f,c,r,pt=ms[0][1:];tot=len(f);F=len(ms);VV=[[] for _ in ms];NN=[[] for _ in ms];FF=[];CC=[];RR=[];kv=kf=k=0
@@ -287,12 +311,37 @@ def poses():
     for i in range(8):o[f'alexr{i}']=dict(o[f'run{i}'],kit='alex',beard=False,crest=2,cloak=1.4,clen=9.4,sr=2.7)
     o['herald0']=dict(st,kit='mac',helm=False,uaL=[.42,-.9,-.05],laL=[-.08,-.75,.62],uaR=[-.5,-.45,.75],laR=[-.1,.35,1],cuR=.2,cloak=.3,seed=2)
     o['fall0']=dict(ulL=[.4,-.8,.5],llL=[.2,-.8,-.6],ulR=[-.5,-.9,-.3],llR=[-.2,-.7,-.8],helm=False,uaL=[.9,.5,.2],laL=[.6,.9,.3],uaR=[-.9,.4,-.2],laR=[-.7,.8,.2],cloak=.6,seed=3)
+    rb=dict(kit='worker',sk=8.0,fullb=True)
+    for i in range(8):
+        p=i/8;q=2*math.pi*p;sw=math.sin(q);k=.5-.5*math.cos(q);w=walk(p,.40)
+        # swim: arms reach ahead, sweep to the sides, come back; legs kick
+        o[f'dive{i}']=dict(kit='worker',bare=True,barefoot=True,sk=1.9,clothc='#6a5238',seed=q,hair=0,ulL=[.16,-1,.30*math.sin(2*q)],llL=[.05,-1,.30*math.sin(2*q-1)-.22],ulR=[-.16,-1,-.30*math.sin(2*q)],llR=[-.05,-1,-.30*math.sin(2*q-1)-.22],foL=1.0,foR=1.0,uaL=[.25+.95*k,1-1.15*k,.35*k+.12],laL=[-.05+.75*k,1-1.2*k,.15+.35*k],uaR=[-.25-.95*k,1-1.15*k,.35*k+.12],laR=[.05-.75*k,1-1.2*k,.15+.35*k],cuL=.1,cuR=.1,nod=-.75,lean=-.08)
+        o[f'persw{i}']=dict(walk(p,.42),**rb,off=[0,-.10+.10*math.cos(2*q),0],seed=q,clothc='#1f5a63',beltc='#c79a3a',hc='#17110d',uaL=[.32,-.86,.45],laL=[-.18,.05,1],uaR=[-.32,-.86,.45],laR=[.18,.05,1],cuL=.3,cuR=.3,chest=1,hair=0)
+        o[f'herow{i}']=dict(walk(p,.50),kit='worker',bare=True,off=[0,-.12+.12*math.cos(2*q),0],seed=q,sk=3.4,clothc='#c9a262',cloak=.5,clen=6.8,cloakc='#b98236',hc='#3a2414',fullb=True,uaL=[.75,-.65,.05],laL=[.55,-.55,.35],uaR=[-.42,-.85,.15],laR=[-.10,.55,.85],club=[-.25,.75,-.6],cuL=.35)
+    for i in range(4):
+        q=i/4*2*math.pi;sn=math.sin(q);cs=math.cos(q)
+        o[f'cut{i}']=dict(kit='worker',bare=True,barefoot=True,sk=1.9,clothc='#6a5238',seed=q,hair=0,ulL=[.2,-.9,.35+.12*sn],llL=[.1,-.8,-.55],ulR=[-.22,-1,-.05-.12*sn],llR=[-.1,-.8,-.6],foL=.8,foR=.8,uaL=[.30,.10,1],laL=[-.35,.25,1],uaR=[-.55,-.25+.05*sn,.75+.22*sn],laR=[.45,.12,.9],sword=[.95,.20,.25],swl=2.1,nod=.05,lean=.10)
+        o[f'haul{i}']=dict(ulL=[.18,-.85,.50],llL=[.05,-1,-.05],ulR=[-.18,-.95,-.10],llR=[-.05,-.85,-.55],kit='worker',seed=q,hair=0,lean=-.22+.16*sn,plean=-.05,uaL=[.18,-.40,.95-.1*sn],laL=[-.22,-.02-.12*sn,1],uaR=[-.22,-.62,.75-.25*sn],laR=[.12,.05,1],cuL=1,cuR=1)
+        o[f'burn{i}']=dict(ulL=[.25,-1,.28*sn],llL=[.05,-1,-.35],ulR=[-.25,-1,-.28*sn],llR=[-.05,-1,-.35],kit='mac',helm=False,seed=q,hair=0,uaL=[.6,.25+.45*sn,.35],laL=[-.65,.55,.25+.2*cs],uaR=[-.6,.25-.45*sn,.35],laR=[.65,.55,.25-.2*cs],tw=.35*sn,lean=.18*cs-.05,nod=-.2+.2*sn,cuL=.4,cuR=.4)
+    for i,(a,b,c_) in enumerate(((1.0,1.05,-.3),(.75,1.0,.0),(-.35,.35,1.0),(.35,.8,.7))):
+        o[f'hamr{i}']=dict(ulL=[.24,-.95,.22],llL=[.05,-1,-.10],ulR=[-.24,-.95,-.12],llR=[-.05,-1,-.25],kit='worker',seed=1.0,hair=0,lean=(-.16,-.05,.38,.12)[i],uaL=[.22,a,.75],laL=[-.35,b*.7,.65 if i<2 else 1],uaR=[-.22,a-.1,.75],laR=[.35,b*.7-.1,.65 if i<2 else 1],hammer=[0,(.55,.9,.10,.7)[i],(-.85,-.1,1,.75)[i]])
+    o['pour0']=dict(st,kit='tyr',uaL=[.35,-.55,.85],laL=[-.05,-.10,1],uaR=[-.35,-.55,.85],laR=[.05,-.10,1],lean=.24,nod=.25,cuL=.6,cuR=.6,seed=6)
+    o['king0']=dict(st,**rb,clothc='#6a2380',beltc='#c79a3a',cloak=.12,clen=9.8,cloakc='#3d1450',crown=1,hc='#8b8378',uaL=[.42,-.9,.12],laL=[-.55,-.10,.8],uaR=[-.42,-.9,.12],laR=[.55,-.05,.8],seed=2)
+    o['kingp']=dict(o['king0'],uaR=[-.55,.05,1],laR=[-.20,.12,1],cuR=.15)
+    o['seer0']=dict(st,**rb,clothc='#d9d2c0',beltc='#8a5a2a',hc='#c9c4b8',cloak=.1,clen=9.4,cloakc='#b9b09a',uaL=[.55,-.35,.75],laL=[.05,.55,.9],uaR=[-.55,-.45,.75],laR=[-.05,.45,.9],cuL=.1,cuR=.1,seed=3)
+    o['parm0']=dict(st,kit='mac',helm=False,fullb=True,hc='#9a958c',cloak=.3,clen=9.8,uaL=[.42,-.9,-.05],laL=[-.35,-.5,.75],uaR=[-.45,-.55,.7],laR=[-.05,.30,1],cuR=.15,seed=5)
+    o['env0']=dict(st,**rb,clothc='#6a2f78',beltc='#c79a3a',hc='#1d1511',uaL=[.42,-.88,.15],laL=[-.35,.0,.9],uaR=[-.45,-.6,.65],laR=[-.05,.35,1],cuR=.12,cuL=.3,seed=4)
+    o['persn0']=dict(st,**rb,clothc='#17505c',beltc='#c79a3a',hc='#17110d',cloak=.15,clen=9.6,cloakc='#a56a1e',crown=1,uaL=[.6,-.55,.6],laL=[.15,.10,1],uaR=[-.6,-.55,.6],laR=[-.15,.10,1],cuL=.1,cuR=.1,seed=5)
+    o['perst0']=dict(o['persw0'],**st,off=[0,0,0])
+    o['stat0']=dict(o['herow0'],statue=1,**dict(st),off=[0,0,0],cloak=.12,seed=1)
+    o['kneel0']=dict(kit='worker',ulL=[.2,-.35,.9],llL=[.05,-1,-.05],ulR=[-.15,-1,.05],llR=[-.05,-.12,-1],foR=1.2,lean=.28,nod=.35,uaL=[.35,-.6,.7],laL=[-.45,.25,.8],uaR=[-.35,-.6,.7],laR=[.45,.25,.8],cuL=.2,cuR=.2,sk=5.6,clothc='#8d7f9c',hc='#2a1c14',seed=2)
+    o['alexo']=dict(o['alex'],uaR=[-.40,-.25,1],laR=[.05,.25,1],uaL=[.40,-.25,1],laL=[-.05,.25,1],cuL=.15,cuR=.15,look=0,nod=.05)
     o['arch0']=dict(st,kit='tyr',uaL=[.55,.10,1],laL=[.40,.12,1],uaR=[-.95,.05,-.1],laR=[.55,.12,.9],tw=-.25,look=.2,seed=6,bow=1)
     return o
 if __name__=='__main__':
     PO=poses();blob=bytearray();idx={};sc=10.2/(H1-H0);KD={}
-    for n in PO:KD.setdefault(re.sub(r'\d+$','',n) if re.sub(r'\d','',n) in('march','carry','run','row','alexr','alexw') else n,[]).append(n)
-    LODS={'march':(13000,1500),'carry':(12000,1400),'run':(13000,1600),'guard':(13000,1500),'tyr':(13000,1500),'row':(9000,900),'alex':(0,),'alexp':(0,),'alexr':(20000,),'alexw':(20000,),'herald':(12000,),'fall':(6000,),'arch':(13000,1500)}
+    for n in PO:KD.setdefault(re.sub(r'\d+$','',n) if re.sub(r'\d','',n) in('march','carry','run','row','alexr','alexw','dive','persw','herow','cut','haul','burn','hamr') else n,[]).append(n)
+    LODS={'march':(13000,1500),'carry':(12000,1400),'run':(13000,1600),'guard':(13000,1500),'tyr':(13000,1500),'row':(9000,900),'alex':(0,),'alexp':(0,),'alexr':(20000,),'alexw':(20000,),'herald':(12000,),'fall':(6000,),'arch':(13000,1500),'dive':(15000,2500),'persw':(13000,),'herow':(18000,),'cut':(15000,),'haul':(12000,1400),'burn':(13000,1500),'hamr':(12000,),'pour':(13000,1500),'king':(18000,),'kingp':(18000,),'seer':(18000,),'parm':(18000,),'env':(14000,),'persn':(16000,),'perst':(13500,),'stat':(20000,),'kneel':(10000,1300),'alexo':(0,)}
     def put(a):
         while len(blob)%4:blob.append(0)
         o=len(blob);blob.extend(a.tobytes());return o
