@@ -305,7 +305,7 @@ def aim(o, p, t, roll=0.):
 def haze(dens=.004, col=(1, .85, .7)):
     pass
 def setup(w=1280, h=720, spp=20, exposure=0., look='AgX - Medium High Contrast'):
-    s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .12; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'
+    s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .07; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'
     try: c.denoising_quality = 'FAST'; c.denoising_prefilter = 'FAST'
     except Exception as e: print(e)
     c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 2; c.transparent_max_bounces = 8; c.caustics_reflective = False; c.caustics_refractive = False; c.sample_clamp_indirect = 4; c.use_light_tree = False
