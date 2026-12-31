@@ -1,7 +1,7 @@
 import sys, os, time
 from lib import *
 FPS = 24
-SH = dict(A=(0, 8.5), D=(8.5, 14), E=(14, 19), F=(19, 23.5), G=(23.5, 28), H=(28, 33.5), I=(33.5, 39.5), J=(39.5, 45), K=(45, 50), L=(50, 59.5))
+SH = dict(A=(0, 8.5), D=(8.5, 14), E=(14, 19), F=(19, 23.5), G=(23.5, 27.75), M=(27.75, 33.25), H=(33.25, 38.75), I=(38.75, 44.75), J=(44.75, 50.25), K=(50.25, 55.25), L=(55.25, 64.75))
 SP = .62
 def shake(t, a, s=0):
     f = lambda *q: a * sum(k * math.sin(t * w + p + s) for w, p, k in q)
@@ -132,7 +132,7 @@ def build(s, W, H, spp):
             return np.minimum(d, .085)
         def anim_(t): x = x_(t); tr.at(x, .17 - .05, .008 * math.sin(t * 17)); near = math.exp(-((x + 8) / 14) ** 2); aim(cam, Vector((-.6 + .25 * t, -2.75, .42)) + shake(t, .004 + .017 * near), (5.2, -.3, .62 + .12 * near), 0); cam.data.dof.focus_distance = 4.; cam.data.dof.aperture_fstop = 2.8
         def upd(t): x = x_(t); deform(xs, rl, dfl(x, xs)); sl.put(dfl(x, sl.x)); fly(cl, t, -.11); rn(t)
-    if s in 'FG':
+    if s in 'FGM':
         sky(22, 146, .11, 4.8, (1, .80, .58)); gd = Ground(-.42, .8, amp=.05, xr=(-6, 45)); scenery(gd); xs, rl = rails(80, mat_rail(), .2, -8); sl = Sleepers(-6 * SP, 70); rk = mat_rock('round'); core(-5, 44, top=-.13); cam = camera(32); P = bedpts(-1.6, 12.5, 88, rr=.05); st = Stones(len(P), False, rk, (.040, .066), 2); Q = bedpts(12.5, 34, 60, rr=.05); q = Stones(len(Q), False, rk, (.05, .075), 1)
     if s == 'F':
         T = .25 + (P[:, 0] + 1.6) / 14.1 * 2.9 + R.uniform(0, .55, len(P)); TQ = 2.9 + (Q[:, 0] - 12.5) / 21 * .9; hgt = R.uniform(2.6, 3.4, len(P)); vx = R.normal(.5, .35, len(P)); vy = R.normal(0, .25, len(P)); sp_ = R.normal(0, 6, (len(P), 3)); q.o.hide_render = False
@@ -141,11 +141,38 @@ def build(s, W, H, spp):
             a = T - t; f = np.maximum(a, 0); b = np.maximum(-a, 0); X = P.copy(); X[:, 2] += np.minimum(4.9 * f * f, 3.3) + .05 * np.abs(np.sin(np.minimum(b, .3) * 10.5)) * np.exp(-7 * b) * (a < 0); X[:, 0] -= vx * f; X[:, 1] += vy * f; X[4.9 * f * f > hgt, 2] = -40; st.put(X, st.rot + sp_ * f[:, None])
             a = np.maximum(TQ - t, 0); Y = Q.copy(); Y[:, 2] += 4.9 * a * a; Y[4.9 * a * a > 3, 2] = -40; q.put(Y); sl.put()
     if s == 'G':
-        q.put(Q); wn = lambda x, t: float(ss(.7, 4.6, t)) * .55 * np.sin(x * .55 + .6) * ss(-3, 3, x); ph = R.uniform(0, 6.28, len(P)); out = np.sign(P[:, 1]) * ss(1.0, 2.2, np.abs(P[:, 1])); lz = R.uniform(.2, 1.5, len(P)); roll = R.random(len(P)) < .45
-        def anim_(t): aim(cam, Vector((-1.0 + .25 * t, -2.5, 1.25 - .06 * t)) + shake(t, .007), (5.2, .05, -.12), .01 * math.sin(t * 3)); cam.data.dof.focus_distance = 4.6; cam.data.dof.aperture_fstop = 3.2
+        # close on the shoulder: worn, round river stones; two lose their seat and roll off
+        q.put(Q); sl.put(); keep = ~((np.abs(P[:, 0] - 1.0) < .75) & (P[:, 1] < -1.25) & (P[:, 1] > -2.75)); st.put(np.where(keep[:, None], P, [0, 0, -60])); top = lambda y: bed_h(np.abs(y), -.03)
+        g_ = []
+        for i in range(4000):
+            x, y = R.uniform(.25, 1.75), R.uniform(-2.75, -1.25); rr = R.uniform(.045, .072)
+            if all((x - u) ** 2 + (y - v) ** 2 > (.80 * (rr + w)) ** 2 for u, v, w in g_): g_.append((x, y, rr))
+        g_ = np.array(g_); n = len(g_); bed = Stones(n, False, rk, (.05, .06), 4); bed.V *= (g_[:, 2] / bed.r)[:, None, None]; bed.rot[:, :2] = R.normal(0, .35, (n, 2)); B = np.stack([g_[:, 0], g_[:, 1], top(g_[:, 1]) + R.uniform(-.012, .012, n)], 1); bed.put(B)
+        hr = np.array([.066, .060, .052, .056]); hx = np.array([.93, 1.10, .80, 1.24]); hy = np.array([-1.42, -1.36, -1.62, -1.50]); T0 = np.array([1.55, 2.30, 2.55, 2.85]); hv = np.array([-.06, .08, -.10, .06]); he = Stones(4, False, rk, (.05, .06), 4); he.V *= (hr / he.r)[:, None, None]; he.rot[:] = R.normal(0, .3, (4, 3))
+        def rest(x, y, rad):                                     # height at which a ball of this size sits on the stones below it
+            d2 = (B[:, 0] - x) ** 2 + (B[:, 1] - y) ** 2; R2 = (g_[:, 2] * .82 + rad * .80) ** 2; h = np.where(d2 < R2, B[:, 2] + np.sqrt(np.maximum(R2 - d2, 0)), -9); return max(h.max(), float(top(np.array(y))) + rad * .5)
+        nt = int(4.6 * 240); H = np.zeros((nt, 4, 3)); An = np.zeros((nt, 4))
+        for i in range(4):
+            u = np.arange(nt) / 240 - T0[i]; dist = np.where(u > 0, .5 * .95 * np.minimum(u, .9) ** 2 + .95 * .9 * np.maximum(u - .9, 0), .012 * ss(-.5, 0, u)); y = hy[i] - dist; x = hx[i] + hv[i] * dist * 2 + .025 * np.sin(dist * 14 + i) * ss(0, .2, dist); z = np.array([rest(a_, b_, hr[i]) for a_, b_ in zip(x, y)])
+            w = np.hanning(31); w /= w.sum(); z = np.convolve(np.pad(z, 15, mode='edge'), w, 'valid'); H[:, i] = np.stack([x, y, z], 1); An[:, i] = dist / (hr[i] * .9)
+        def anim_(t): e = float(ss(0, 4.3, t)); aim(cam, Vector((.42 + .10 * e, -2.62 + .02 * e, .02 + .05 * e)) + shake(t, .0015), (1.10, -1.60 - .06 * e, -.02 - .05 * e)); cam.data.lens = 40; cam.data.dof.focus_distance = 1.12; cam.data.dof.aperture_fstop = 4.5
         def upd(t):
-            y = wn(P[:, 0], t); g = np.maximum(t - .35 - lz * .8, 0); r_ = roll * np.abs(out) * np.minimum(g * .75, 1.5); X = P.copy(); X[:, 1] += y * (1 - .5 * np.abs(out)) + np.sign(P[:, 1]) * r_; X[:, 2] = np.where(r_ > .002, np.maximum(bed_h(np.abs(X[:, 1]), -.03) + .02, -.37), X[:, 2]); b = .012 * np.sin(t * 33 + ph); X[:, 2] += b; ro = st.rot.copy(); ro[:, 0] -= np.sign(P[:, 1]) * r_ / .05; ro[:, 2] += y; st.put(X, ro)
-            d = lambda u: .05 * float(ss(1, 4.6, t)) + .015 * np.sin(u * 3 + t * 21); deform(xs, rl, d(xs), wn(xs, t)); sl.put(d(sl.x), wn(sl.x, t), np.gradient(wn(sl.x, t), SP))
+            j = min(max(t, 0) * 240, nt - 1.001); k = int(j); f = j - k; X = H[k] * (1 - f) + H[k + 1] * f; A = An[k] * (1 - f) + An[k + 1] * f; m = eul(he.rot); c, z_ = np.cos(A), np.sin(A); Rx = np.zeros((4, 3, 3)); Rx[:, 0, 0] = 1; Rx[:, 1, 1] = c; Rx[:, 1, 2] = -z_; Rx[:, 2, 1] = z_; Rx[:, 2, 2] = c; setv(he.o, (np.einsum('nij,njk,nvk->nvi', Rx, m, he.V) + X[:, None]).reshape(-1, 3))
+    if s == 'M':
+        # a train rolls over: every bogie squeezes the round stones out and shoves the track a little further
+        q.put(Q); mb = True; tr = Cars(2); v = 14.; x_ = lambda t: 13.2 - v * t; off = np.array([LN / 2 - 4.7, LN / 2 + 4.7, LN * 1.5 + .7 - 4.7, LN * 1.5 + .7 + 4.7]); wt = np.array([.16, .22, .30, .32]); hit = lambda x, i: (13.2 + off[i] - x) / v
+        shp = lambda x: .50 * np.sin(np.asarray(x) * .55 + .6) * ss(-3, 3, x)
+        wn = lambda x, t: shp(x) * sum(wt[i] * ss(-.05, .42, t - hit(x, i)) for i in range(4))
+        N_ = len(P); side = np.sign(P[:, 1]); out = ss(.95, 2.0, np.abs(P[:, 1])); roll = R.random(N_) < .55; st_ = np.stack([hit(P[:, 0], i) + R.uniform(-.03, .22, N_) for i in range(4)]); go = np.stack([R.uniform(.10, .55, N_) * (R.random(N_) < .6) for i in range(4)]) * roll * (.25 + .75 * out); hop = R.uniform(.02, .16, (4, N_)) * (R.random((4, N_)) < .5) * out; dur = R.uniform(.45, .95, (4, N_)); ph = R.uniform(0, 6.28, N_)
+        def anim_(t):
+            x = x_(t); tr.at(x, .17); e = float(ss(2.35, 4.3, t))
+            for i, (r_, b_, w_) in enumerate(tr.c):
+                xa, xb = x + off[2 * i], x + off[2 * i + 1]; ya, yb = float(wn(np.array(xa), t)), float(wn(np.array(xb), t)); r_.location.y = (ya + yb) / 2; r_.rotation_euler = (0, 0, math.pi + math.atan2(yb - ya, 9.4)); b_.rotation_euler = (.022 * math.sin(t * 5.2 + i * 2), 0, 0)
+            k = float(ss(9, 1, x) * ss(-33, -24, x)); aim(cam, Vector((-1.1 + .35 * e, -3.30 + .55 * e, .42 + 1.05 * e)) + shake(t, .0015 + .008 * k), (4.6 + .8 * e, -.75 + .75 * e, .40 - .50 * e)); cam.data.lens = 30; cam.data.dof.focus_distance = 5.; cam.data.dof.aperture_fstop = 3.5
+        def upd(t):
+            u = np.clip((t - st_) / dur, 0, 1); r_ = (go * (1 - (1 - u) ** 2)).sum(0); z = (hop * 4 * u * (1 - u)).sum(0); near = np.exp(-((P[:, 0][None] - (x_(t) + off)[:, None]) / 1.3) ** 2).sum(0)
+            y = wn(P[:, 0], t); X = P.copy(); X[:, 1] += y * (1 - .45 * out) + side * r_; X[:, 2] = np.where(r_ > .004, np.maximum(bed_h(np.abs(X[:, 1]), -.03) + .015, -.37), X[:, 2]) + z + .010 * near * np.sin(t * 70 + ph); ro = st.rot.copy(); ro[:, 0] -= side * r_ / .052; st.put(X, ro)
+            sag = lambda u_: .035 * np.exp(-((u_[:, None] - (x_(t) + off)[None]) / 1.4) ** 2).sum(1) + .035 * sum(wt[i] * ss(0, .4, t - hit(u_, i)) for i in range(4)) * (1 + .6 * np.sin(u_ * 1.7)); ys = wn(sl.x, t); deform(xs, rl, sag(xs), wn(xs, t)); sl.put(sag(sl.x), ys, np.gradient(ys, SP))
     if s == 'H':
         sky(25, 150, .11, 5., (1, .82, .60)); gd = Ground(-.42, 0., amp=.05, xr=(-6, 45)); scenery(gd); xs, rl = rails(80, mat_rail(), .2, -8); sl = Sleepers(-6 * SP, 70); sl.put(); rk = mat_rock('sharp'); core(-5, 60, top=-.12); cam = camera(48); tr = Cars(2); mb = True
         ballast(True, rk, (-1.2, 7), (7, 36), 118, 78); n = 900; P = bedpts(-.2, 4.6, 75, ymax=2.1, top=.005)[:n]; n = len(P); st = Stones(n, True, rk, (.038, .062), 2); T = R.uniform(.05, 1.9, n); sp_ = R.normal(0, 7, (n, 3)); vv = R.normal(0, .3, (n, 2)); v = 13.; x_ = lambda t: 14 - v * (t - 2.6)
@@ -182,7 +209,7 @@ def build(s, W, H, spp):
     if s == 'L':
         mb = True; sky(7, 118, .17, 4.6, (1., .62, .34)); gd = Ground(-.42, 0., amp=.05, xr=(-6, 60)); scenery(gd); xs, rl = rails(110, mat_rail(), .3, -8); sl = Sleepers(-6 * SP, 90); sl.put(); rk = mat_rock('sharp'); core(-5, 75, half=1.95, top=-.10); ballast(True, rk, (-1.2, 8), (8, 50), 112, 62, half=1.95, top=-.02); tr = Cars(2); cam = camera(27); v = 13.; x_ = lambda t: 56 - v * t; cam.data.dof.aperture_fstop = 2.
         def anim_(t): x = x_(t); tr.at(x, .17, .004 * math.sin(t * 15)); k = math.exp(-((x + 14) / 13) ** 2); e = float(ss(0, 9, t)); aim(cam, Vector((0, -2.55 + .1 * e, .40)) + shake(t, .0012 + .010 * k), (9, -.1, .95 + .1 * e)); cam.data.dof.focus_distance = max(4.5, min(x + 1, 30)) if x > 2 else 4.5 + 6 * float(ss(-2, -34, x))
-    n = round((t1 - t0) * FPS); S.frame_start = 0; S.frame_end = n - 1; mv = [cam] + (tr.objs() if s in 'ABCEHL' else [])
+    n = round((t1 - t0) * FPS); S.frame_start = 0; S.frame_end = n - 1; mv = [cam] + (tr.objs() if s in 'ABCEHLM' else [])
     for f in range(-1, n + 1):
         anim_(f / FPS)
         for o in mv: o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_quaternion' if o is cam else 'rotation_euler', frame=f)
