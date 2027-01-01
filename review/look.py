@@ -32,7 +32,9 @@ def film(v,out,script=None):
     P.append({'text':f'The film lasts {dur} seconds. Watch it to the end, then judge it by the ten rules.'});a,who=ask(P,schema(M));os.remove(t)
     if a:
         a['faults']=[q for q in a['faults'] if 0<=q['t']<=dur+.5 and q['sure']>=.5]
-        if a['verdict']=='send back' and not any(q['severity']=='high' for q in a['faults']):a['verdict']='pass'
+        for q in a['faults']:                       # the eye is polite; these rules are not negotiable
+            if q['rule'] in(1,2,3,7) and q['severity']=='medium' and q['sure']>=.7:q['severity']='high'
+        a['verdict']='send back' if any(q['severity']=='high' for q in a['faults']) else 'pass'
     json.dump({'seen':bool(a),'by':who,**(a or {})},open(out+'/look.json','w'),indent=1);return a,who
 def plan(f,out='.'):
     a,who=ask([{'text':open(H+'/EDITOR.md').read()},{'text':'Nothing is built yet. This is only the script. Judge rules 1 to 5 and 10. Use t as the line number. In "storyboard" write for every line what the viewer sees while it is spoken, where the cut falls and the one sound that matters.\n\n'+open(f).read()}],schema({'storyboard':{'type':'ARRAY','items':{'type':'OBJECT','properties':{'line':{'type':'STRING'},'picture':{'type':'STRING'},'cut':{'type':'STRING'},'sound':{'type':'STRING'}},'required':['line','picture','cut','sound']}}}));json.dump({'seen':bool(a),'by':who,**(a or {})},open(out+'/plan.json','w'),indent=1);return a,who
