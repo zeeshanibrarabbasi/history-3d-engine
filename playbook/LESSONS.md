@@ -27,3 +27,11 @@
 - 3D: check where the camera stands against the ground height before shots under water.
 - QA: whole film at 4 pictures a second by eye, then the jump finder at 12 a second, then full-size stills of every close shot.
 - Sound: under water the music is dulled and the sea gets a low weight; it comes back on the cut.
+
+## From the owner, full Tyre version 1 ("story very good, but I will not upload with these faults")
+- **Sound:** music must never stop or start with the cut. Long cues (20 for 8.5 minutes), 3 to 5 seconds of equal-power crossfade, the old track goes dull while the new one arrives, one slow hand on the fader (about 6 dB lower under the voice, 0.8 s ramps), no silences made on purpose. Tracks with real pauses inside are not used as beds. Check with `src/audio/cont.py`.
+- **3D artist, ships:** a ship needs 90 units of width and 98 of length in a fleet; through a 56-wide harbour mouth only single file. Run `src/03/hits.py` on every shot; only wanted collisions may stay in the list.
+- **3D artist, walls:** a wall that ships attack rises straight out of the water. The beam stops on the face of the stone, the wall breaks block by block, the blocks lie down on real ground, dust has the colour of the stone and never hides the picture.
+- **Storyboard, opening:** something must change on the screen every 2 to 3 seconds in the first 30 seconds: street, flood, island out of the sea, the man, the fall, the breach, the fire ship.
+- **Humour:** dry and dark, on the words of the narrator, told by the picture alone. The joke must be readable at phone size: one gag per shot, camera still, bodies in profile.
+- **Editor:** re-render only changed shots (`src/03/changed.py`, `render_changed.py`), the rest is taken from the last clean version.

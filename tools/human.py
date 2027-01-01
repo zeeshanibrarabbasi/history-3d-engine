@@ -132,7 +132,7 @@ def build(P):
     M=Mesh();v=skin(V[used],Wm[used]);m=-np.ones(len(V),int);m[used]=np.arange(len(used));bf=m[body]
     col=np.tile(SKIN,(len(used),1));hd=Wm[used][:,ix['he']]>.5;hb=V[used];beard=hd&(hb[:,1]<hc[1]-.42)&(hb[:,2]>hc[2]-.2)&P.get('beard',True);bcol=C(P['hc']) if P.get('hc') else HAIR;col[beard]=col[beard] if P.get('fullb') else col[beard]*(1 if P.get('kit')=='worker' else .86)+HAIR*(0 if P.get('kit')=='worker' else .14);br=hd&(np.abs(hb[:,1]-(hc[1]+.14))<.03)&(hb[:,2]>hc[2]+.75)
     # hidden under clothes: drop those faces
-    hid=(m_cu[used]&(not P.get('bare')))|((Wm[used][:,ix['pe']]>.45))|((Wm[used][:,ix['ulL']]+Wm[used][:,ix['ulR']]>.4)&(V[used][:,1]>O['ulL'][1]-2.9));kf=~hid[bf].all(1)|bool(P.get('bare'));M.add(v,bf[kf],col,.55)
+    hid=(m_cu[used]&(not P.get('bare')))|((Wm[used][:,ix['pe']]>.45))|((Wm[used][:,ix['ulL']]+Wm[used][:,ix['ulR']]>.4)&(V[used][:,1]>O['ulL'][1]-2.9));kf=~hid[bf].all(1)|bool(P.get('bare') or P.get('nohide'));M.add(v,bf[kf],col,.55)
     for s,g in(('l',0),('r',0)):
         for part,c in((f'helper-{s}-eye',C('#cfc7bb')),):
             if part in G:
@@ -336,12 +336,23 @@ def poses():
     o['stat0']=dict(o['herow0'],statue=1,**dict(st),off=[0,0,0],cloak=.12,seed=1)
     o['kneel0']=dict(kit='worker',ulL=[.2,-.35,.9],llL=[.05,-1,-.05],ulR=[-.15,-1,.05],llR=[-.05,-.12,-1],foR=1.2,lean=.28,nod=.35,uaL=[.35,-.6,.7],laL=[-.45,.25,.8],uaR=[-.35,-.6,.7],laR=[.45,.25,.8],cuL=.2,cuR=.2,sk=5.6,clothc='#8d7f9c',hc='#2a1c14',seed=2)
     o['alexo']=dict(o['alex'],uaR=[-.40,-.25,1],laR=[.05,.25,1],uaL=[.40,-.25,1],laL=[-.05,.25,1],cuL=.15,cuR=.15,look=0,nod=.05)
+    # comedy on the wall: laughing, a man playing a donkey, his rider, donkey ears, looking down
+    for i in range(4):
+        q=i/4*2*math.pi;sn=math.sin(q)
+        o[f'laf{i}']=dict(st,kit='tyr',uaL=[.42,-.62,.62],laL=[-.62,.05+.1*sn,.45],uaR=[-.42,-.62,.62],laR=[.62,-.05+.1*sn,.45],lean=.26+.24*sn,nod=.10-.30*sn,cuL=.3,cuR=.3,seed=q,helm=False)
+        o[f'lap{i}']=dict(st,kit='tyr',uaL=[.55,-.75,.35],laL=[-.55,-.35,.55],uaR=[-.50,.15+.05*sn,.85],laR=[-.05,.10,1],cuR=.12,lean=-.16+.14*sn,nod=-.18+.12*sn,seed=q)
+    o['ears0']=dict(st,kit='tyr',helm=False,uaL=[.80,.55,.05],laL=[-.45,.85,.0],uaR=[-.80,.55,.05],laR=[.45,.85,.0],cuL=.05,cuR=.05,haL=[.05,1,.05],haR=[-.05,1,.05],lean=.10,nod=.12,seed=2)
+    o['four0']=dict(kit='tyr',nohide=True,helm=False,ulL=[.12,-.98,.18],llL=[.02,-.10,-1],ulR=[-.12,-.98,.05],llR=[-.02,-.10,-1],foL=1.2,foR=1.2,plean=.9,lean=1.42,nod=.25,uaL=[.12,-1,.08],laL=[.0,-1,.05],uaR=[-.12,-1,.12],laR=[.0,-1,.02],cuL=.1,cuR=.1,seed=3,sk=2.6)
+    o['ride0']=dict(kit='tyr',nohide=False,ulL=[.62,-.45,.62],llL=[.10,-1,-.25],ulR=[-.62,-.45,.62],llR=[-.10,-1,-.25],uaL=[.35,-.6,.6],laL=[-.1,-.1,1],uaR=[-.55,.75,.1],laR=[-.15,1,.15],cuL=.8,cuR=.9,lean=-.14,nod=-.10,seed=4)
+    o['peek0']=dict(st,kit='tyr',uaL=[.40,-.72,.60],laL=[-.05,-.55,.8],uaR=[-.40,-.72,.60],laR=[.05,-.55,.8],lean=.52,nod=.62,cuL=.4,cuR=.4,seed=5)
+    o['bab0']=dict(o['tyr2'],clothc='#24508a',fullb=True,hc='#1a120c',seed=3)
+    o['babs0']=dict(st,kit='tyr',clothc='#24508a',helm=False,fullb=True,hc='#2a1e16',uaL=[.42,-.9,.05],laL=[-.05,-.95,.25],uaR=[-.42,-.9,.05],laR=[.05,-.95,.25],lean=.16,nod=.42,seed=4)
     o['arch0']=dict(st,kit='tyr',uaL=[.55,.10,1],laL=[.40,.12,1],uaR=[-.95,.05,-.1],laR=[.55,.12,.9],tw=-.25,look=.2,seed=6,bow=1)
     return o
 if __name__=='__main__':
     PO=poses();blob=bytearray();idx={};sc=10.2/(H1-H0);KD={}
-    for n in PO:KD.setdefault(re.sub(r'\d+$','',n) if re.sub(r'\d','',n) in('march','carry','run','row','alexr','alexw','dive','persw','herow','cut','haul','burn','hamr') else n,[]).append(n)
-    LODS={'march':(13000,1500),'carry':(12000,1400),'run':(13000,1600),'guard':(13000,1500),'tyr':(13000,1500),'row':(9000,900),'alex':(0,),'alexp':(0,),'alexr':(20000,),'alexw':(20000,),'herald':(12000,),'fall':(6000,),'arch':(13000,1500),'dive':(15000,2500),'persw':(13000,),'herow':(18000,),'cut':(15000,),'haul':(12000,1400),'burn':(13000,1500),'hamr':(12000,),'pour':(13000,1500),'king':(18000,),'kingp':(18000,),'seer':(18000,),'parm':(18000,),'env':(14000,),'persn':(16000,),'perst':(13500,),'stat':(20000,),'kneel':(10000,1300),'alexo':(0,)}
+    for n in PO:KD.setdefault(re.sub(r'\d+$','',n) if re.sub(r'\d','',n) in('march','carry','run','row','alexr','alexw','dive','persw','herow','cut','haul','burn','hamr','laf','lap') else n,[]).append(n)
+    LODS={'march':(13000,1500),'carry':(12000,1400),'run':(13000,1600),'guard':(13000,1500),'tyr':(13000,1500),'row':(9000,900),'alex':(0,),'alexp':(0,),'alexr':(20000,),'alexw':(20000,),'herald':(12000,),'fall':(6000,),'arch':(13000,1500),'dive':(15000,2500),'persw':(13000,),'herow':(18000,),'cut':(15000,),'haul':(12000,1400),'burn':(13000,1500),'hamr':(12000,),'pour':(13000,1500),'king':(18000,),'kingp':(18000,),'seer':(18000,),'parm':(18000,),'env':(14000,),'persn':(16000,),'perst':(13500,),'stat':(20000,),'kneel':(10000,1300),'alexo':(0,),'laf':(14000,1600),'lap':(14000,1600),'ears':(15000,),'four':(15000,),'ride':(15000,),'peek':(14000,),'bab':(11000,1300),'babs':(11000,1300)}
     def put(a):
         while len(blob)%4:blob.append(0)
         o=len(blob);blob.extend(a.tobytes());return o

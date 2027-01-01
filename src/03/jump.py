@@ -2,6 +2,7 @@
 import sys,json,time,base64,subprocess,os,io
 import numpy as np
 from PIL import Image
+sys.path.insert(0,"src/03");from changed import CH
 L=json.load(open('videos/03-tyre-full/shots.json'))['L']
 if sys.argv[1]!='report':
     from playwright.sync_api import sync_playwright as P
@@ -11,7 +12,7 @@ if sys.argv[1]!='report':
       with P() as p:
         b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page();g.set_default_timeout(200000);g.goto(f'http://localhost:{port}/videos/03-tyre-full/index.html?w=320&h=180');g.wait_for_function('window.READY')
         for k,x in enumerate(L):
-            if k%n!=i:continue
+            if k%n!=i or (CH and k not in CH):continue
             m=int((x['e']-x['a'])*12);o=f'/tmp/jp/{k:03d}.npy'
             if os.path.exists(o):continue
             A=[]
