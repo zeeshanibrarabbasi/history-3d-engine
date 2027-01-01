@@ -29,7 +29,7 @@ def picture(v,spec,R):
         if planned or (plan is None and same(i)<.80):cuts.append(i);continue
         r=d[i]/max(med[i],.3);step=abs(lum[i]-lum[i-1])
         if r<2.0 and same(i)>.93 and plan is None:continue
-        if not ok(i/fps):R('jump',T(i),f'picture jumps in one frame, {r:.1f} times the movement around it'+(f', brightness changes {step:.0f}' if step>6 else ''),('high' if plan is not None else 'medium') if r>2.3 else 'low',"A move or hit that happens in a single frame reads as a glitch. Spread it over 6 to 8 frames with an ease in.",'3D artist / editor')
+        if not ok(i/fps):R('jump',T(i),f'picture jumps in one frame, {r:.1f} times the movement around it'+(f', brightness changes {step:.0f}' if step>6 else ''),('high' if plan is not None else 'medium') if r>2.3 and d[i]>4.5 else 'low',"A move or hit that happens in a single frame reads as a glitch. Spread it over 6 to 8 frames with an ease in.",'3D artist / editor')
     if plan is not None:
         for c in plan:
             if not any(abs(i/fps-c)<1.6/fps for i in cuts):R('missing_cut',round(c,2),'a planned cut is not where the plan puts it','medium','The join may have slipped: voice and picture will be out of step after it.','editor')
