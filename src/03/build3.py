@@ -105,6 +105,8 @@ r("road.visible=lpI.visible=lbI.visible=carI.visible=md>.12;","road.visible=lpI.
 # soldiers stand in the aisle, not between the rowers
 r("for(let i=0;i<crew;i++){const[X,Z]=at(16-i*3.1,(i%2)*3-1.5);man('guard0',X,y+6*s,Z,hd,0,.62*s,0,0,{sh:SL_,a:16-i*3.1,b:(i%2)*3-1.5})}","for(let i=0;i<crew;i++){const a_=16.5-i*3-(i>4?2.2:0),[X,Z]=at(a_,0);man('guard0',X,y+6*s,Z,hd,0,.62*s,0,0,{sh:SL_,a:a_,b:0})}")
 r("if(Math.abs(X-322)<16&&Math.abs(Math.abs(Z)-17)<13)continue;","if(Math.abs(X-322)<16&&Math.abs(Math.abs(Z)-17)<13)continue;{let bad=0;for(let k=0;k<i;k++)if(Math.hypot(X-lp(300,420,hash(k,1)),Z-(hash(k,2)-.5)*42)<3.2)bad=1;if(bad)continue}")
+# arrows that come at the lens spread and thin out, they do not pile up in front of it
+r("O.scale.setScalar(1.05);O.updateMatrix();arI.setMatrixAt(i,O.matrix);O.rotation.order","if(up)O.position.z+=(r[2]-.5)*26*k;O.scale.setScalar(1.05*Math.max(.001,ss(26,95,O.position.distanceTo(cam.position))));O.updateMatrix();arI.setMatrixAt(i,O.matrix);O.rotation.order")
 r("const CAP={","const CAP0={");r("},CR={};","},CR={},CAP={};for(const k in CAP0)CAP[k]=CAP0[k].map((c,i)=>i?Math.round(c*1.8):Math.round(c*1.6)+2);CAP.row=[64,900];CAP.env0=[22];CAP.hamr=[24];CAP.pour0=[22];CAP.haul&&(CAP.haul[0]+=14);")
 # old shots may be seen from another camera
 r("function update(t){","function updateOld(t){")
