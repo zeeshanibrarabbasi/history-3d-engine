@@ -2,11 +2,13 @@ name: render
 on:
   workflow_dispatch:
     inputs:
-      video: {description: 'Video folder', required: true, default: 'videos/02-tyre'}
+      video: {description: 'Video folder', required: true, default: 'videos/railway-short'}
+      size: {description: 'Test size WxHxSAMPLES, empty for full', required: false, default: ''}
 permissions:
   contents: read
 env:
   VIDEO: ${{ inputs.video }}
+  SIZE: ${{ inputs.size }}
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -33,6 +35,10 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           for f in $(ls segs/*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
-          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i "$VIDEO/mix.m4a" -c copy -shortest -movflags +faststart final.mp4
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy raw.mp4
+      - run: pip install -q numpy scipy opencv-python-headless pillow soundfile
+      - name: Sound, captions, check, repair, editor
+        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
+        run: python review/finish.py "$VIDEO" raw.mp4 --out out_final
       - uses: actions/upload-artifact@v4
-        with: {name: final, path: final.mp4, retention-days: 14}
+        with: {name: final, path: out_final, retention-days: 14}

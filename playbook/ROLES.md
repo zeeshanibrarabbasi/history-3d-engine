@@ -13,8 +13,8 @@ The owner sees the final render only.
 | 5 | Storyboard director | Each line: what happens on screen, camera, sound | Something is spoken but not shown |
 | 6 | 3D artist | Scenes, stills of the busiest moments first | Any still fails LESSONS |
 | 7 | Sound designer | Voice, licensed music on the picture, effects | An effect repeats, or music ignores the turns |
-| 8 | Editor | Render, captions, 2 to 3 Shorts | Text on text, dead tail, late sync |
-| Q | Quality assurance | Checks after EVERY role, then the render frame by frame | Names the role at fault and the reason |
+| 8 | **Chief editor** | Has final cut, works by `review/EDITOR.md`. Sees every film twice: the script and storyboard BEFORE anything is built (`review/look.py plan`), and the finished film (`review/look.py film`). Orders the cut, captions, sound balance and repairs | An effect without a shown cause, a cut without a job, a dull stretch over 6 seconds, sound off the action |
+| Q | Quality assurance | Measures first (`review/measure.py`: jumps, flashes, freezes, black frames, trembling, cuts, loudness, voice over bed, shrill tones, sync, captions), then the editor's eye. Runs on GitHub after every render | Names the role at fault and the reason |
 | 9 | Publisher | Title, description, sources, tags, AI label, thumbnail file | Claim in the title is not in the video |
 
 ## When the owner sends something back

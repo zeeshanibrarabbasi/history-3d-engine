@@ -1,0 +1,103 @@
+{
+ "cuts": [
+  8.5,
+  14,
+  19,
+  23.5,
+  27.75,
+  33.25,
+  38.75,
+  44.75,
+  50.25,
+  55.25
+ ],
+ "lines": [
+  [
+   0.35,
+   3.367,
+   "Your railway lasts exactly one train."
+  ],
+  [
+   3.65,
+   7.896,
+   "The ground is soft, so the rails sink, spread apart, and it's over."
+  ],
+  [
+   8.6,
+   13.937,
+   "So you lay sleepers underneath. They lock the rails at one width, and spread the weight."
+  ],
+  [
+   14.15,
+   18.612,
+   "Then it rains. And every passing train pumps the wet ground into soup."
+  ],
+  [
+   19.2,
+   23.252,
+   "So you pour in river stones, and the water drains straight through."
+  ],
+  [
+   23.7,
+   27.516,
+   "But the river wore them smooth and round, so they can't grip each other."
+  ],
+  [
+   27.95,
+   32.821,
+   "When a train rolls over, they scatter like marbles, and your track wanders off."
+  ],
+  [
+   33.35,
+   38.3,
+   "So you crush them. Now the sharp edges bite into each other, and nothing moves."
+  ],
+  [
+   39.05,
+   43.279,
+   "Until summer. Hot steel wants to grow, but it has nowhere to go."
+  ],
+  [
+   45.305,
+   48.347,
+   "So the whole track snaps sideways, like a snake."
+  ],
+  [
+   50.4,
+   54.242,
+   "You heap more stone against the sleeper ends, and it can't budge."
+  ],
+  [
+   55.6,
+   59.591,
+   "That mess of loose rocks? It's what holds the whole railway still."
+  ],
+  [
+   61.25,
+   64.385,
+   "And your railway just survived its second train."
+  ]
+ ],
+ "events": [
+  {
+   "t": 7.0,
+   "what": "train tips over"
+  },
+  {
+   "t": 12.0,
+   "what": "rails land on the sleepers"
+  },
+  {
+   "t": 46.25,
+   "what": "track snaps sideways"
+  },
+  {
+   "t": 47.75,
+   "what": "track snaps again"
+  },
+  {
+   "t": 28.73,
+   "what": "first wheels roll onto the round stones"
+  }
+ ]
+}

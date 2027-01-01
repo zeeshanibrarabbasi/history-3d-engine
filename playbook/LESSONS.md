@@ -13,3 +13,9 @@
 - **Script:** he got bored in the long one. Keep to about 3 minutes until retention proves more. Open the big question in the first ten seconds and close it only in the last line; inside, answer one question and open the next every 15 to 25 seconds.
 - **QA:** never send a small or rough draft. Drafts are for us; he sees only final quality.
 - **Sound:** the direction is right; keep one different piece of music per chapter, with its big entry landing on a picture event.
+
+## From the owner, railway film (31 Dec 2026)
+- **Script:** show the cause before the effect. He asked why the round stones rolled away: nothing had pushed them yet.
+- **3D artist:** a snap takes 6 to 8 frames, never one. No fast camera tremble, most of all in the opening. The opening is one continuous shot.
+- **Sound:** voice at least 13 dB above music and effects in the speech range. No squeal or thin metal tone. Music minimal and chosen for the mood. The peak of an effect sits on the action.
+- **Editor:** no white flash on a hit. Shorts are tall (9:16).

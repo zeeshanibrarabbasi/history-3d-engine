@@ -1,6 +1,8 @@
 """python render.py VIDEO_DIR PART PARTS  ->  out/seg_PART.mp4  (this branch: Blender Cycles shots)"""
 import sys, os, json, subprocess as S, shutil
-V, i, n = sys.argv[1].rstrip('/'), int(sys.argv[2]), int(sys.argv[3]); C = json.load(open(V + '/cfg.json')); st = C['step']
+V, i, n = sys.argv[1].rstrip('/'), int(sys.argv[2]), int(sys.argv[3]); C = json.load(open(V + '/cfg.json')); z = os.environ.get('SIZE', '').strip()
+if z: C.update(zip(('w', 'h', 'spp'), map(int, z.split('x'))))     # quick test, e.g. 270x480x3
+st = C['step']
 if shutil.which('sudo'): S.run('sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libice6 libxkbcommon0 libgomp1 libxkbcommon-x11-0', shell=True)
 S.run([sys.executable, '-m', 'pip', 'install', '-q', 'uv'], check=True)
 import re; SH = [(a, round((float(c) - float(b)) * 24)) for a, b, c in re.findall(r'(\w)=\(([\d.]+), ([\d.]+)\)', next(l for l in open(V + '/shots.py') if l.startswith('SH =')))]
