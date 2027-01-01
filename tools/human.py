@@ -76,7 +76,7 @@ def arm_t(s,seg_,a,b):
     p0,p1=O[seg_[0]+s],O[seg_[1]+s];d=p1-p0;t=((V-p0)@d)/(d@d);return (Wm[:,ix[seg_[0]+s]]>.35)&(t>a)&(t<b)
 SL=[shell(arm_t(s,('ua','la'),-.35,.62),.26,6) for s in'LR']
 GR=[shell((Wm[:,ix['ll'+s]]>.5)&(((V-O['ll'+s])@BD['ll'+s])>.2)&(((V-O['ll'+s])@BD['ll'+s])<3.6),.13,4) for s in'LR']
-BO=[shell(((Wm[:,ix['fo'+s]]>.35)|((Wm[:,ix['ll'+s]]>.3)&(((V-O['ll'+s])@BD['ll'+s])>3.0))),.30,40) for s in'LR']
+BO=[shell(((Wm[:,ix['fo'+s]]>.35)|((Wm[:,ix['ll'+s]]>.3)&(((V-O['ll'+s])@BD['ll'+s])>3.0))),.13,10) for s in'LR']
 hc=np.array([0,O['he'][1]+1.75,O['he'][2]+.55]);hv=V[used][Wm[used][:,ix['he']]>.9];hc=np.array([0,(hv[:,1].max()+hv[:,1].min())/2+.25,(hv[:,2].max()+hv[:,2].min())/2-.12]);hr=np.array([(hv[:,0].max()-hv[:,0].min())/2,hv[:,1].max()-hc[1],(hv[:,2].max()-hv[:,2].min())/2-.1]);print('head',hc,hr)
 _b=V[used][(tw[used]>.6)&(np.abs(V[used][:,1]-wy)<.3)];wR=[(np.ptp(_b[:,0]))/2+.26,(np.ptp(_b[:,2]))/2+.22,(_b[:,2].max()+_b[:,2].min())/2];print('waist',wR)
 _hy=V[:,1]-hc[1];_hz=V[:,2]-hc[2]
@@ -150,7 +150,17 @@ def build(P):
         a,f,w=CU;M.add(skin(a,w),f,cloth,.9)
     if not P.get('bare'):
         for a,f,w in SL:M.add(skin(a,w),f,cloth,.9)
-    for a,f,w in ([] if P.get('barefoot') else BO):M.add(skin(a,w),f,LEA,.8)
+    FL=[]
+    for a,f,w in ([] if P.get('barefoot') else BO):
+        q=skin(a,w);M.add(q,f,LEA,.8);FL.append(q[:,1].min())
+        lo=a[:,1]<a[:,1].min()+.42;pz=a[lo];cz=np.linspace(pz[:,2].min()-.04,pz[:,2].max()+.04,14);L_=[];R_=[]
+        for z in cz:
+            n_=pz[np.abs(pz[:,2]-z)<.34];L_.append([n_[:,0].min()-.02,z]);R_.append([n_[:,0].max()+.02,z])
+        ol=np.array(L_+R_[::-1]);cx=ol.mean(0);ol=cx+(ol-cx)*1.0;y0=a[:,1].min();m_=len(ol);vv=np.vstack([np.c_[ol[:,0],np.full(m_,y0+.30),ol[:,1]],np.c_[ol[:,0],np.full(m_,y0-.10),ol[:,1]],[[cx[0],y0-.10,cx[1]],[cx[0],y0+.30,cx[1]]]]);ff=[]
+        for q_ in range(m_):n_=(q_+1)%m_;ff+=[[q_,n_,m_+q_],[n_,m_+n_,m_+q_],[m_+q_,m_+n_,2*m_],[n_,q_,2*m_+1]]
+        ff=np.array(ff);tv=vv[ff[0]]
+        if np.cross(tv[1]-tv[0],tv[2]-tv[0])@(tv.mean(0)-np.r_[cx[0],y0,cx[1]])<0:ff=ff[:,::-1]
+        sw_=np.zeros((len(vv),len(SG)));sw_[:,ix['foL' if cx[0]>0 else 'foR']]=1;q=skin(vv,sw_);M.add(q,ff,LEA*.45,.9);FL.append(q[:,1].min())
     # tunic skirt that follows the legs
     ph=P.get('seed',0);n=72;rg=9;top=wy+.05;L=P.get('sk',4.0 if kit!='worker' else 4.5);c0=O['pe']
     def skirt(L,ex,fold,rg,lo=0):
@@ -224,7 +234,7 @@ def build(P):
     if P.get('sword'):
         h=hand('R');d=nz(P['sword']);v_,f_=tube(h-d*.6,h+d*.5,.13,.13,8);M.add(v_,f_,LEA,.7);SL_=P.get('swl',5.2);sd=nz(np.cross(d,[0,1,.2]));pp=[[h+d*(.5+q*SL_)+sd*w*.30,h+d*(.5+q*SL_)+np.cross(sd,d)*.06,h+d*(.5+q*SL_)-sd*w*.30,h+d*(.5+q*SL_)-np.cross(sd,d)*.06] for q,w in((0,.8),(.4,.75),(.75,1.05),(1,.05))];v_,f_=grid(np.array(pp),True);M.add(v_,f_,IRON*1.3,.18,.98)
     if P.get('shield') is not None:
-        s='L';nr=nz(P['shield']);c=(T['laL']+T['haL'])/2+nr*.55;r=P.get('sr',3.5);bs=C('#8e2a1d') if kit=='mac' else C('#5b2a6b') if kit=='tyr' else BRZ
+        s='L';nr=nz(P['shield']);_la=nz(T['haL']-T['laL']);c=(T['laL']+T['haL'])/2+nr*max(.55,float((T['haL']-(T['laL']+T['haL'])/2)@nr)+1.75*max(0,float(_la@nr))+.10);r=P.get('sr',3.5);bs=C('#8e2a1d') if kit=='mac' else C('#5b2a6b') if kit=='tyr' else BRZ
         v_,f_,k,t=disc(c,nr,r,.55);M.add(v_,f_[:,::-1],bs,.5 if kit!='alex' else .3,.1 if kit!='alex' else .9)
         a_=nz(np.cross([0,1,0],nr));b_=np.cross(nr,a_);at=lambda k,t,h=.05:c+nr*(.55*(1-k*k)+h)+r*k*(math.cos(t)*a_+math.sin(t)*b_)
         g_=np.array([[at(.86,t),at(1.03,t,.02),at(1.03,t,-.18)] for t in np.arange(40)*2*math.pi/40]);v_,f_=grid(np.vstack([g_,g_[:1]]));M.add(v_,f_,BRZ,.3,.92)
@@ -263,7 +273,7 @@ def build(P):
         M.add(np.array(vv)+c,ff,C('#b7a585'),.9)
     v,f,c,r,pt=M.out()
     if P.get('statue'):c=np.tile(C('#d9a441'),(len(c),1))*(.8+.2*c.mean(1,keepdims=True)/max(c.max(),1e-6));r=np.tile([.42,.55],(len(r),1))
-    v=v-[0,min(v_y for v_y in [v[:,1].min()] ) if not P.get('spear') else skin(V[used],Wm[used])[:,1].min(),0];return v,f,c,r,pt
+    fl_=min(FL) if FL else v[:,1].min();fl_=min(fl_,skin(V[used],Wm[used])[:,1].min());v=v-[0,fl_-P.get('_fly',0),0];return v,f,c,r,pt
 def lod(ms,n):
     """same cut for every key pose, so the poses can be blended"""
     f,c,r,pt=ms[0][1:];tot=len(f);F=len(ms);VV=[[] for _ in ms];NN=[[] for _ in ms];FF=[];CC=[];RR=[];kv=kf=k=0
@@ -282,22 +292,30 @@ def lod(ms,n):
         for q_,a in enumerate(A):VV[q_].append(a[uc//len(uq)]);NN[q_].append(normals(a,b)[uc//len(uq)])
         CC.append(uq[uc%len(uq)][:,:3]);RR.append(uq[uc%len(uq)][:,3:]);FF.append(bn+k);k+=len(uc)
     return [np.vstack(x) for x in VV],np.vstack(FF),np.vstack(CC),np.vstack(RR),[np.vstack(x) for x in NN]
-def walk(p,stride=.62,**k):
-    """p = phase 0..1, returns leg directions"""
-    o={}
+def _cyc(K,p):
+    """smooth closed curve through (phase, degrees)"""
+    from scipy.interpolate import PchipInterpolator
+    x=[a for a,_ in K];y=[b for _,b in K];return float(PchipInterpolator(x,y)(p%1))*math.pi/180
+GW=dict(h=[(0,27),(.12,22),(.30,5),(.50,-14),(.62,-6),(.75,21),(.87,31),(1,27)],k=[(0,5),(.12,17),(.30,8),(.45,7),(.60,38),(.72,60),(.86,30),(1,5)],f=[(0,-18),(.08,0),(.36,0),(.50,20),(.62,56),(.75,30),(.88,-4),(1,-18)])
+GR_=dict(h=[(0,30),(.12,20),(.33,-20),(.45,-14),(.62,22),(.80,50),(.92,40),(1,30)],k=[(0,16),(.14,36),(.33,16),(.48,72),(.63,104),(.80,72),(.92,26),(1,16)],f=[(0,-6),(.10,0),(.20,6),(.33,46),(.48,84),(.63,70),(.80,18),(.92,-8),(1,-6)])
+def walk(p,stride=.62,run=False,**k):
+    """real gait curves (hip, knee, foot pitch), p = phase 0..1, 0 = left heel strikes"""
+    o={};Gt=GR_ if run else GW;a=stride/(.70 if run else .62)
     for s,q in(('L',p),('R',(p+.5)%1)):
-        a=math.sin(2*math.pi*q)*stride;kn=max(0,math.sin(2*math.pi*q+1.9))**1.5*1.05+.08;sx=.07 if s=='L' else -.07
-        o['ul'+s]=[sx,-math.cos(a),math.sin(a)];o['ll'+s]=[sx*.3,-math.cos(a-kn),math.sin(a-kn)];o['fo'+s]=-(a-kn)*.35 if a>0 else kn*.55
+        h=_cyc(Gt['h'],q)*a;kn=_cyc(Gt['k'],q)*(.35+.65*a);fo=_cyc(Gt['f'],q)*(.35+.65*a);sx=.055 if s=='L' else -.055
+        o['ul'+s]=[sx,-math.cos(h),math.sin(h)];o['ll'+s]=[sx*.2,-math.cos(h-kn),math.sin(h-kn)];o['fo'+s]=fo
+    if run:q=(p%.5-.33)/.17;o['_fly']=.42*math.sin(math.pi*q) if 0<q<1 else 0
     return o
+RUN_A,MAR_A,AXW_A,CAR_A=.50,.70,.60,.58
 CARRY=[.30,-.25,1.0]
 def poses():
     o={}
-    for i in range(8):
-        p=i/8;sw=math.sin(2*math.pi*p);w=walk(p);b=dict(off=[0,-.12+.12*math.cos(4*math.pi*p),0],tw=-.07*sw,hip=.06*sw,seed=2*math.pi*p,hair=i*0)
+    for i in range(12):
+        p=i/12;sw=math.cos(2*math.pi*p);w=walk(p,MAR_A);b=dict(off=[0,0,0],tw=-.07*sw,hip=.06*sw,seed=2*math.pi*p,hair=i*0)
         o[f'march{i}']=dict(w,**b,uaL=[.42,-.88,.18],laL=[-.05,-.10,1],shield=[.93,.06,.36],uaR=[-.30,-.90,.16+.05*sw],laR=[-.12,.18,1],spear=[0,1,.05],lean=.04,crest=0)
-        o[f'alexw{i}']=dict(walk(p,.55),**b,kit='alex',beard=False,crest=2,cloak=.7,clen=10,uaL=[.42,-.9,-.05+.28*sw],laL=[.02,-.75,.55+.2*sw],uaR=[-.42,-.9,-.05-.28*sw],laR=[-.02,-.75,.55-.2*sw])
-        o[f'carry{i}']=dict(walk(p,.42),**b,kit='worker',uaL=[.28,-.80,.55],laL=[-.42,.12,1],uaR=[-.28,-.80,.55],laR=[.42,.12,1],stone=[0,.72,-.35],lean=-.10,cuL=.35,cuR=.35,thL=[1,.2,0],thR=[-1,.2,0],nod=.12)
-        o[f'run{i}']=dict(walk(p,.70),off=[0,-.2+.2*math.cos(4*math.pi*p),0],seed=2*math.pi*p,uaL=[.45,-.75,.45],laL=[-.05,.12,1],shield=[.55,.05,.85],uaR=[-.45,-.65,-.1+.3*sw],laR=[-.15,.55,1],sword=[.05,.85,.55],lean=.30,tw=-.12*sw,crest=1,cloak=1.1,clen=7.6)
+        o[f'alexw{i}']=dict(walk(p,AXW_A),**b,kit='alex',beard=False,crest=2,cloak=.7,clen=10,uaL=[.42,-.9,-.05+.28*sw],laL=[.02,-.75,.55+.2*sw],uaR=[-.42,-.9,-.05-.28*sw],laR=[-.02,-.75,.55-.2*sw])
+        o[f'carry{i}']=dict(walk(p,CAR_A),**b,kit='worker',uaL=[.28,-.80,.55],laL=[-.42,.12,1],uaR=[-.28,-.80,.55],laR=[.42,.12,1],stone=[0,.72,-.35],lean=-.10,cuL=.35,cuR=.35,thL=[1,.2,0],thR=[-1,.2,0],nod=.12)
+        o[f'run{i}']=dict(walk(p,RUN_A,run=True),off=[0,0,0],seed=2*math.pi*p,uaL=[.45,-.75,.45],laL=[-.05,.12,1],shield=[.55,.05,.85],uaR=[-.45,-.65,-.1+.3*sw],laR=[-.15,.55,1],sword=[.05,.85,.55],lean=.20,tw=-.12*sw,crest=1,cloak=1.1,clen=7.6)
     st=dict(ulL=[.13,-1,.06],llL=[.03,-1,-.03],ulR=[-.15,-1,-.05],llR=[-.05,-1,-.07])
     o['guard0']=dict(st,uaL=[.40,-.9,.2],laL=[0,-.12,1],shield=[.90,.05,.42],uaR=[-.5,-.8,.35],laR=[-.25,.35,1],spear=[0,1,.02],crest=0,cloak=.12,seed=1)
     o['tyr0']=dict(st,kit='tyr',uaL=[.75,-.65,-.1],laL=[-.75,-.55,.45],uaR=[-.55,.45,.75],laR=[-.10,.35,1],cuR=.25,look=-.1,lean=-.10,seed=2)      # pointing and mocking
@@ -308,7 +326,7 @@ def poses():
         q=i/4*2*math.pi;d=.35*math.sin(q);o[f'row{i}']=dict(hair=0,ulL=[.2,-.25,1],llL=[.05,-1,.45],ulR=[-.2,-.25,1],llR=[-.05,-1,.45],kit='worker',sk=1.6,lean=d-.05,uaL=[.25,-.45,.9-.3*math.sin(q)],laL=[0,.05+.1*math.cos(q),1],uaR=[-.25,-.45,.9-.3*math.sin(q)],laR=[0,.05+.1*math.cos(q),1],seed=1)
     o['alex']=dict(st,kit='alex',beard=False,uaL=[.42,-.9,-.05],laL=[-.08,-.75,.62],uaR=[-.5,-.86,.0],laR=[.05,-.82,.55],crest=2,cloak=.55,look=.12,lean=-.03,seed=1.4,clen=10.2)
     o['alexp']=dict(o['alex'],uaR=[-.45,.12,1],laR=[-.10,.10,1],haR=[-.05,.05,1],cuR=.12,look=-.15,tw=-.12)
-    for i in range(8):o[f'alexr{i}']=dict(o[f'run{i}'],kit='alex',beard=False,crest=2,cloak=1.4,clen=9.4,sr=2.7)
+    for i in range(12):o[f'alexr{i}']=dict(o[f'run{i}'],kit='alex',beard=False,crest=2,cloak=1.4,clen=9.4,sr=2.7)
     o['herald0']=dict(st,kit='mac',helm=False,uaL=[.42,-.9,-.05],laL=[-.08,-.75,.62],uaR=[-.5,-.45,.75],laR=[-.1,.35,1],cuR=.2,cloak=.3,seed=2)
     o['fall0']=dict(ulL=[.4,-.8,.5],llL=[.2,-.8,-.6],ulR=[-.5,-.9,-.3],llR=[-.2,-.7,-.8],helm=False,uaL=[.9,.5,.2],laL=[.6,.9,.3],uaR=[-.9,.4,-.2],laR=[-.7,.8,.2],cloak=.6,seed=3)
     rb=dict(kit='worker',sk=8.0,fullb=True)
