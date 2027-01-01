@@ -17,7 +17,7 @@ def frames(v,w,h):
 def audio(f,sr=48000):return np.frombuffer(ff(['-i',f,'-ac','2','-ar',str(sr),'-f','f32le','-']),np.float32).reshape(-1,2)
 db=lambda x:20*np.log10(np.maximum(x,1e-9))
 def picture(v,spec,R):
-    fps,ow,oh,dur,_=probe(v);w,h=(W,H) if ow>=oh else (H,W);cap=int(h*.77)     # captions live below this line: not part of the motion checks
+    fps,ow,oh,dur,_=probe(v);w,h=(W,H) if ow>=oh else (H,W);cap=int(h*(.77 if w>h else .64))     # captions live below this line: not part of the motion checks
     F=np.stack(list(frames(v,w,h)));n=len(F);G=F[:,:cap].astype(np.float32);d=np.r_[0,[np.abs(G[i]-G[i-1]).mean() for i in range(1,n)]]
     med=np.array([np.median(np.r_[d[max(1,i-6):i],d[i+1:i+7]]) if i else 0 for i in range(n)]);lum=G.mean((1,2));sm=np.stack([cv2.resize(cv2.GaussianBlur(x,(0,0),4),(48,27)) for x in G])
     def same(i):                                     # do the pictures just before and just after show the same scene?
