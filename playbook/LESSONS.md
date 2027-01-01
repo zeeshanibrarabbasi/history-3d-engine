@@ -35,3 +35,11 @@
 - **Storyboard, opening:** something must change on the screen every 2 to 3 seconds in the first 30 seconds: street, flood, island out of the sea, the man, the fall, the breach, the fire ship.
 - **Humour:** dry and dark, on the words of the narrator, told by the picture alone. The joke must be readable at phone size: one gag per shot, camera still, bodies in profile.
 - **Editor:** re-render only changed shots (`src/03/changed.py`, `render_changed.py`), the rest is taken from the last clean version.
+
+## Film 03, version 4 (1 Jan 2027)
+- Everybody is tied to what is under him: deck of a ship, drawn land, wall, rubble (`src/03/stand.js`). Steps come from the way covered, never from time.
+- Crowds on a road walk a closed loop (out loaded, back empty). No wrap-around, no distance culling per frame: nobody appears or vanishes.
+- Audits before rendering: `folk.py` (who pops, step speed), `stand.py` (nothing under), `hits.py` (ships), `crush` (people in each other or in things). After rendering: `check_render.py jump` at 24 fps, then `tri.py` for each hit, and sheets at 1–2 fps.
+- Look at a full-size still of wide water shots: small thumbnails hide stripes.
+- Old-film time ranges must start and end inside one old shot, otherwise one frame of another scene flashes at the cut (`/tmp/si.py` idea: list the scene of every frame).
+- Fire: upright flame tongues from noise, real CC0 recordings for the sound, never made-up crackle.
