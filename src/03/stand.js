@@ -39,3 +39,6 @@ window.standAt=t=>{window.STEST=1;update(t);window.STEST=0;return STANDLOG.slice
 window.folk=t=>{standAt(t);return FOLK.slice()};
 window.camDist=(t,p)=>{standAt(t);return Math.hypot(cam.position.x-p[0],cam.position.y-p[1],cam.position.z-p[2])};
 window.siAt=t=>{update(t);return curShot};
+// people standing in each other, or in a thing (a ray from the side at hip height would be dear: the altar, logs and posts are tested as circles)
+window.crush=t=>{standAt(t);const F=FOLK.filter(m=>m[6]>70&&Math.abs(m[4])<1.05&&Math.abs(m[5])<1.05),r=[];for(let i=0;i<F.length;i++)for(let j=i+1;j<F.length;j++){const a=F[i],b=F[j];if(Math.abs(a[2]-b[2])<5&&Math.hypot(a[1]-b[1],a[3]-b[3])<1.9&&!/four|ride/.test(a[0]+b[0]))r.push([a[0]+'/'+b[0],a[1]|0,a[3]|0,+Math.hypot(a[1]-b[1],a[3]-b[3]).toFixed(1),a[6]])}
+ for(const[I,rad]of[[pdI,2.9],[poI,1.3],[lgI,1.2]]){const n=(kn[I.uuid]??-1)+1;for(let i=0;i<n;i++){const m=new THREE.Matrix4();I.getMatrixAt(i,m);const e=m.elements,k=m.getMaxScaleOnAxis();for(const a of F){if(Math.hypot(a[1]-e[12],a[3]-e[14])<rad*k+.7&&Math.abs(a[2]-e[13])<9)r.push([a[0]+'/thing',a[1]|0,a[3]|0,0,a[6]])}}}return r};

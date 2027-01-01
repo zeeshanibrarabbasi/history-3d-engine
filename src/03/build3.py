@@ -100,6 +100,11 @@ r("b(frt,frt2,1,0);b(frt2,frt,0,1);","for(const[s_,d_,x_,y_]of[[frt,frt2,1,0],[f
 r("hy=(n,X,Z)=>Math.max(1.3,gh(X,Z)+.2+2.2*Math.exp(-(n*n)/110));for(let i=0;i<50;i++)","hy=(n,X,Z)=>Math.max(-2.5,gh(X,Z)+.2+2.2*Math.exp(-(n*n)/110));for(let i=0;i<32;i++)")
 r("n=27+row*13+(hash(i,4)-.5)*4-s_*V_;if(row===0&&Math.abs(lat)<8)continue;","n=27+row*6.4+(hash(i,4)-.5)*2-s_*V_;if(row===0&&Math.abs(lat)<8||row>1&&Math.abs(lat-5)<8)continue;")
 r("if(WT-27*q*q>6)man(","if(WT-27*q*q>1)man(")
+# the road rolls out, it does not switch on
+r("road.visible=lpI.visible=lbI.visible=carI.visible=md>.12;","road.visible=lpI.visible=lbI.visible=md>.10;carI.visible=md>.6;{const g_=ss(.10,.55,md),n_=road.geometry.index.count/6,w_=Math.round(n_*g_);road.geometry.setDrawRange(0,w_*6);lpI.count=lbI.count=Math.max(0,Math.min(60,Math.floor(60*g_)-1))}")
+# soldiers stand in the aisle, not between the rowers
+r("for(let i=0;i<crew;i++){const[X,Z]=at(16-i*3.1,(i%2)*3-1.5);man('guard0',X,y+6*s,Z,hd,0,.62*s,0,0,{sh:SL_,a:16-i*3.1,b:(i%2)*3-1.5})}","for(let i=0;i<crew;i++){const a_=16.5-i*3-(i>4?2.2:0),[X,Z]=at(a_,0);man('guard0',X,y+6*s,Z,hd,0,.62*s,0,0,{sh:SL_,a:a_,b:0})}")
+r("if(Math.abs(X-322)<16&&Math.abs(Math.abs(Z)-17)<13)continue;","if(Math.abs(X-322)<16&&Math.abs(Math.abs(Z)-17)<13)continue;{let bad=0;for(let k=0;k<i;k++)if(Math.hypot(X-lp(300,420,hash(k,1)),Z-(hash(k,2)-.5)*42)<3.2)bad=1;if(bad)continue}")
 r("const CAP={","const CAP0={");r("},CR={};","},CR={},CAP={};for(const k in CAP0)CAP[k]=CAP0[k].map((c,i)=>i?Math.round(c*1.8):Math.round(c*1.6)+2);CAP.row=[64,900];CAP.env0=[22];CAP.hamr=[24];CAP.pour0=[22];CAP.haul&&(CAP.haul[0]+=14);")
 # old shots may be seen from another camera
 r("function update(t){","function updateOld(t){")
