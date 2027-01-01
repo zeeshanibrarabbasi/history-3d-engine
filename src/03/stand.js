@@ -38,3 +38,4 @@ let CSEG=[0,0,0,0];const camD=(x,z)=>{const[a,b,c,d]=CSEG,dx=c-a,dz=d-b,l=dx*dx+
 window.standAt=t=>{window.STEST=1;update(t);window.STEST=0;return STANDLOG.slice()};
 window.folk=t=>{standAt(t);return FOLK.slice()};
 window.camDist=(t,p)=>{standAt(t);return Math.hypot(cam.position.x-p[0],cam.position.y-p[1],cam.position.z-p[2])};
+window.siAt=t=>{update(t);return curShot};

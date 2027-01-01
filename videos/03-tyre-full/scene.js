@@ -241,16 +241,16 @@ void main(){vec3 c=texture2D(a,v).rgb;c+=bl*(texture2D(b0,v).rgb*.30+texture2D(b
 const HW=W>>1,HH_=H>>1,aoT=new THREE.WebGLRenderTarget(HW,HH_,HF),aoT2=new THREE.WebGLRenderTarget(HW,HH_,HF),dofT=new THREE.WebGLRenderTarget(W,H,HF);
 const AU={tD:{value:rt.depthTexture},iv:FU.iv,vp:{value:new THREE.Matrix4()},cp:FU.cp,sd:SKU.sd,px:{value:new THREE.Vector2(1/W,1/H)},sk:{value:1},con:{value:1},fl2:{value:0}};
 const aoM=SM(AU,`varying vec2 v;uniform sampler2D tD;uniform mat4 iv,vp;uniform vec3 cp,sd;uniform vec2 px;uniform float sk,con;
-vec3 wp(vec2 u){vec4 q=iv*vec4(vec3(u,texture2D(tD,u).r)*2.-1.,1.);return q.xyz/q.w;}
+vec3 wp(vec2 u){u=(floor(u/px+.25)+.5)*px;vec4 q=iv*vec4(vec3(u,texture2D(tD,u).r)*2.-1.,1.);return q.xyz/q.w;}
 void main(){float d0=texture2D(tD,v).r;if(d0>=.99999){gl_FragColor=vec4(1.,1.,9999.,1.);return;}vec3 P=wp(v),e=P-cp;float L=length(e);
  vec3 a1=wp(v+vec2(px.x,0.))-P,a2=P-wp(v-vec2(px.x,0.)),b1=wp(v+vec2(0.,px.y))-P,b2=P-wp(v-vec2(0.,px.y));vec3 dx=dot(a1,a1)<dot(a2,a2)?a1:a2,dy=dot(b1,b1)<dot(b2,b2)?b1:b2;vec3 n=normalize(cross(dx,dy));if(dot(n,e)>0.)n=-n;
  float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),oc=0.,R=clamp(L*.045,1.6,9.);float rp=min(R/L*sk,.16);
  for(int i=0;i<14;i++){float f=(float(i)+.5+.5*j)/14.5,a=(float(i)+j)*2.39996;vec2 u=v+vec2(cos(a),sin(a)*1.7778)*rp*f*f;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)continue;vec3 d=wp(u)-P;float l=length(d)+1e-4;oc+=max(0.,dot(n,d)/l-.10)/(1.+l*l/(R*R)*1.6);}
- float ao=clamp(1.-oc/14.*2.5,0.,1.);float cs=1.;
+ float ao=mix(clamp(1.-oc/14.*2.5,0.,1.),1.,smoothstep(420.,900.,L));float cs=1.;
  if(con>.01&&dot(n,sd)>.02&&L<420.){float D=clamp(L*.03,.9,5.);vec3 o=P+n*L*.0018;for(int i=0;i<12;i++){vec3 s=o+sd*D*(float(i)+.3+j)/12.;vec4 q=vp*vec4(s,1.);vec2 u=q.xy/q.w*.5+.5;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)break;float gp=length(s-cp)-length(wp(u)-cp);if(gp>L*.0012&&gp<D*.55){cs=0.;break;}}cs=mix(1.,cs,con*smoothstep(.02,.25,dot(n,sd))*(1.-smoothstep(260.,420.,L)));}
  gl_FragColor=vec4(ao,cs,L,1.);}`);
-const abM=SM({a:{value:null},d:{value:new THREE.Vector2()}},'varying vec2 v;uniform sampler2D a;uniform vec2 d;void main(){vec4 c=texture2D(a,v);float w=1.;vec2 s=c.rg;for(int i=-3;i<=3;i++){if(i==0)continue;vec4 q=texture2D(a,v+d*float(i));float k=exp(-float(i*i)*.14)*step(abs(q.b-c.b),c.b*.02+.15);s+=q.rg*k;w+=k;}gl_FragColor=vec4(s/w,c.b,1.);}');
-const mxN=SM({a:{value:rt.texture},f:{value:frt.texture},o:{value:aoT.texture},tD:{value:rt.depthTexture},iv:FU.iv,cp:FU.cp,k:{value:1},fs:{value:new THREE.Vector2(FW,FH)},px:{value:new THREE.Vector2(1/HW,1/HH_)}},`varying vec2 v;uniform sampler2D a,f,o,tD;uniform mat4 iv;uniform vec3 cp;uniform float k;uniform vec2 px,fs;float D(vec2 u){vec4 q=iv*vec4(vec3(u,texture2D(tD,u).r)*2.-1.,1.);return length(q.xyz/q.w-cp);}void main(){vec3 c=texture2D(a,v).rgb;c=min(c,vec3(14.));float L=D(v);vec4 g=vec4(0.);{vec2 b=floor(v*fs-.5)+.5;float W_=0.;for(int i=0;i<4;i++){vec2 o_=vec2(float(i-(i/2)*2),float(i/2)),u=(b+o_)/fs,e=abs(v*fs-b-o_);float x=(1.02-min(e.x,1.))*(1.02-min(e.y,1.))/(.02+abs(D(u)-L)/L);g+=texture2D(f,u)*x;W_+=x;}g/=W_;}
+const abM=SM({a:{value:null},d:{value:new THREE.Vector2()}},'varying vec2 v;uniform sampler2D a;uniform vec2 d;void main(){vec4 c=texture2D(a,v);float w=1.;vec2 s=c.rg;for(int i=-3;i<=3;i++){if(i==0)continue;vec4 q=texture2D(a,v+d*float(i));float k=exp(-float(i*i)*.14)*step(abs(q.b-c.b),c.b*.045+.15);s+=q.rg*k;w+=k;}gl_FragColor=vec4(s/w,c.b,1.);}');
+const mxN=SM({a:{value:rt.texture},f:{value:frt.texture},o:{value:aoT.texture},tD:{value:rt.depthTexture},iv:FU.iv,cp:FU.cp,k:{value:1},fs:{value:new THREE.Vector2(FW,FH)},px:{value:new THREE.Vector2(1/HW,1/HH_)}},`varying vec2 v;uniform sampler2D a,f,o,tD;uniform mat4 iv;uniform vec3 cp;uniform float k;uniform vec2 px,fs;float D(vec2 u){vec4 q=iv*vec4(vec3(u,texture2D(tD,u).r)*2.-1.,1.);return length(q.xyz/q.w-cp);}void main(){vec3 c=texture2D(a,v).rgb;c=min(c,vec3(14.));float L=D(v);vec4 g=vec4(0.);{vec2 b=floor(v*fs-.5)+.5;float W_=0.;for(int i=0;i<4;i++){vec2 o_=vec2(float(i-(i/2)*2),float(i/2)),u=(b+o_)/fs,e=abs(v*fs-b-o_);float x=(1.02-min(e.x,1.))*(1.02-min(e.y,1.))/(.03+max(0.,abs(D(u)-L)/max(L,D(u))-.07));g+=texture2D(f,u)*x;W_+=x;}g/=W_;}
  vec2 s=vec2(0.);float w=1e-4;for(int i=0;i<4;i++){vec2 u=v+(vec2(float(i-(i/2)*2),float(i/2))-.5)*px;vec4 b=texture2D(o,u);float x=1./(.02+abs(b.b-L)/max(L,1.));s+=b.rg*x;w+=x;}s/=w;
  float lu=dot(c,vec3(.3,.6,.1)),pr=1.-smoothstep(1.3,3.,lu);vec3 tint=mix(vec3(.10,.075,.075),vec3(1.),s.x);c*=mix(vec3(1.),tint,k*pr);c*=mix(1.,mix(.50,1.,s.y),k*pr);gl_FragColor=vec4(c*g.a+g.rgb,1.);}`);
 const dfM=SM({a:{value:hdr.texture},tD:{value:rt.depthTexture},iv:FU.iv,cp:FU.cp,F:{value:60},m:{value:0},px:AU.px},`varying vec2 v;uniform sampler2D a,tD;uniform mat4 iv;uniform vec3 cp;uniform float F,m;uniform vec2 px;
@@ -270,7 +270,7 @@ const fireS=(()=>{const n=900,g=new THREE.InstancedBufferGeometry();g.setAttribu
  return{begin(t){i=0;U_.t.value=t},add(x,y,z,w,h,sd,k){if(i<n&&k>.01){p.setXYZW(i,x,y,z,w);c.setXYZW(i,h,sd,k,0);i++}},end(){g.instanceCount=i;m.visible=i>0;p.needsUpdate=c.needsUpdate=true}}})();
 
 // fog is worked out small and then spread: only between places at the same distance, so nobody gets a halo
-const fbM=SM({a:{value:null},d:{value:new THREE.Vector2()},tD:{value:rt.depthTexture},iv:FU.iv,cp:FU.cp},'varying vec2 v;uniform sampler2D a,tD;uniform vec2 d;uniform mat4 iv;uniform vec3 cp;float D(vec2 u){vec4 q=iv*vec4(vec3(u,texture2D(tD,u).r)*2.-1.,1.);return length(q.xyz/q.w-cp);}void main(){float L=D(v);vec4 c=texture2D(a,v);float w=1.;for(int i=-3;i<=3;i++){if(i==0)continue;vec2 u=v+d*float(i);float k=exp(-float(i*i)*.16)/(1.+60.*max(0.,abs(D(u)-L)/L-.04));c+=texture2D(a,u)*k;w+=k;}gl_FragColor=c/w;}');
+const fbM=SM({a:{value:null},d:{value:new THREE.Vector2()},tD:{value:rt.depthTexture},iv:FU.iv,cp:FU.cp},'varying vec2 v;uniform sampler2D a,tD;uniform vec2 d;uniform mat4 iv;uniform vec3 cp;float D(vec2 u){vec4 q=iv*vec4(vec3(u,texture2D(tD,u).r)*2.-1.,1.);return 1./length(q.xyz/q.w-cp);}void main(){float c0=D(v),p1=D(v+d)-c0,p0=c0-D(v-d),sl=abs(p1)<abs(p0)?p1:p0;vec4 c=texture2D(a,v);float w=1.;for(int i=-4;i<=4;i++){if(i==0)continue;float f=float(i);vec2 u=v+d*f;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)continue;float k=exp(-f*f*.075)/(1.+40.*max(0.,abs(D(u)-c0-sl*f)/c0-.05));c+=texture2D(a,u)*k;w+=k;}gl_FragColor=c/w;}');
 
 // ---------- cues
 const FLT=[A[14]+3.0,A[14]+3.35,A[14]+4.7,A[16]+.35,A[16]+3.1];window.META={DUR,FLT};
@@ -586,6 +586,7 @@ let CSEG=[0,0,0,0];const camD=(x,z)=>{const[a,b,c,d]=CSEG,dx=c-a,dz=d-b,l=dx*dx+
 window.standAt=t=>{window.STEST=1;update(t);window.STEST=0;return STANDLOG.slice()};
 window.folk=t=>{standAt(t);return FOLK.slice()};
 window.camDist=(t,p)=>{standAt(t);return Math.hypot(cam.position.x-p[0],cam.position.y-p[1],cam.position.z-p[2])};
+window.siAt=t=>{update(t);return curShot};
 
 // ================= the full film: timeline and new shots
 const F=FT.map(a=>a.a),E_=FT.map(a=>a.b);let MODE='';
@@ -629,7 +630,7 @@ old_(0,2.2,6.65);
 old_(3.0,6.65,10.77);
 old_(6.6,10.77,16.55);
 nw(11.45,{id:'o_man',c:[[768,17.5,25],[690,13,17],[760,16.6,24],[660,15,14]],fv:[40,36],sp:120,L:['dusk','fires'],n:1.2,w:{tents:n=>n[0]>800},fn:(s,D,t)=>{man('alexp',742,gh(742,20),20,Math.PI-.05,0,1.08,0,Math.sin(t*1.1)*.01);for(const q of[-1,1])for(let r=0;r<3;r++)for(let i=0;i<9;i++){const x=736+r*8+(hash(i,r)-.5),z=20+q*(13+i*6.6+(r%2)*3);if(gh(x,z)<1.2)continue;man('guard0',x,gh(x,z),z,Math.PI,0,.98,0,Math.sin(t*2+i+r)*.01);if(r===0&&i%4===1)torch(x-1.6,gh(x,z)+11,z+1.4,t,i+r*13,.8)}fI2=.05+.006*Math.sin(t*17);fP2=[728,17,20]}});
-old_(13.95,36.45,38.85);
+old_(13.95,36.50,38.85);
 // 2 four promises in eleven seconds: the wall, the fire ship, the war under water, the sea floor
 old_(F[2]-.4,oa(22)+.42,oa(22)+2.15);
 old_(F[2]+1.33,oa(13)+5.05,oa(14)-.55);
@@ -655,8 +656,8 @@ nw(F[8]-.45,{id:'kingwall',c:[[...at3(wp(43.05,46),50)],[...at3(wp(43.38,0),44)]
 nw(F[8]+5.2,{id:'oldtemple',c:[[806,60,-60],[872,12,-190],[832,42,-90],[872,14,-196]],fv:[36,34],sp:200,L:['gold','gold'],w:{mt:1},fn:(s,D,t)=>{for(let i=0;i<9;i++){const z=-112+i*4.6-s*8.0,x=868+(i%2)*7;man('march',x,gh(x,z)+.3,z,Math.PI/2,(t*.4+i*.3)%1,.9)}}});
 // 9 anger, then the messengers
 nw(F[9]-.45,{id:'anger',c:[[713,14.6,30],[748,12,22],[716,13.8,28],[748,12.2,22]],fv:[28,24],sp:60,L:['face','face'],n:1.5,w:{tents:n=>n[1]>60||n[1]<-20||n[0]>810},fn:(s,D,t)=>{man('alexp',748,gh(748,22),22,Math.PI-.05,0,1.04,0,Math.sin(t*2.4)*.02);man('parm0',758,gh(758,31),31,Math.PI,0,.98);[[764,10],[768,24],[772,40],[761,0]].forEach(([x,z],i)=>man('guard0',x,gh(x,z),z,Math.PI,0,.98));}});
-old_(F[9]+2.75,33.45,39.15);
-old_(F[10]-.5,39.0,47.45);
+old_(F[9]+2.75,33.45,38.97);
+old_(F[10]-.5,39.03,47.45);
 // 11 why he cannot leave
 nw(F[11]-.4,{id:'egypt',c:[[905,72,-150],[690,6,150],[890,60,-120],[680,6,190]],fv:[38,36],sp:330,L:['heat','heat'],w:{},fn:(s,D,t)=>{for(let i=0;i<40;i++)for(let j=0;j<5;j++){const x=772+j*8.5+(hash(i,j)-.5)*1.6+Math.sin(i*.12)*14,z=-70+i*12.5+(hash(j,i)-.5)*1.5+s*10.4;man('march',x,gh(x,z),z,-Math.PI/2,(s*.86+hash(i,j)*.16)%1,.97)}for(let i=0;i<6;i++){const x=330+i*56,z=-40+i*46+s*13;ship(x+s*9,z,hd_(.55,.85),t+i,{sail:'tyr',seed:i*1.3,ch:.1,crew:3})}}});
 nw(F[11]+3.6,{id:'warships',c:[[404,16,64],[330,20,-10],[398,14,58],[336,20,-6]],fv:[40,38],sp:190,L:['heat','heat'],n:2,w:{},fn:(s,D,t)=>{[[330,-14],[262,-70],[300,64],[230,20]].forEach(([x,z],i)=>ship(x+s*17,z+s*8,hd_(1,.47),t*1.2+i,{sail:'tyr',seed:i*1.3,ch:.2,crew:6}))}});

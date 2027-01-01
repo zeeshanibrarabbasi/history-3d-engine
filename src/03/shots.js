@@ -41,7 +41,7 @@ old_(0,2.2,6.65);
 old_(3.0,6.65,10.77);
 old_(6.6,10.77,16.55);
 nw(11.45,{id:'o_man',c:[[768,17.5,25],[690,13,17],[760,16.6,24],[660,15,14]],fv:[40,36],sp:120,L:['dusk','fires'],n:1.2,w:{tents:n=>n[0]>800},fn:(s,D,t)=>{man('alexp',742,gh(742,20),20,Math.PI-.05,0,1.08,0,Math.sin(t*1.1)*.01);for(const q of[-1,1])for(let r=0;r<3;r++)for(let i=0;i<9;i++){const x=736+r*8+(hash(i,r)-.5),z=20+q*(13+i*6.6+(r%2)*3);if(gh(x,z)<1.2)continue;man('guard0',x,gh(x,z),z,Math.PI,0,.98,0,Math.sin(t*2+i+r)*.01);if(r===0&&i%4===1)torch(x-1.6,gh(x,z)+11,z+1.4,t,i+r*13,.8)}fI2=.05+.006*Math.sin(t*17);fP2=[728,17,20]}});
-old_(13.95,36.45,38.85);
+old_(13.95,36.50,38.85);
 // 2 four promises in eleven seconds: the wall, the fire ship, the war under water, the sea floor
 old_(F[2]-.4,oa(22)+.42,oa(22)+2.15);
 old_(F[2]+1.33,oa(13)+5.05,oa(14)-.55);
@@ -67,8 +67,8 @@ nw(F[8]-.45,{id:'kingwall',c:[[...at3(wp(43.05,46),50)],[...at3(wp(43.38,0),44)]
 nw(F[8]+5.2,{id:'oldtemple',c:[[806,60,-60],[872,12,-190],[832,42,-90],[872,14,-196]],fv:[36,34],sp:200,L:['gold','gold'],w:{mt:1},fn:(s,D,t)=>{for(let i=0;i<9;i++){const z=-112+i*4.6-s*8.0,x=868+(i%2)*7;man('march',x,gh(x,z)+.3,z,Math.PI/2,(t*.4+i*.3)%1,.9)}}});
 // 9 anger, then the messengers
 nw(F[9]-.45,{id:'anger',c:[[713,14.6,30],[748,12,22],[716,13.8,28],[748,12.2,22]],fv:[28,24],sp:60,L:['face','face'],n:1.5,w:{tents:n=>n[1]>60||n[1]<-20||n[0]>810},fn:(s,D,t)=>{man('alexp',748,gh(748,22),22,Math.PI-.05,0,1.04,0,Math.sin(t*2.4)*.02);man('parm0',758,gh(758,31),31,Math.PI,0,.98);[[764,10],[768,24],[772,40],[761,0]].forEach(([x,z],i)=>man('guard0',x,gh(x,z),z,Math.PI,0,.98));}});
-old_(F[9]+2.75,33.45,39.15);
-old_(F[10]-.5,39.0,47.45);
+old_(F[9]+2.75,33.45,38.97);
+old_(F[10]-.5,39.03,47.45);
 // 11 why he cannot leave
 nw(F[11]-.4,{id:'egypt',c:[[905,72,-150],[690,6,150],[890,60,-120],[680,6,190]],fv:[38,36],sp:330,L:['heat','heat'],w:{},fn:(s,D,t)=>{for(let i=0;i<40;i++)for(let j=0;j<5;j++){const x=772+j*8.5+(hash(i,j)-.5)*1.6+Math.sin(i*.12)*14,z=-70+i*12.5+(hash(j,i)-.5)*1.5+s*10.4;man('march',x,gh(x,z),z,-Math.PI/2,(s*.86+hash(i,j)*.16)%1,.97)}for(let i=0;i<6;i++){const x=330+i*56,z=-40+i*46+s*13;ship(x+s*9,z,hd_(.55,.85),t+i,{sail:'tyr',seed:i*1.3,ch:.1,crew:3})}}});
 nw(F[11]+3.6,{id:'warships',c:[[404,16,64],[330,20,-10],[398,14,58],[336,20,-6]],fv:[40,38],sp:190,L:['heat','heat'],n:2,w:{},fn:(s,D,t)=>{[[330,-14],[262,-70],[300,64],[230,20]].forEach(([x,z],i)=>ship(x+s*17,z+s*8,hd_(1,.47),t*1.2+i,{sail:'tyr',seed:i*1.3,ch:.2,crew:6}))}});
