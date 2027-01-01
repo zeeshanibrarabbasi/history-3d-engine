@@ -328,6 +328,7 @@ def poses():
     o['alexp']=dict(o['alex'],uaR=[-.45,.12,1],laR=[-.10,.10,1],haR=[-.05,.05,1],cuR=.12,look=-.15,tw=-.12)
     for i in range(12):o[f'alexr{i}']=dict(o[f'run{i}'],kit='alex',beard=False,crest=2,cloak=1.4,clen=9.4,sr=2.7)
     o['herald0']=dict(st,kit='mac',helm=False,uaL=[.42,-.9,-.05],laL=[-.08,-.75,.62],uaR=[-.5,-.45,.75],laR=[-.1,.35,1],cuR=.2,cloak=.3,seed=2)
+    o['fallm']=dict(ulL=[.4,-.8,.5],llL=[.2,-.8,-.6],ulR=[-.5,-.9,-.3],llR=[-.2,-.7,-.8],uaL=[.75,-.25,.45],laL=[.1,.35,1],shield=[.60,.15,.80],uaR=[-.9,.4,-.2],laR=[-.7,.8,.2],lean=-.15,crest=1,cloak=.9,clen=7.6,seed=3)
     o['fall0']=dict(ulL=[.4,-.8,.5],llL=[.2,-.8,-.6],ulR=[-.5,-.9,-.3],llR=[-.2,-.7,-.8],helm=False,uaL=[.9,.5,.2],laL=[.6,.9,.3],uaR=[-.9,.4,-.2],laR=[-.7,.8,.2],cloak=.6,seed=3)
     rb=dict(kit='worker',sk=8.0,fullb=True)
     for i in range(8):
@@ -377,7 +378,7 @@ if __name__=='__main__':
     cv=lambda v,k:np.stack([v[:,2],v[:,1],-v[:,0]],1)*k
     for n,L in KD.items():
         ms=[build(PO[x]) for x in L]
-        for li,t in enumerate(LODS[re.sub(r'\d','',n)]):
+        for li,t in enumerate(LODS[re.sub(r'\d','',n).replace('fallm','fall')]):
             V_,f,c,r,N_=lod(ms,t)
             idx[n+('' if li==0 else '_f')]=dict(n=len(V_[0]),t=len(f),k=len(L),p=put(np.stack([cv(v,sc) for v in V_]).astype(np.float32)),nr=put(np.clip(np.stack([cv(v,127) for v in N_]),-127,127).astype(np.int8)),c=put(np.clip(np.sqrt(np.clip(c,0,1))*255,0,255).astype(np.uint8)),r=put(np.clip(r*255,0,255).astype(np.uint8)),i=put(f.astype(np.uint32)))
         print(n,len(L),len(ms[0][1]),idx[n]['n'],idx[n]['t'],flush=True)

@@ -107,7 +107,13 @@ r("for(let i=0;i<crew;i++){const[X,Z]=at(16-i*3.1,(i%2)*3-1.5);man('guard0',X,y+
 r("if(Math.abs(X-322)<16&&Math.abs(Math.abs(Z)-17)<13)continue;","if(Math.abs(X-322)<16&&Math.abs(Math.abs(Z)-17)<13)continue;{let bad=0;for(let k=0;k<i;k++)if(Math.hypot(X-lp(300,420,hash(k,1)),Z-(hash(k,2)-.5)*42)<3.2)bad=1;if(bad)continue}")
 # arrows that come at the lens spread and thin out, they do not pile up in front of it
 r("O.scale.setScalar(1.05);O.updateMatrix();arI.setMatrixAt(i,O.matrix);O.rotation.order","if(up)O.position.z+=(r[2]-.5)*26*k;O.scale.setScalar(1.05*Math.max(.001,ss(26,95,O.position.distanceTo(cam.position))));O.updateMatrix();arI.setMatrixAt(i,O.matrix);O.rotation.order")
-r("const CAP={","const CAP0={");r("},CR={};","},CR={},CAP={};for(const k in CAP0)CAP[k]=CAP0[k].map((c,i)=>i?Math.round(c*1.8):Math.round(c*1.6)+2);CAP.row=[64,900];CAP.env0=[22];CAP.hamr=[24];CAP.pour0=[22];CAP.haul&&(CAP.haul[0]+=14);")
+# last look at 24 pictures a second: nothing jumps between two frames
+s=s.replace("(1-q*1.2)*ss(x0-1,x0+5,r[0])","(1-q*1.2)*(1-ss(.13,.28,q))*ss(x0-1,x0+5,r[0])")
+r("RUB=t>A[22]+.8&&t<A[26]?","RUB=t>A[22]+.8&&t<A[26]-.5?");r("BRT=t>=A[22]-.35&&t<A[26]?","BRT=t>=A[22]-.35&&t<A[26]-.5?")
+r("const X=w[0]+38*s,Y=WT+3+5*s-26*s*s;","const X=w[0]-3.6+38*s+3.6*ss(0,.35,s),Y=WT+.2+2.8*ss(0,.3,s)+5*s-26*s*s;")
+r("7,2.3,.4,k*(1-q)*Math.min(1,q*8))","7,2.3,.4,k*(1-q)*Math.min(1,q*8)*ss(16,42,Math.hypot(x-cam.position.x,z-cam.position.z)*.8+q*4))")
+r("const CAP={","const CAP={fallm:[4],")
+r("const CAP={fallm:[4],","const CAP0={fallm:[4],");r("},CR={};","},CR={},CAP={};for(const k in CAP0)CAP[k]=CAP0[k].map((c,i)=>i?Math.round(c*1.8):Math.round(c*1.6)+2);CAP.row=[64,900];CAP.env0=[22];CAP.hamr=[24];CAP.pour0=[22];CAP.haul&&(CAP.haul[0]+=14);")
 # old shots may be seen from another camera
 r("function update(t){","function updateOld(t){")
 r("e=CONT[si]||CONT[si-1]?ss(0,1,u):lp(u,ss(0,1,u),.45),V=(a,b)=>a.map((v,k)=>lp(v,b[k],e)),cp=V(sh[1],sh[3]),ctg=V(sh[2],sh[4]),fv=lp(sh[5],sh[6],e),sp=sh[7];","sq=CAMO||sh,e=CAMO?CAMO.e:CONT[si]||CONT[si-1]?ss(0,1,u):lp(u,ss(0,1,u),.45),V=(a,b)=>a.map((v,k)=>lp(v,b[k],e)),cp=V(sq[1],sq[3]),ctg=V(sq[2],sq[4]),fv=lp(sq[5],sq[6],e),sp=sq[7];")

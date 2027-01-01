@@ -1,7 +1,7 @@
 // ================= version 3: everybody stands on something
 // All people of a frame are collected first. Then each one is tied to what is under him: a deck (moves, rolls and pitches with the ship), or the real surface of
 // the ground, a wall, fallen stones, a pier or a bridge. Who walks or runs gets his step from the way he has covered, so the planted foot never slides.
-const SKM={march:9.36,carry:7.9,run:10.93,alexr:10.93,alexw:8.15,persw:6.0,herow:6.97},AIR={dive:1,cut:1,fall0:1,ears0:0,ride0:1},MQ=[],FOLK=[],STANDLOG=[];let OVER=0;
+const SKM={march:9.36,carry:7.9,run:10.93,alexr:10.93,alexw:8.15,persw:6.0,herow:6.97},AIR={dive:1,cut:1,fall0:1,fallm:1,ears0:0,ride0:1},MQ=[],FOLK=[],STANDLOG=[];let OVER=0;
 function man(k,x,y,z,ry,ph=0,s=1,rx=0,rz=0,o=0){if(!CR[k]){console.log('no man',k);return}MQ.push({k,x,y,z,ry,ph,s,rx,rz,o})}
 // --- deck of a ship, in the ship's own measure
 const DECK=(()=>{const a=[];for(let i=0;i<=28;i++){const X=-27+i*54/28,u=X/27;a.push(5.9+Math.pow(Math.abs(u),3)*(u<0?11:5))}return X=>{const f=cl((X+27)/54,0,1)*28,i=Math.min(27,Math.floor(f));return lp(a[i],a[i+1],f-i)}})();
@@ -24,7 +24,7 @@ const st_e=new THREE.Euler(),st_mm=new THREE.Matrix4(),st_ml=new THREE.Matrix4()
 function flushMen(test){STANDLOG.length=0;FOLK.length=0;if(!MQ.length)return;solids();OVER=0;
  for(const m of MQ)m.d=Math.hypot(m.x-cam.position.x,m.y+5-cam.position.y,m.z-cam.position.z)*(cam.fov/32)/m.s;MQ.sort((a,b)=>a.d-b.d);
  for(const m of MQ){const S=SKM[m.k];let M=null,ph=m.ph;
-  let sh=m.o&&m.o.sh;if(!sh&&!AIR[m.k])for(const q of SHLOG){const dx=m.x-q.x,dz=m.z-q.z;if(dx*dx+dz*dz>800*q.s*q.s)continue;const C=Math.cos(q.hd),s_=Math.sin(q.hd),a=(dx*C-dz*s_)/q.s,b=(dx*s_+dz*C)/q.s;if(Math.abs(a)<25&&Math.abs(b)<hullW(a)+.9&&Math.abs(m.y-q.dy-DECK(a)*q.s)<5.5){sh=q;m.a=a;m.b=b;break}}
+  let sh=m.o&&m.o.sh;if(!sh&&!AIR[m.k]&&!(m.o&&m.o.mix!==undefined))for(const q of SHLOG){const dx=m.x-q.x,dz=m.z-q.z;if(dx*dx+dz*dz>800*q.s*q.s)continue;const C=Math.cos(q.hd),s_=Math.sin(q.hd),a=(dx*C-dz*s_)/q.s,b=(dx*s_+dz*C)/q.s;if(Math.abs(a)<25&&Math.abs(b)<hullW(a)+.9&&Math.abs(m.y-q.dy-DECK(a)*q.s)<5.5){sh=q;m.a=a;m.b=b;break}}
   if(sh){const a=m.o?m.o.a:m.a,w=Math.max(.3,hullW(a)-1.0),b=cl(m.o?m.o.b:m.b,-w,w),seat=m.o&&m.o.seat;st_ml.compose(st_ps.set(a,seat?m.o.seat:DECK(a)-.04,b),st_qq.setFromEuler(st_e.set(m.rx,m.ry-sh.hd,m.rz)),st_sc.setScalar(m.s/sh.s));M=st_mm.multiplyMatrices(sh.M,st_ml);if(S)ph=(a*Math.cos(m.ry-sh.hd)*sh.s/(S*m.s)+m.ph*0+100)%1}
   else if(m.o&&m.o.land){m.y=landY(m.x,m.z)-.03;if(S){const c=Math.cos(m.ry),s_=-Math.sin(m.ry);ph=(((m.x*c+m.z*s_)/(S*m.s)+m.ph)%1+1)%1}}
   else{const y0=m.y;if(S){const c=Math.cos(m.ry),s_=-Math.sin(m.ry),al=m.x*c+m.z*s_,la=-m.x*s_+m.z*c;ph=((al/(S*m.s)+la*.071)%1+1)%1}
