@@ -96,7 +96,7 @@ bed(hum(5,48),at('k1')-.3,at('p0'),-38);bed(loopn(5,70,380,.3,5.),at('k1')-.3,at
 for o,g in((.17,-9),(.52,-13),(1.12,-15)):put(flt(boom(.8,.55,3),700,'low'),at('k1')+o,g)
 for o in(2.42,2.62):put(flt(boom(.7,.7,3),600,'low'),at('k2')+o,-14)
 x,oo=lib('foley-wood-slide');put(norm(rev(x,HALL,.9)),at('k2')+1.0,-22,oo)
-for k in range(9):x,oo=lib(['mechanical-switch-light','click-rocker-medium','mechanical-latch-light'][k%3]);put(norm(rev(x,HALL,.7)),wd('k3','fifty')+.1+k*.47+rng.uniform(0,.12),-27,oo)
+for k in range(3):x,oo=lib(['mechanical-switch-light','click-rocker-medium','mechanical-latch-light'][k%3]);put(norm(rev(x,HALL,.7)),wd('k3','fifty')+.55+k*1.904,-27,oo)
 # the table
 x,p=whoosh(1.5,.6,70,600);put(x,at('p0')-.1,-18,p)
 for i,w in(('p1','December'),('p3','On the thirtieth'),('p3','On the thirty-first')):x,oo=lib('foley-wood-touch');put(norm(rev(x,ROOM,.6)),wd(i,w)+.15,-15,oo)
