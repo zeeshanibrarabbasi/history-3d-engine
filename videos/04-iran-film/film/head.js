@@ -1,5 +1,5 @@
 import{PR}from'../ground.js';import{glows}from'../lib.js';
-import{city,podium,loadFlags,hercules,throne,table,hall,store,tanker,heli,puffs,flames,mat}from'./sets.js';
+import{city,podium,loadFlags,loadPhotos,frame,hercules,throne,table,hall,store,tanker,heli,puffs,flames,mat}from'./sets.js';
 await loadFlags(['us','il','pk','tr','eg','sa','qa']);
 const TJ=await(await fetch('/film/t.json')).json(),_t={};TJ.L.forEach(l=>_t[l.id]=l);export const at=i=>_t[i].a,en=i=>_t[i].b,DUR=TJ.D;window.DUR=DUR;
 // a word inside a line, by its place in the text

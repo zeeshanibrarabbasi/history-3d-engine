@@ -21,7 +21,7 @@ def load(f,ss=0,dur=None):return np.frombuffer(subprocess.run(['ffmpeg','-v','er
 def lib(i):return load(L+S[i]['file']),S[i]['sync']['at']
 FX=np.zeros((N,2));AIR=np.zeros((N,2))
 def put(x,t,g=0,at_=0,bus=None,pan=0):
-    bus=FX if bus is None else bus;i=int((t-at_)*SR);x=x*db(g)*np.array([min(1,1-pan),min(1,1+pan)])
+    x=np.stack([x,x],1) if x.ndim==1 else x;bus=FX if bus is None else bus;i=int((t-at_)*SR);x=x*db(g)*np.array([min(1,1-pan),min(1,1+pan)])
     if i<0:x=x[-i:];i=0
     x=x[:max(0,N-i)];bus[i:i+len(x)]+=x
 def boom(size=1.,far=0.,tail=5.):
@@ -52,7 +52,7 @@ def loopn(s,lo,hi,sw=.3,per=5.):
 def hum(s,f=50):t=tl(s);x=sum(np.sin(2*np.pi*f*k*t+k)/k**1.3 for k in(1,2,3,5));return np.stack([x,x],1)/2.2
 # --------------------------- the opening
 TBm=2.02
-bed(loopn(6,120,900,.15,3.1),0,4.3,-31,.05,.6)                    # the city
+bed(loopn(6,120,900,.15,3.1),0,6.0,-31,.05,.9)                    # the city
 for a,p in((.05,-.4),(.34,.3),(.62,-.1),(.95,.5),(1.2,-.5),(1.48,.1)):   # crackling bursts, heard late and far
     b=flt(boom(.28,.75,1.2),900,'low');put(norm(b),a+.16,-22,pan=p)
     c=np.zeros((int(.9*SR),2))
@@ -61,6 +61,14 @@ for a,p in((.05,-.4),(.34,.3),(.62,-.1),(.95,.5),(1.2,-.5),(1.48,.1)):   # crack
 put(suck(1.3),TBm+.02,-20,1.3)
 put(boom(1.5,.0,6.5),TBm+.32,-1.0);x,_=lib('cinematic-thunder-massive');put(norm(x),TBm+.36,-9);x,o=lib('boom-drop-strong');put(norm(x),TBm+.33,-7)
 put(norm(flt(noise(3.2),[2000,6000],'band')*np.exp(-tl(3.2)/.5)[:,None]),TBm+.42,-27)     # glass and dust
+# the seconds after: a second far blast, debris coming down, car alarms, a siren that starts to climb
+put(flt(boom(.9,.5,5),900,'low'),TBm+1.35,-11,pan=.45)
+for k in range(26):
+    n=int(.05*SR);x=flt(rng.standard_normal((n,2)),[250+rng.uniform(0,900),2600],'band')*np.exp(-np.arange(n)/SR/.011)[:,None];put(norm(rev(x,OPEN,.25)),TBm+.85+abs(rng.normal(0,1.))*1.0,-27-rng.uniform(0,8),pan=rng.uniform(-.8,.8))
+t=tl(3.4);al=np.sin(2*np.pi*np.cumsum(np.where((t*3.1)%1<.5,760,980))/SR)*(.5+.5*np.sign(np.sin(2*np.pi*3.1*t)))*np.minimum(1,t/.5)*np.minimum(1,(3.4-t)/.9);put(norm(flt(rev(al,OPEN,.9),1500,'low')),TBm+.75,-33,pan=-.5)
+t=tl(3.9);f=300+330*np.minimum(1,t/2.6)**1.4;si=np.tanh(1.6*np.sin(2*np.pi*np.cumsum(f)/SR))*np.minimum(1,t/1.0)*np.minimum(1,(3.9-t)/1.);put(norm(flt(rev(si,OPEN,1.2),1100,'low')),TBm+1.0,-28,pan=.35)
+# the name of the channel: a low rise into one deep, clean hit
+IN=3.62;x,p=whoosh(1.3,.72,60,620,.7);put(x,IN+.34,-15,p);x,oo=lib('cinematic-slam-big');put(norm(flt(rev(x,HALL,.5),1500,'low')),IN+.36,-7,oo);x,oo=lib('bass-sub-drop-long');put(norm(x),IN+.38,-11,oo)
 # strikes on the map: far booms, each different, just behind the picture
 def hit(t,g=-13,size=.6,far=.45,pan=0):put(boom(size,far,2.6),t+.03,g,pan=pan)
 q=en('hit');x,p=whoosh(1.6,.6,80,800);put(x,at('hit')-.15+.25,-15,p)
@@ -76,14 +84,27 @@ x,p=whoosh(1.7,.62,70,700);put(x,at('two')-.02,-14,p);hit(at('two')+1.9,-9,.9,.3
 for i,o,g in(('teh',.25,-10),('isf',.2,-11),('qom',.25,-12)):
     x,p=whoosh(.95,.6,110+rng.uniform(0,60),900+rng.uniform(0,500),.4);put(x,at(i)-.02,-16,p);hit(at(i)+o,g,.75+.1*rng.random(),.35,pan={'teh':-.2,'isf':.15,'qom':0}[i])
 for o in(1.1,1.7,2.1):hit(at('qom')+o,-17,.5,.65,rng.uniform(-.5,.5))
+DR_=en('c2')+1.0
 # bombers: a hum from far away that grows, passes, and stays as wind
-B1,B2=at('b1'),at('b2');e=tl(B2-B1+3.2);g=(e/e[-1])**2;r=flt(noise(e),[55,420],'band')[:len(e)];put(norm(r*g[:,None]),B1-.2,-13);put(jet(4.6,2.1,.75),B2-.9,-6.5);put(jet(3.6,1.6,.6),B2+1.1,-13,pan=.3)
-bed(loopn(6,90,620,.25,4.),B2-.3,en('c2')+.3,-23,1.2,.15)
+B1,B2=at('b1'),at('b2');e=tl(B2-B1+3.2);g=(e/e[-1])**2;r=flt(noise(e),[55,420],'band')[:len(e)];put(norm(r*g[:,None]),B1-.2,-15,bus=AIR);put(jet(4.6,2.1,.75),B2-.9,-6.5);put(jet(3.6,1.6,.6),B2+1.1,-10,pan=.3);put(jet(3.2,1.3,.9),B2+2.5,-13,pan=-.4)
+bed(loopn(6,45,330,.22,2.7),B1+1.2,en('b2')+1.0,-19,2.6,1.4);bed(hum(5,58),B2-.8,at('c1')+1.0,-31,1.,1.)
+x,p=whoosh(2.2,.55,60,700,.7);put(x,at('b1')+1.4,-17,p);x,p=whoosh(1.9,.5,75,820,.6);put(x,at('c1')-.35,-12,p)
+def radio(d,seed):g=np.random.default_rng(seed);t=tl(d);syl=np.repeat(g.uniform(0,1,int(d*7)+2)>.28,int(SR/7)+1)[:len(t)]*1.;syl=flt(syl,18,'low');f0=118+20*flt(np.repeat(g.uniform(-1,1,int(d*7)+2),int(SR/7)+1)[:len(t)],6,'low');v=np.sign(np.sin(2*np.pi*np.cumsum(f0)/SR))*.6+g.standard_normal(len(t))*.5;v=flt(v,[420,2300],'band')*syl+g.standard_normal(len(t))*.02;return norm(np.tanh(flt(v,[500,2500],'band')*3))
+put(radio(1.5,3),B2-1.9,-35,pan=-.3);put(radio(1.2,8),at('c1')+2.4,-35,pan=.3)
+bed(loopn(6,90,620,.25,4.),B2-.3,DR_+.2,-20,1.2,.15)
 # transport plane: four propellers, the door, the red hold, the slide
-a,b=at('c1')-.4,at('c2')+1.3;t=tl(b-a);pr=sum(np.sign(np.sin(2*np.pi*f*t+f))*.0+np.sin(2*np.pi*f*t)*.6+np.sin(4*np.pi*f*t+1)*.3 for f in(67.5,68.1,68.9,69.6))*(.75+.25*np.sin(2*np.pi*17*t));e=np.minimum(1,t/1.8)*np.minimum(1,(b-a-t)/.9);put(norm(np.stack([pr,np.roll(pr,90)],1)+flt(noise(t),[120,900],'band')[:len(t)]*.35)*e[:,None],a,-16)
+a,b=at('c1')-.4,at('c2')+1.3;t=tl(b-a);pr=sum(np.sign(np.sin(2*np.pi*f*t+f))*.0+np.sin(2*np.pi*f*t)*.6+np.sin(4*np.pi*f*t+1)*.3 for f in(67.5,68.1,68.9,69.6))*(.75+.25*np.sin(2*np.pi*17*t));e=np.minimum(1,t/1.8)*np.minimum(1,(b-a-t)/.9);put(norm(np.stack([pr,np.roll(pr,90)],1)+flt(noise(t),[120,900],'band')[:len(t)]*.35)*e[:,None],a,-11,bus=AIR)
 o=wd('c1','opened');m=np.sin(2*np.pi*np.cumsum(92+26*np.minimum(1,tl(1.7)/.5))/SR)*np.minimum(1,tl(1.7)/.2)*np.minimum(1,(1.7-tl(1.7))/.15);put(norm(rev(np.tanh(m*2)*.6,ROOM,.5)),o-.45,-23);x,oo=lib('mechanical-lock-heavy');put(norm(rev(x,ROOM,.8)),o-.5,-13,oo);x,oo=lib('impact-heavy-firm');put(norm(rev(x,HALL,.5)),en('c1')+.28,-11,oo)
 x,oo=lib('mechanical-slider-heavy');put(norm(rev(x,ROOM,.5)),at('c2')+.25,-11,oo);x,oo=lib('mechanical-ratchet-heavy');put(norm(rev(x,ROOM,.5)),at('c2')-.1,-17,oo)
-BM=en('c2')+.45;s=BM-at('c2')-.55;t=tl(s);u=t/s;w=norm(flt(noise(t),[140,1500],'band')[:len(t)]);h=norm(flt(noise(t),[900,2600],'band')[:len(t)]);put((w*(u**1.5)[:,None]+h*(u**3)[:,None]*.45)*np.minimum(1,(s-t)/.06)[:,None],at('c2')+.55,-9)
+BM=en('c2')+2.45
+# the fall: cloth tearing at the release, air that climbs for five seconds, a falling tone, a pulse that quickens, then nothing
+x,p=whoosh(1.4,.45,120,1400,.7);put(x,at('c2')+.55,-13,p)
+a=at('c2')+.5;s=BM-a-.02;t=tl(s);u=t/s;n1=norm(flt(noise(t),[90,700],'band')[:len(t)]);n2=norm(flt(noise(t),[600,2400],'band')[:len(t)]);n3=norm(flt(noise(t),[1800,5200],'band')[:len(t)]);fl=(.82+.18*np.sin(2*np.pi*np.cumsum(6+13*u)/SR))[:,None]
+put((n1*(.25+.75*u**1.3)[:,None]+n2*(u**2.2)[:,None]*.7+n3*(u**4)[:,None]*.22)*fl*np.minimum(1,t/.5)[:,None]*np.minimum(1,(s-t)/.05)[:,None],a,-7.5)
+f=1250*np.exp(-u*1.05);w=(np.sin(2*np.pi*np.cumsum(f)/SR)+.35*np.sin(2*np.pi*np.cumsum(f*1.007)/SR))*(u**1.6)*np.minimum(1,(s-t)/.05);put(norm(rev(w,OPEN,.25)[:len(t)]),a,-24)
+g0=DR_;k=0;dt=.36
+while g0<BM-.12:x,oo=lib('impact-deep-soft');put(norm(flt(x,260,'low')),g0,-15+k*1.1,oo);g0+=dt;dt*=.80;k+=1
+x,p=whoosh(1.0,.6,90,1100,.8);put(x,DR_+.05,-10,p)
 # light, a held breath, then the sound arrives
 put(norm(np.sin(2*np.pi*5200*tl(1.9))[:,None]*np.ones((1,2))*env(tl(1.9),.05,.6)[:,None]),BM+.02,-41)
 put(suck(.30),BM+.37,-27,.30);put(boom(2.1,.0,8.5),BM+.38,1.5);x,_=lib('cinematic-thunder-massive');put(norm(x[:,::-1]),BM+.5,-5);x,oo=lib('boom-drop-strong');put(norm(x),BM+.39,-3);x,oo=lib('cinematic-slam-massive');put(norm(flt(x,1400,'low')),BM+.40,-6)
@@ -97,11 +118,17 @@ for o,g in((.17,-9),(.52,-13),(1.12,-15)):put(flt(boom(.8,.55,3),700,'low'),at('
 for o in(2.42,2.62):put(flt(boom(.7,.7,3),600,'low'),at('k2')+o,-14)
 x,oo=lib('foley-wood-slide');put(norm(rev(x,HALL,.9)),at('k2')+1.0,-22,oo)
 for k in range(3):x,oo=lib(['mechanical-switch-light','click-rocker-medium','mechanical-latch-light'][k%3]);put(norm(rev(x,HALL,.7)),wd('k3','fifty')+.55+k*1.904,-27,oo)
+x,p=whoosh(1.1,.55,80,760,.6);put(x,wd('k2','He was killed')-.05,-18,p);put(boom(1.1,.25,4.5),wd('k2','He was killed')+.57,-6)
+for k in range(4):hit(wd('k2','He was killed')+.95+k*.34,-17,.5,.6,rng.uniform(-.4,.4))
+for w0,a_,b_ in((.0,at('p2')-.1,wd('p2','In private')-.1),(.0,at('w1')-.2,at('w2')-.2)):
+    bed(loopn(5,150,700,.1,2.3),a_,b_,-34,.15,.15);q=a_+.15
+    while q<b_-.1:x,o=lib(['mechanical-shutter-light','mechanical-shutter-heavy'][rng.integers(2)]);put(norm(rev(x,ROOM,.5)),q,-27+rng.uniform(-3,2),o,pan=rng.uniform(-.7,.7));q+=rng.uniform(.14,.62)
+for a_,d_,pa in((wd('p1',"Israel's"),4.2,-.3),(wd('p4','Saudi'),3.2,.3)):x,p=whoosh(d_,.55,60,520,.5);put(x,a_+d_*.5,-17,p,pan=pa);x,oo=lib('impact-deep-soft');put(norm(x),a_+d_-.1,-15,oo)
 # the table
 x,p=whoosh(1.5,.6,70,600);put(x,at('p0')-.1,-18,p)
 for i,w in(('p1','December'),('p3','On the thirtieth'),('p3','On the thirty-first')):x,oo=lib('foley-wood-touch');put(norm(rev(x,ROOM,.6)),wd(i,w)+.15,-15,oo)
 def ring(d):t=tl(d);g=(np.sin(2*np.pi*20*t)>0)*1.;x=(np.sin(2*np.pi*415*t)+.7*np.sin(2*np.pi*498*t)+.25*np.sin(2*np.pi*1240*t))*flt(g,90,'low');return norm(flt(rev(np.tanh(x),ROOM,.9),1900,'low'))
-put(ring(1.3),wd('p3','On the thirty-first')+1.0,-27);put(ring(1.1),wd('p4','Saudi')+.1,-27,pan=.3);put(ring(1.1),wd('p4','Saudi')+2.0,-29,pan=.3)
+put(ring(1.3),wd('p3','On the thirty-first')+1.0,-27);put(ring(1.1),wd('p4','Saudi')+.1,-27,pan=.3);put(ring(1.3),wd('p4','hours')+.05,-25,pan=.15)
 x,oo=lib('foley-paper-slide');put(norm(x),at('p2')+1.2,-22,oo);x,oo=lib('impact-medium-firm');put(norm(rev(x,ROOM,.5)),wd('p3','he decided')+.0,-10,oo)
 put(flt(jet(4.5,2.2,1.1),900,'low'),at('p5')-.3,-15);x,oo=lib('foley-card-slide');put(norm(rev(x,ROOM,.5)),at('w2')+.1,-19,oo)
 x,oo=lib('mechanical-switch-heavy');put(norm(rev(x,HALL,.9)),en('w3')+.2,-14,oo)
@@ -110,10 +137,10 @@ def room(a,b,g=0):bed(hum(5,50),a,b,-34+g,.3,.3);bed(loopn(6,60,300,.2,4.4),a,b,
 room(at('u1')-.3,wd('u3','And the trail')+.3);x,oo=lib('cinematic-metal-big');put(norm(flt(rev(x,HALL,.6),1500,'low')),at('u1')-.05,-15,oo)
 s0=wd('u2','ten bombs')-1.9
 for k in range(10):x,oo=lib('mechanical-switch-heavy' if k%2 else 'mechanical-latch-heavy');put(norm(rev(x,HALL,.9))*(.7+.03*k),s0+k*.21,-16,oo,pan=.4*(1 if k%2 else -1))
-b=wd('u3','Then America')+.9;put(flt(boom(1.3,.35,5),520,'low'),b,-4);put(flt(boom(.9,.5,4),420,'low'),b+.75,-9);x=flt(noise(3.5),[900,4200],'band')*env(tl(3.5),.3,.9)[:,None];put(norm(x),b+.2,-27)
+hit(wd('u3','Then America')+.35,-8,.9,.3,.25);hit(wd('u3','Then America')+1.45,-8,.9,.3,-.2);b=wd('u3','Then America')+.9;put(flt(boom(1.3,.35,5),520,'low'),b,-4);put(flt(boom(.9,.5,4),420,'low'),b+.75,-9);x=flt(noise(3.5),[900,4200],'band')*env(tl(3.5),.3,.9)[:,None];put(norm(x),b+.2,-27)
 c=wd('u3','The doors');t=tl(1.1);put(norm(rev(flt(noise(1.1),[60,500],'band')*(.6+.4*np.sin(2*np.pi*23*t))[:,None],HALL,.5)),c-.1,-17);x,oo=lib('cinematic-metal-massive');put(norm(flt(rev(x,HALL,.5),1700,'low')),c+1.0,-9,oo)
-k=wd('u3','And the trail')+.3;x,oo=lib('mechanical-switch-heavy');put(norm(rev(x,HALL,1.2)),k+.02,-10,oo);room(at('u4')+.1,at('u6'));
-for n in range(7):x,oo=lib('click-rocker-firm');put(norm(rev(x,HALL,1.)),at('u4')+.2+n*.115,-20,oo)
+k=wd('u3','And the trail')+.3;x,oo=lib('mechanical-switch-heavy');put(norm(rev(x,HALL,1.2)),k+.02,-10,oo);U4=wd('u4','He cannot')-.15;room(U4,at('u6'));
+for n in range(7):x,oo=lib('click-rocker-firm');put(norm(rev(x,HALL,1.)),U4+.2+n*.115,-20,oo)
 x,p=whoosh(2.3,.72,55,620,.7);put(x,at('n1')-.1,-12,p)
 # the mountain
 bed(loopn(8,110,760,.5,6.8),at('u6')+1,at('g3')-.2,-27,2.,.4);x,oo=lib('bass-sub-drop-long');put(norm(x),at('n1')+.15,-9,oo)
@@ -146,12 +173,13 @@ c=at('z4')+.1;t=tl(1.7);put(norm(rev(flt(noise(1.7),[60,480],'band')*(.6+.4*np.s
 for k in range(10):x,oo=lib('mechanical-latch-heavy' if k%2 else 'click-rocker-firm');put(norm(rev(x,HALL,.9)),at('z5')+.6+k*.30,-18,oo,pan=.4*(1 if k%2 else -1))
 hit(at('e1')+.55,-5,1.1,.15);put(flt(boom(1.,.4,3),700,'low'),wd('e1','You can bomb a l')+.25,-6);x,oo=lib('mechanical-switch-heavy');put(norm(rev(x,HALL,1.)),wd('e1','You can bomb a l')+.95,-12,oo);put(boom(1.4,.05,5),wd('e1','mountain')-.15,-3)
 room(at('e2')-.2,en('e2')-.2,1);x,oo=lib('mechanical-switch-heavy');put(norm(rev(x,HALL,1.4)),en('e2')-.15,-11,oo);x,oo=lib('bass-sub-drop-long');put(norm(x),en('e2')+.35,-12,oo)
+OUT0=en('e2')+1.55;x,p=whoosh(1.5,.65,60,600,.7);put(x,OUT0+.25,-15,p);x,oo=lib('impact-deep-soft');put(norm(rev(x,HALL,.5)),OUT0+.30,-11,oo);x,oo=lib('click-button-firm');put(norm(x),OUT0+2.6,-19,oo);x,oo=lib('click-tap-firm');put(norm(x),OUT0+3.5,-20,oo)
 # --------------------------- music
 MU=np.zeros((N,2));M=lambda n:f'music/{n}.mp3'
 def cue(f,src,a,b,g=0,fi=1.5,fo=2.):
     x=load(f,src,b-a+.1)[:int((b-a)*SR)];e=np.sqrt((x**2).mean());x=x/e*.1;x=x-.45*flt(x,120,'low');n=len(x);i=min(n,int(fi*SR));o=min(n,int(fo*SR));x[:i]*=np.sin(np.linspace(0,np.pi/2,i))[:,None]**2;x[n-o:]*=np.cos(np.linspace(0,np.pi/2,o))[:,None]**2;put(x,a,g,bus=MU)
-cue(M('medusa'),18.2,3.55,27.9,1,.5,1.6);cue(M('urban-gauntlet'),62,27.3,BM-.1,1,1.2,.5)
-cue(M('redletter'),25,BM+3.2,at('p0')+.4,1,3.,2.5);cue(M('secrets-of-the-schoolyard'),0,at('p0')-.6,at('u1')+.2,0,1.5,2.2)
+cue(M('medusa'),18.2,5.5,at('two')-.2,1,.5,1.6);cue(M('urban-gauntlet'),62,at('two')-.8,DR_+.25,2,1.2,.7)
+cue(M('redletter'),25,BM+3.2,at('p0')+.4,1,3.,2.5);cue(M('long-note-three'),8,at('p0')-1.2,at('p3')+5,3,1.5,5.);cue(M('secrets-of-the-schoolyard'),22,at('p2')+1,at('u1')+.2,-1,9.,2.2)
 cue(M('gathering-darkness'),62,at('u1')-1.2,at('n1')+.4,2,2.2,2.5);cue(M('devastation-and-revenge'),46,at('n1')-1.2,at('g1')+2.5,0,2.,2.5);cue(M('nerves'),47,at('g1')+.5,at('r1')+.2,1,2.5,2.)
 cue(M('stormfront'),158,at('r1')-.9,at('y1')+.2,3,1.2,2.2);cue(M('dark-times'),24,at('y1')-1.4,at('e1')+.3,2,2.2,2.5);cue(M('dark-times'),118,at('e1')-1.4,D,0,2.,2.6)
 # --------------------------- mix
@@ -164,9 +192,10 @@ MU=MU-(.4*flt(MU,[700,3800],'band',1))*talk[:,None]
 # the big moments push the music out of the way
 fe=rms(FX,.25);duck=db(-9*np.clip(fe/.16,0,1))
 mix=V+MU*(gm*duck)[:,None]+FX*.62*gf[:,None]+AIR*.9*ga[:,None]
+i0=int((BM+.0)*SR);i1=int((BM+.365)*SR);g_=np.ones(N);r_=int(.05*SR);g_[i0:i1]=db(-20);g_[i0-r_:i0]=np.linspace(1,db(-20),r_);mix=mix*g_[:,None]
 sf.write('film/pre.wav',mix,SR,subtype='FLOAT')
 r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i','film/pre.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=14:print_format=json','-f','null','-'],capture_output=True,text=True).stderr;q=json.loads(r[r.rindex('{'):]);g=-14-float(q['input_i'])
 subprocess.run(['ffmpeg','-y','-v','error','-i','film/pre.wav','-af',f'volume={g:.2f}dB,aresample=192000,alimiter=limit=0.83:attack=4:release=90:level=0,aresample={SR}','-c:a','pcm_s24le','film/mix.wav'],check=True)
 m=load('film/mix.wav');print('gain',round(g,1))
 L_=lambda x,a,b:round(20*np.log10(np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())+1e-6),1)
-for n,a,b in(('burst 0-2',0.2,2),('boom1',2.35,3.3),('voice hit',4,8.5),('fall',54.8,56.2),('hush',BM+.06,BM+.34),('BOOM',BM+.4,BM+1.3),('tail',58.5,60),('k1 voice',73,76),('dig',DG,DG+.8),('end',325,327.5)):print(n,L_(m,a,b),end=' | ')
+for n,a,b in(('boom1',2.35,3.3),('after',3.3,5.8),('b1',41.5,46),('b2',46.3,49),('c1',50,54.7),('fall1',56,58),('fall2',58.8,60.2),('hush',BM+.06,BM+.34),('BOOM',BM+.4,BM+1.3),('k1',76,80),('p1',99,104),('end',331,338)):print(n,L_(m,a,b),end=' | ')
