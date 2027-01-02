@@ -59,7 +59,7 @@ for a,p in((.05,-.4),(.34,.3),(.62,-.1),(.95,.5),(1.2,-.5),(1.48,.1)):   # crack
     for _ in range(60):i=int(rng.uniform(.0,.8)*SR);n=int(.006*SR);c[i:i+n]+=rng.standard_normal((n,1))*np.hanning(n)[:,None]*np.exp(-i/SR*2.5)
     put(norm(flt(c,[1200,5000],'band')),a+.26,-31,pan=p)
 put(suck(1.3),TBm+.02,-20,1.3)
-put(boom(1.5,.0,6.5),TBm+.32,-1.0);x,_=lib('cinematic-thunder-massive');put(norm(x),TBm+.36,-9);x,o=lib('boom-drop-strong');put(norm(x),TBm+.32,-7,o)
+put(boom(1.5,.0,6.5),TBm+.32,-1.0);x,_=lib('cinematic-thunder-massive');put(norm(x),TBm+.36,-9);x,o=lib('boom-drop-strong');put(norm(x),TBm+.33,-7)
 put(norm(flt(noise(3.2),[2000,6000],'band')*np.exp(-tl(3.2)/.5)[:,None]),TBm+.42,-27)     # glass and dust
 # strikes on the map: far booms, each different, just behind the picture
 def hit(t,g=-13,size=.6,far=.45,pan=0):put(boom(size,far,2.6),t+.03,g,pan=pan)
@@ -86,7 +86,7 @@ x,oo=lib('mechanical-slider-heavy');put(norm(rev(x,ROOM,.5)),at('c2')+.25,-11,oo
 BM=en('c2')+.45;s=BM-at('c2')-.55;t=tl(s);u=t/s;w=norm(flt(noise(t),[140,1500],'band')[:len(t)]);h=norm(flt(noise(t),[900,2600],'band')[:len(t)]);put((w*(u**1.5)[:,None]+h*(u**3)[:,None]*.45)*np.minimum(1,(s-t)/.06)[:,None],at('c2')+.55,-9)
 # light, a held breath, then the sound arrives
 put(norm(np.sin(2*np.pi*5200*tl(1.9))[:,None]*np.ones((1,2))*env(tl(1.9),.05,.6)[:,None]),BM+.02,-41)
-put(suck(.30),BM+.37,-27,.30);put(boom(2.1,.0,8.5),BM+.38,1.5);x,_=lib('cinematic-thunder-massive');put(norm(x[:,::-1]),BM+.5,-5);x,oo=lib('boom-drop-strong');put(norm(x),BM+.38,-3,oo);x,oo=lib('cinematic-slam-massive');put(norm(flt(x,1400,'low')),BM+.38,-6,oo)
+put(suck(.30),BM+.37,-27,.30);put(boom(2.1,.0,8.5),BM+.38,1.5);x,_=lib('cinematic-thunder-massive');put(norm(x[:,::-1]),BM+.5,-5);x,oo=lib('boom-drop-strong');put(norm(x),BM+.39,-3);x,oo=lib('cinematic-slam-massive');put(norm(flt(x,1400,'low')),BM+.40,-6)
 put(boom(1.1,.7,6),BM+1.25,-10,pan=-.4);put(boom(.9,.85,6),BM+2.2,-13,pan=.45)               # the echo off the coast
 x=flt(noise(3.2),[80,900],'band')*env(tl(3.2),.35,.9)[:,None];put(norm(x),BM+1.0,-12)             # the wave goes by
 bed(loopn(7,90,520,.45,6.2),BM+1.5,at('m1')+2,-24,1.5,1.5)
@@ -145,7 +145,7 @@ x,p=whoosh(1.8,.62,55,600,.7);put(x,at('z1')-.1,-14,p);x,oo=lib('cinematic-slam-
 c=at('z4')+.1;t=tl(1.7);put(norm(rev(flt(noise(1.7),[60,480],'band')*(.6+.4*np.sin(2*np.pi*21*t))[:,None],HALL,.5)),c,-16);x,oo=lib('cinematic-metal-big');put(norm(flt(rev(x,HALL,.6),1600,'low')),c+1.7,-14,oo);room(at('z4'),at('e1')-.2)
 for k in range(10):x,oo=lib('mechanical-latch-heavy' if k%2 else 'click-rocker-firm');put(norm(rev(x,HALL,.9)),at('z5')+.6+k*.30,-18,oo,pan=.4*(1 if k%2 else -1))
 hit(at('e1')+.55,-5,1.1,.15);put(flt(boom(1.,.4,3),700,'low'),wd('e1','You can bomb a l')+.25,-6);x,oo=lib('mechanical-switch-heavy');put(norm(rev(x,HALL,1.)),wd('e1','You can bomb a l')+.95,-12,oo);put(boom(1.4,.05,5),wd('e1','mountain')-.15,-3)
-room(at('e2')-.2,en('e2')-.2,1);x,oo=lib('mechanical-switch-heavy');put(norm(rev(x,HALL,1.4)),en('e2')-.15,-11,oo);x,oo=lib('bass-sub-drop-long');put(norm(x),en('e2')+.35,-7,oo)
+room(at('e2')-.2,en('e2')-.2,1);x,oo=lib('mechanical-switch-heavy');put(norm(rev(x,HALL,1.4)),en('e2')-.15,-11,oo);x,oo=lib('bass-sub-drop-long');put(norm(x),en('e2')+.35,-12,oo)
 # --------------------------- music
 MU=np.zeros((N,2));M=lambda n:f'music/{n}.mp3'
 def cue(f,src,a,b,g=0,fi=1.5,fo=2.):

@@ -4,6 +4,7 @@ on:
     inputs:
       list: {description: 'chunks', default: 'all'}
       jobs: {description: 'machines', default: '20'}
+      size: {description: 'size', default: '1920x1080'}
 permissions: {contents: write}
 jobs:
   plan:
@@ -23,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm ci --no-audit --no-fund && ln -s node_modules/three gl3 && pip install -q playwright && (which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg))
-      - run: python3 film/render.py ${{ matrix.j }} ${{ inputs.jobs }} "${{ inputs.list }}" out
+      - run: python3 film/render.py ${{ matrix.j }} ${{ inputs.jobs }} "${{ inputs.list }}" out ${{ inputs.size }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'part-${{ matrix.j }}', path: videos/04-iran-film/out, if-no-files-found: ignore}

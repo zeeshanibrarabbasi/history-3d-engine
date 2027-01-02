@@ -10,6 +10,7 @@ export const tx=async(u,lin=0,rep=0)=>{const t=await new THREE.TextureLoader().l
 export const bin=async(u,T=Float32Array)=>new T(await (await fetch(u)).arrayBuffer());
 const n3=await bin('/tex/n3.bin',Uint8Array);export const N3=new THREE.Data3DTexture(n3,64,64,64);N3.format=THREE.RGFormat;N3.minFilter=N3.magFilter=THREE.LinearFilter;N3.wrapS=N3.wrapT=N3.wrapR=THREE.RepeatWrapping;N3.needsUpdate=true;
 export const RT=(w,h,o={})=>new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,...o});
+if(H>W){const u=THREE.PerspectiveCamera.prototype.updateProjectionMatrix;THREE.PerspectiveCamera.prototype.updateProjectionMatrix=function(){const f=this.fov;if(this.aspect<1)this.fov=2*Math.atan(Math.tan(f*Math.PI/360)*1.62)*180/Math.PI;u.call(this);this.fov=f}}
 const qs=new THREE.Scene(),qc=new THREE.OrthographicCamera(-1,1,1,-1,0,1),qm=new THREE.Mesh(new THREE.PlaneGeometry(2,2));qm.frustumCulled=false;qs.add(qm);
 export const SM=(fs,u,o={})=>new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,uniforms:u,vertexShader:'out vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'precision highp float;precision highp sampler3D;in vec2 v;out vec4 O;\n'+fs,depthTest:false,depthWrite:false,...o});
 export function pass(m,t,clear=1){qm.material=m;R.setRenderTarget(t);if(clear)R.clear();R.render(qs,qc)}
