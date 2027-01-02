@@ -1,0 +1,107 @@
+{
+"duration": 37.92,
+"voice": {
+"file": "vo.wav"
+},
+"music": {
+"file": "bed.wav",
+"under": -10,
+"open": -6.5,
+"fade": 0.9
+},
+"whooshes": 6,
+"sfx": [
+{
+"t": 0.2,
+"id": "boom-hit-strong",
+"gain": 1
+},
+{
+"t": 2.2,
+"id": "riser-2s-soft",
+"gain": -4
+},
+{
+"t": 3.52,
+"id": "boom-drop-medium",
+"gain": 0
+},
+{
+"t": 4.75,
+"id": "boom-hit-medium",
+"gain": 6
+},
+{
+"t": 5.83,
+"id": "cinematic-thunder-big",
+"gain": 3
+},
+{
+"t": 7.27,
+"id": "impact-deep-soft",
+"gain": 7
+},
+{
+"t": 10.28,
+"id": "reverse-whoosh-long-soft",
+"gain": 0
+},
+{
+"t": 11.75,
+"id": "whoosh-slow-hard",
+"gain": 0
+},
+{
+"t": 14.5,
+"id": "whoosh-slow-medium",
+"gain": -1
+},
+{
+"t": 18.28,
+"id": "riser-2s-strong",
+"gain": -3
+},
+{
+"t": 18.33,
+"id": "boom-drop-strong",
+"gain": 4
+},
+{
+"t": 25.0,
+"id": "transform-stretch",
+"gain": 5
+},
+{
+"t": 28.79,
+"id": "cinematic-slam-big",
+"gain": 3
+},
+{
+"t": 29.4,
+"id": "bass-rumble-medium",
+"gain": 11
+},
+{
+"t": 31.22,
+"id": "boom-hit-soft",
+"gain": 2
+},
+{
+"t": 33.72,
+"gain": -4,
+"file": "ck1.wav",
+"at": 0.02
+},
+{
+"t": 34.25,
+"gain": -5,
+"file": "ck2.wav",
+"at": 0.02
+},
+{
+"t": 36.45,
+"id": "cinematic-metal-big",
+"gain": -6
+}
+]
+}
