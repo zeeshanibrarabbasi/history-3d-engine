@@ -10,6 +10,7 @@ ST.forEach(r=>r.to&&HIT.push([r.t1,r.to[0],r.to[1],r.t1>100?24:34,1]));
 {const h=at('hit')-.35;[[.0,0,0,17,1.2],[.30,-.16,.03,9,.9],[.55,.13,-.07,12,1],[.9,-.05,-.12,8,.8]].forEach(a=>HIT.push([h+a[0],51.4+a[1],35.7+a[2],a[3],a[4]]))}
 wave(at('two')+1.9,CT.mas);wave(at('teh')+.25,CT.teh);wave(at('isf')+.2,CT.isf);wave(at('qom')+.25,CT.qom,6,15);[['shi',1.1],['tab',1.7],['kar',2.1]].forEach(([k,o])=>wave(at('qom')+o,CT[k],4,20,1.1));
 wave(wd('m2','Mashhad'),CT.mas,11,22,1.5);wave(at('e1')+.55,CT.teh,9,20,1.3);
+wave(wd('k2','He was killed')+.55,CT.teh,8,20,1.35);[[50.99,34.88,.35],[51.73,33.72,.9],[51.73,32.60,1.45]].forEach(([x,y,o])=>{for(let q=0;q<3;q++)HIT.push([wd('u3','Then America')+o+q*.13,x+.05*q*(q%2?1:-1),y+.03*q,q?10:24,q?.7:1.4])});
 // eight ships in the strait, one after another
 const SHIPS=[[56.05,26.42],[56.42,26.55],[56.72,26.30],[56.55,26.05],[56.98,25.80],[55.45,26.25],[55.05,25.95],[57.25,25.45]];SHIPS.forEach((c,i)=>HIT.push([wd('r4','eight')-.1+i*.26,c[0],c[1],8,1.5]));
 HIT.forEach(h=>{h.p=geo(h[1],h[2],1600);h.u=upAt(h.p)});
@@ -17,3 +18,5 @@ function strikes(t){gl.begin();const on=[];HIT.forEach((h,i)=>{const q=t-h[0],sh
  ST.forEach(r=>{const q=(t-r.t0)/(r.t1-r.t0);r.visible=q>0&&q<1.5;if(!r.visible)return;const c=r.cut;r.u.head.value=q<c?q:c+Math.max(0,q-c)*2;r.u.k.value=q>c?cl(1-(q-c)*4):1;r.u.hot.value=q<c?8:0;if(r.to===null&&q>c&&q<c+.5){if(!r.pt){const p=r.geometry.attributes.position,i=Math.round(c*(p.count/2-1))*2;r.pt=V3(p.getX(i),p.getY(i),p.getZ(i))}const d=(q-c)*(r.t1-r.t0),f=Math.exp(-d*5);gl.add(r.pt,60*(.5+d*2),6*f,5.4*f,4.4*f);gl.add(r.pt,15,9*f,8*f,6*f)}});
  on.sort((a,b)=>b[0]-a[0]);for(let i=0;i<8;i++){const o=on[i];if(o){U.FP.value[i].set(o[1].p.x,o[1].p.y,o[1].p.z,o[2]*.95).addScaledVector(new THREE.Vector4(o[1].u.x,o[1].u.y,o[1].u.z,0),o[2]*.25);U.FC.value[i].set(30,12,3.8).multiplyScalar(o[0]);U.FR.value[i]=o[2]>12?o[3]:0}else U.FC.value[i].set(0,0,0)}gl.end()}
 const LR=[0,1,2,3].map(i=>arc([-99+i*.8,38-i*1.2],[52.5,33.5],330,{w:2.6,col:[2.4,1.15,.45],tail:9,hot:0})),LW_=arc([-98,37],[52.5,33.5],330,{w:22,col:[.30,.10,.03],tail:9});
+// two visits, drawn on the globe: Tel Aviv to Florida, Riyadh to Florida
+const LT=[arc([34.8,32.1],[-80.04,26.68],900,{w:30,col:[.9,1.6,3.0],tail:9,hot:6}),arc([46.7,24.7],[-80.04,26.68],900,{w:30,col:[2.6,1.5,.7],tail:9,hot:6})];LT.forEach(r=>r.visible=false);
