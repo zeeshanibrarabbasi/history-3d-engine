@@ -9,7 +9,7 @@ try:
   with P() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page();g.set_default_timeout(600000);g.goto(f'http://localhost:{port}/film/index.html?w=1920&h=1080&aa=0');g.wait_for_function('window.READY')
     for k in mine:
-        t0=time.time();o=f'{D}/p{k:03d}.mp4';pr=subprocess.Popen(f'ffmpeg -y -loglevel error -f image2pipe -c:v mjpeg -r 24 -i - -c:v libx264 -preset fast -crf 15 -pix_fmt yuv420p {o}',shell=True,stdin=subprocess.PIPE)
+        t0=time.time();o=f'{D}/p{k:03d}.mp4';pr=subprocess.Popen(f'ffmpeg -y -loglevel error -f image2pipe -c:v mjpeg -r 24 -i - -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p {o}',shell=True,stdin=subprocess.PIPE)
         for f in range(k*K,min(N,(k+1)*K)):pr.stdin.write(base64.b64decode(g.evaluate(f'shot({f/24},.97)').split(',')[1]))
         pr.stdin.close();assert pr.wait()==0;print(k,round(time.time()-t0),'s',flush=True)
 finally:srv.kill()
