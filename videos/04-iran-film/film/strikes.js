@@ -1,0 +1,19 @@
+// ---- things that fly over the map, and where they land: [from, to, colour, start, end, height]
+const fl_=(a,b,c,t0,t1,h,o={})=>{const r=arc(a,b,h,{w:o.w||(t0>100?6.5:4.4),col:c,tail:o.tail||.5,hot:8});r.t0=t0;r.t1=t1;r.to=o.miss?null:b;r.cut=o.cut||1;ST.push(r);return r},ST=[],AM=[2.6,1.5,.7],BL=[.9,1.6,3.0],RD=[3.0,.55,.22];
+{const h=at('hit'),q=en('hit');[[[35.0,31.6],'teh',AM,q-1.15],[[34.9,32.3],'isf',AM,q-.9],[[35.2,30.7],'qom',AM,q-1.0],[[34.9,31.9],'shi',AM,h+1.5],[[35.1,32.1],'tab',AM,h+.9],[[33.5,33.6],'kar',BL,q-.8],[[38.0,38.4],'mas',BL,q-.6],[[34.5,29.0],'isf',BL,q-.7]].forEach(([a,k,c,e],i)=>fl_(a,CT[k],c,e-2.6-hash(i,7)*.8,e,150+hash(i,4)*110));
+ // the answer: from Iran to Israel, to Saudi Arabia, to Kuwait. some are stopped on the way
+ const r=at('r2');for(let i=0;i<9;i++)fl_([46.5+hash(i,1)*5,32.5+hash(i,2)*4],[34.75+hash(i,3)*.5,31.6+hash(i,5)*1.3],RD,r-.5+i*.36,r+1.9+i*.36,240+hash(i,6)*90,{cut:i%3?.80+.12*hash(i,8):1,miss:i%3});
+ const sa=wd('r2','Saudi');for(let i=0;i<5;i++)fl_([51.2+hash(i,11)*2,29.5+hash(i,12)*1.6],[47.2+hash(i,13)*.5,24.1+hash(i,14)*.5],RD,sa-.9+i*.22,sa+1.3+i*.22,130,{cut:.72+.1*hash(i,15),miss:1});
+ const kw=wd('r2','Kuwait');for(let i=0;i<3;i++)fl_([49.6+hash(i,21),31.2],[47.9+hash(i,22)*.3,29.3],RD,kw-.7+i*.25,kw+.9+i*.25,70,{cut:.74+.1*hash(i,23),miss:1})}
+const HIT=[],wave=(t0,c,n=9,s=19,k=1.25)=>{for(let q=0;q<n;q++){const a=hash(q,c[0]*7)*6.283,d=q?6+34*Math.sqrt(hash(q,c[1]*5)):0;HIT.push([t0+(q?.10+q*.115+hash(q,3)*.05:0),c[0]+Math.cos(a)*d/92,c[1]+Math.sin(a)*d/111,q?6+7*hash(q,4):s,q?.5+.5*hash(q,6):k])}};
+ST.forEach(r=>r.to&&HIT.push([r.t1,r.to[0],r.to[1],r.t1>100?24:34,1]));
+{const h=at('hit')-.35;[[.0,0,0,17,1.2],[.30,-.16,.03,9,.9],[.55,.13,-.07,12,1],[.9,-.05,-.12,8,.8]].forEach(a=>HIT.push([h+a[0],51.4+a[1],35.7+a[2],a[3],a[4]]))}
+wave(at('two')+1.9,CT.mas);wave(at('teh')+.25,CT.teh);wave(at('isf')+.2,CT.isf);wave(at('qom')+.25,CT.qom,6,15);[['shi',1.1],['tab',1.7],['kar',2.1]].forEach(([k,o])=>wave(at('qom')+o,CT[k],4,20,1.1));
+wave(wd('m2','Mashhad'),CT.mas,11,22,1.5);wave(at('e1')+.55,CT.teh,9,20,1.3);
+// eight ships in the strait, one after another
+const SHIPS=[[56.05,26.42],[56.42,26.55],[56.72,26.30],[56.55,26.05],[56.98,25.80],[55.45,26.25],[55.05,25.95],[57.25,25.45]];SHIPS.forEach((c,i)=>HIT.push([wd('r4','eight')-.1+i*.26,c[0],c[1],8,1.5]));
+HIT.forEach(h=>{h.p=geo(h[1],h[2],1600);h.u=upAt(h.p)});
+function strikes(t){gl.begin();const on=[];HIT.forEach((h,i)=>{const q=t-h[0],sh_=h[3]===8&&h[4]===1.5;if(q<0||q>(sh_?9:3.2))return;const s=h[3],k=h[4],f=Math.exp(-q*3.2)*Math.min(1,q*30)+(sh_?.16*(.8+.2*Math.sin(q*23+i)):.10*Math.exp(-q)*(.8+.2*Math.sin(q*31+i))),e=Math.exp(-q*(sh_?.12:1.1));gl.add(h.p.clone().addScaledVector(h.u,s*.05),s*(.55+.5*Math.min(1,q*5)),9*f*k,4.6*f*k,1.8*f*k);gl.add(h.p.clone().addScaledVector(h.u,s*.03),s*.17*(1+Math.min(q,2)),7*e*k,2.2*e*k,.5*e*k);on.push([f*k*Math.min(1,s/12),h,s,.25+3.4*(1-Math.exp(-q*1.9))])});
+ ST.forEach(r=>{const q=(t-r.t0)/(r.t1-r.t0);r.visible=q>0&&q<1.5;if(!r.visible)return;const c=r.cut;r.u.head.value=q<c?q:c+Math.max(0,q-c)*2;r.u.k.value=q>c?cl(1-(q-c)*4):1;r.u.hot.value=q<c?8:0;if(r.to===null&&q>c&&q<c+.5){if(!r.pt){const p=r.geometry.attributes.position,i=Math.round(c*(p.count/2-1))*2;r.pt=V3(p.getX(i),p.getY(i),p.getZ(i))}const d=(q-c)*(r.t1-r.t0),f=Math.exp(-d*5);gl.add(r.pt,60*(.5+d*2),6*f,5.4*f,4.4*f);gl.add(r.pt,15,9*f,8*f,6*f)}});
+ on.sort((a,b)=>b[0]-a[0]);for(let i=0;i<8;i++){const o=on[i];if(o){U.FP.value[i].set(o[1].p.x,o[1].p.y,o[1].p.z,o[2]*.95).addScaledVector(new THREE.Vector4(o[1].u.x,o[1].u.y,o[1].u.z,0),o[2]*.25);U.FC.value[i].set(30,12,3.8).multiplyScalar(o[0]);U.FR.value[i]=o[2]>12?o[3]:0}else U.FC.value[i].set(0,0,0)}gl.end()}
+const LR=[0,1,2,3].map(i=>arc([-99+i*.8,38-i*1.2],[52.5,33.5],330,{w:2.6,col:[2.4,1.15,.45],tail:9,hot:0})),LW_=arc([-98,37],[52.5,33.5],330,{w:22,col:[.30,.10,.03],tail:9});

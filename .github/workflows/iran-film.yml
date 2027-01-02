@@ -1,0 +1,42 @@
+name: render iran film
+on:
+  workflow_dispatch:
+    inputs:
+      list: {description: 'chunks', default: 'all'}
+      jobs: {description: 'machines', default: '20'}
+permissions: {contents: write}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: '${{ steps.a.outputs.m }}'}
+    steps:
+      - id: a
+        run: echo "m=$(python3 -c 'import json;print(json.dumps(list(range(int("${{ inputs.jobs }}")))))')" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: {j: '${{ fromJSON(needs.plan.outputs.m) }}'}
+    defaults: {run: {working-directory: videos/04-iran-film}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci --no-audit --no-fund && ln -s node_modules/three gl3 && pip install -q playwright && (which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg))
+      - run: python3 film/render.py ${{ matrix.j }} ${{ inputs.jobs }} "${{ inputs.list }}" out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'part-${{ matrix.j }}', path: videos/04-iran-film/out, if-no-files-found: ignore}
+  collect:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/parts, pattern: part-*, merge-multiple: true}
+      - run: |
+          git config user.name render && git config user.email render@users.noreply.github.com
+          git checkout --orphan renders && git rm -rfq --cached . && rm -rf ./* .github
+          cp /tmp/parts/*.mp4 . && ls | wc -l
+          git add *.mp4 && git commit -qm "parts" && git push -f origin renders
