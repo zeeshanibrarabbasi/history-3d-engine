@@ -10,7 +10,7 @@ await loadFlags(['us','il','pk','tr','eg','sa','qa']);
 const TJ=await(await fetch('/film/t.json')).json(),_t={};TJ.L.forEach(l=>_t[l.id]=l);export const at=i=>_t[i].a,en=i=>_t[i].b,DUR=TJ.D;window.DUR=DUR;
 // a word inside a line, by its place in the text
 const wd=(id,w,o=0)=>{const l=_t[id],i=l.s.indexOf(w);if(i<0)throw Error(id+' '+w);return l.a+(l.b-l.a)*i/l.s.length+o};window.wd=wd;
-const CT={teh:[51.40,35.70],isf:[51.67,32.66],mas:[59.58,36.29],qom:[50.88,34.64],shi:[52.53,29.6],tab:[46.29,38.07],kar:[50.95,35.83],hor:[56.35,26.62]};
+const CT={teh:[51.40,35.70],isf:[51.67,32.66],mas:[59.58,36.29],qom:[50.88,34.64],shi:[52.53,29.6],tab:[46.29,38.07],kar:[50.95,35.83],hor:[56.35,26.62],far:[50.17,27.99]};
 function orbit(lon,lat,ld,az,el,fov){const p=geo(lon,lat),u=upAt(p),e=V3(0,0,-1).cross(u).normalize(),n=u.clone().cross(e),a=az*Math.PI/180,b=el*Math.PI/180,d=Math.exp(ld);cam.position.copy(p).addScaledVector(e,-Math.sin(a)*Math.cos(b)*d).addScaledVector(n,-Math.cos(a)*Math.cos(b)*d).addScaledVector(u,Math.sin(b)*d);cam.up.copy(u);cam.lookAt(p);cam.fov=fov}
 // ---- the mountain: its top, and a frame that looks at it from the north east
 let PK=V3(-.46,-9,.59);for(let x=-.9;x<0;x+=.01)for(let z=.2;z<1;z+=.01){const h=hAt(x,z);if(h>PK.y)PK.set(x,h,z)}
@@ -89,7 +89,7 @@ const mk=k=>path(k);
 const A=at('hit'),mHit=mk([[A-.5,51.30,35.72,L(175),22,24,42],[A+.5,51.35,35.62,L(240),34,26,41],[A+2.3,52.0,34.3,L(1180),70,31,40],[en('hit')+.5,52.2,34.0,L(1250),86,36,39]]);
 const mTwo=mk([[at('two')-.1,55.5,34.6,L(1500),40,38,40],[at('two')+1.5,58.9,36.1,L(420),20,36,38],[at('teh')-.45,59.55,36.28,L(260),6,32,38],[at('teh')+.15,51.42,35.66,L(290),-60,34,38],[at('isf')-.35,51.44,35.60,L(245),-54,32,38],[at('isf')+.1,51.67,32.66,L(262),-30,34,38],[at('qom')-.35,51.68,32.72,L(240),-24,32,38],[at('qom')+.15,50.9,34.66,L(300),-10,36,38],[at('qom')+1.0,51.2,34.4,L(520),0,40,38],[en('qom')+.5,52.6,33.4,L(1750),12,46,40]]);
 const B1=at('b1'),B2=at('b2'),mBom=mk([[B1-.2,-82,37,L(7200),60,56,40],[B1+1.6,-40,46,L(6400),74,44,40],[B2-.2,18,42,L(4200),92,30,40],[B2+1,34,38,L(3000),94,24,40]]);
-const mM1=mk([[at('m1')-.3,56.2,26.8,L(360),300,34,39],[en('m1'),56.0,27.2,L(520),318,40,39],[wd('m2','That'),57.6,31.6,L(1500),350,44,39],[wd('m2','Mashhad')-.1,59.56,36.27,L(330),374,38,38],[at('k1')+.2,59.60,36.29,L(190),362,30,38]]);
+const mM1=mk([[at('m1')-.3,50.25,28.15,L(360),300,34,39],[en('m1'),50.45,28.45,L(520),318,40,39],[wd('m2','That'),54.6,32.0,L(1500),350,44,39],[wd('m2','Mashhad')-.1,59.56,36.27,L(330),374,38,38],[at('k1')+.2,59.60,36.29,L(190),362,30,38]]);
 const mR=mk([[at('r1')-.3,51.5,33.2,L(1500),290,34,40],[at('r2')+.6,42.5,32.8,L(1500),284,36,40],[wd('r2','Saudi')-1,39.0,32.2,L(1050),272,34,40],[wd('r2','Saudi')+1,47.8,27.2,L(1250),240,40,40],[wd('r2','Kuwait')+.3,48.4,29.0,L(780),262,40,39],[at('r3')-.2,49.6,28.8,L(820),300,42,39],[wd('r3','This'),56.0,26.5,L(620),318,44,39],[at('r4')+2,56.2,26.4,L(440),330,38,38],[wd('r4','eight')-.4,56.25,26.15,L(430),342,40,38],[en('r4')+.5,56.3,26.25,L(330),352,34,38]]);
 const mDiv=mk([[at('u6')-.3,53.2,32.6,L(2900),170,52,38],[wd('u6','points'),52.4,33.2,L(1100),190,46,38],[at('n1')-.25,51.72,33.68,L(150),206,32,38],[at('n1')+.35,LON0-.004,LAT0-.0045,L(15),208,18,38],[at('n1')+.95,LON0-.0049,LAT0-.0053,L(4.2),209.5,11,38]]);
 const E2=at('e2'),mEnd=mk([[en('e2')-1.9,LON0-.0049,LAT0-.0053,L(3.6),209,14,38],[en('e2')-.3,LON0,LAT0,L(60),206,34,38],[en('e2')+1.3,52.2,33.2,L(900),196,48,38],[DUR,53,32.8,L(3400),182,60,38]]);
@@ -171,7 +171,7 @@ const SHOTS=[
 [at('two')-.2,t=>{mapOn(t,mTwo);shake(t);rG()},1.25,.35],
 [B1-.2,skyF,1.3,.35],
 [BM,boomF,1.25,0],
-[at('m1')-.35,t=>{mapOn(t,mM1);const q=t-BM,f=.9*Math.exp(-(t-at('m1')+.3)*.16),p=geo(CT.hor[0],CT.hor[1],0),u=upAt(p);if(t<wd('m2','That')+2){gl.begin();gl.add(p.clone().addScaledVector(u,2),34,7*f,3*f,1*f);gl.end();gl.m.visible=true;U.FP.value[0].set(p.x,p.y,p.z,34);U.FC.value[0].set(24*f,9*f,3*f);U.FR.value[0]=0}shake(t);rG()},1.25,.5],
+[at('m1')-.35,t=>{mapOn(t,mM1);const q=t-BM,f=.9*Math.exp(-(t-at('m1')+.3)*.16),p=geo(CT.far[0],CT.far[1],0),u=upAt(p);if(t<wd('m2','That')+2){gl.begin();gl.add(p.clone().addScaledVector(u,2),34,7*f,3*f,1*f);gl.end();gl.m.visible=true;U.FP.value[0].set(p.x,p.y,p.z,34);U.FC.value[0].set(24*f,9*f,3*f);U.FR.value[0]=0}shake(t);rG()},1.25,.5],
 [at('k1')-.3,t=>seatF(t),1.2,.4],
 [at('p0')-.3,t=>tableF(t,tbP),1.15,.45],
 [u1-.35,t=>storeF(t),1.15,.4],
